@@ -1,0 +1,33 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-kanit), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-heading: var(--font-kanit), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Pharmacy Council Olive Theme (matching pharmacy-web-olive.vercel.app) */
+  --color-olive-50: #fbfdf0;
+  --color-olive-100: #f4f7ee;
+  --color-olive-150: #f0f4e0;
+  --color-olive-200: #dce2c1;
+  --color-olive-300: #cdcaa5;
+  --color-olive-400: #a7a365;
+  --color-olive-500: #8a9040;
+  --color-olive-600: #737300;
+  --color-olive-700: #5a5a00;
+  --color-olive-800: #454500;
+  --color-olive-900: #3e4414;
+  --color-olive-950: #2e3a1f;
+}
+
+body {
+  font-family: var(--font-kanit), var(--font-geist-sans), sans-serif;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-heading {
+  font-family: var(--font-kanit), var(--font-geist-sans), sans-serif;
+}
