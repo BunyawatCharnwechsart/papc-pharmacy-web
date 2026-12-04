@@ -37,7 +37,7 @@ const SLIDES: BannerSlide[] = [
   },
 ];
 
-const AUTOPLAY_MS = 6000;
+const AUTOPLAY_MS = 3000;
 
 export function HeroBanner() {
   const [current, setCurrent] = useState(0);
