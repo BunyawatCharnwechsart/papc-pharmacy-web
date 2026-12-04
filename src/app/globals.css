@@ -3,7 +3,7 @@
 @theme inline {
   --font-sans: var(--font-kanit), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-kanit), var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, monospace;
+  --font-mono: var(--font-geist-mono), var(--font-kanit), ui-monospace, SFMono-Regular, monospace;
 
   /* Pharmacy Council Olive Theme (matching pharmacy-web-olive.vercel.app) */
   --color-olive-50: #fbfdf0;

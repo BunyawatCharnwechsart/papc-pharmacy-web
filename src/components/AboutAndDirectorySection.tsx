@@ -251,7 +251,7 @@ export function AboutAndDirectorySection() {
                 <tbody className="divide-y divide-[#f3f4f6] bg-white">
                   {filteredPharmacies.map((p) => (
                     <tr key={p.id} className="hover:bg-[#fbfdf0]">
-                      <td className="px-4 py-3 font-medium text-[#1f2937]">{p.name}</td>
+                      <td className="min-w-48 px-4 py-3 font-medium text-[#1f2937]">{p.name}</td>
                       <td className="whitespace-nowrap px-4 py-3 font-mono text-xs text-[#4b5563]">
                         {p.licenseNo}
                       </td>

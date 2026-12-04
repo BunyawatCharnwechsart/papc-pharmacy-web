@@ -30,7 +30,8 @@ export interface ServiceItem {
 export type AnnouncementCategory =
   | "ประกาศรับรองร้านยาคุณภาพ"
   | "ระเบียบและหลักเกณฑ์"
-  | "คู่มือและแบบฟอร์ม";
+  | "คู่มือและแบบฟอร์ม"
+  | "แบบฟอร์มสำนักงานฯ";
 
 export interface AnnouncementItem {
   id: string;
@@ -40,6 +41,7 @@ export interface AnnouncementItem {
   date: string;
   fileSize: string;
   url: string;
+  linkKind?: "document" | "index";
   isNew?: boolean;
 }
 
@@ -65,14 +67,40 @@ export interface NewsItem {
   url: string;
 }
 
+export type CouncilChannelId =
+  | "website"
+  | "facebook"
+  | "line"
+  | "email"
+  | "tiktok"
+  | "youtube"
+  | "map"
+  | "phone";
+
+export interface CouncilChannel {
+  id: CouncilChannelId;
+  label: string;
+  href: string;
+}
+
+export interface FooterLinkItem {
+  label: string;
+  description: string;
+  href: string;
+  external?: boolean;
+}
+
 const PAPC_BASE = "https://papc.pharmacycouncil.org";
+const PAPC_DOWNLOAD_URL = `${PAPC_BASE}/index.php?option=download&subpage=download`;
 
 export const CONTACT_INFO = {
   officeName: "สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
-  officeNameEn: "The Office of Pharmacy Accreditation (Thailand) — P.A. / สรร.",
+  officeNameShort: "สำนักงานรับรองร้านยาคุณภาพ",
+  officeNameEn: "The Office of Pharmacy Accreditation (P.A.)",
   addressLine1: "อาคารมหิตลาธิเบศร ชั้น 8 กระทรวงสาธารณสุข",
   addressLine2: "เลขที่ 88/19 หมู่ 4 ถนนติวานนท์ ตำบลตลาดขวัญ อำเภอเมือง จังหวัดนนทบุรี 11000",
   phone: "0 2591 9992-5 (คู่สายอัตโนมัติ) กด 6",
+  phoneHref: "tel:025919992",
   fax: "0 2591 9996",
   email: "papc@pharmacycouncil.org",
   website: `${PAPC_BASE}/`,
@@ -83,6 +111,108 @@ export const CONTACT_INFO = {
   cookiesUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2772&catid=80`,
   dataSubjectRequestUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2771&catid=80`,
   hours: "วันจันทร์ – วันศุกร์ เวลา 08.30 – 16.30 น. (เว้นวันหยุดราชการ)",
+  copyrightText: "© 2012-2026 สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
+  councilChannels: [
+    {
+      id: "website",
+      label: "เว็บไซต์สภาเภสัชกรรม",
+      href: "https://www.pharmacycouncil.org",
+    },
+    {
+      id: "facebook",
+      label: "Facebook สภาเภสัชกรรม",
+      href: "https://www.facebook.com/thaipharmacycouncil/?locale=th_TH",
+    },
+    {
+      id: "line",
+      label: "LINE Official สภาเภสัชกรรม",
+      href: "https://page.line.me/gjk1725l",
+    },
+    {
+      id: "email",
+      label: "อีเมลสภาเภสัชกรรม",
+      href: "mailto:pharthai@pharmacycouncil.org",
+    },
+    {
+      id: "tiktok",
+      label: "TikTok สภาเภสัชกรรม",
+      href: "https://www.tiktok.com/@pharmacycouncilthailand",
+    },
+    {
+      id: "youtube",
+      label: "YouTube สภาเภสัชกรรม",
+      href: "https://www.youtube.com/@pharmacycouncil379",
+    },
+    {
+      id: "map",
+      label: "แผนที่สภาเภสัชกรรม",
+      href: "https://goo.gl/maps/Mgp11xjThW5DMjFJA",
+    },
+    {
+      id: "phone",
+      label: "โทรศัพท์สภาเภสัชกรรม",
+      href: "tel:025919992",
+    },
+  ] as CouncilChannel[],
+  relatedLinks: [
+    {
+      label: "เกี่ยวกับเรา",
+      description: "ประวัติ คณะกรรมการ และข้อมูลสำนักงานฯ",
+      href: "/about",
+    },
+    {
+      label: "สมัครใหม่/ต่ออายุ/ติดตามสถานะ",
+      description: "acc-pharm.com",
+      href: "https://www.acc-pharm.com/",
+      external: true,
+    },
+    {
+      label: "รายชื่อร้านยาคุณภาพ",
+      description: "acc-pharm.com/Pharmacy",
+      href: "https://www.acc-pharm.com/Pharmacy",
+      external: true,
+    },
+    {
+      label: "ประชุมวิชาการ/หัวข้อการอบรม",
+      description: "กำหนดการและหลักสูตรอบรม",
+      href: "/conferences",
+    },
+    {
+      label: "แนะนำ/ร้องเรียน/ติชม",
+      description: "ติดต่อสำนักงานรับรองฯ",
+      href: "/contact",
+    },
+    {
+      label: "แจ้งชำระเงิน",
+      description: "แจ้งหลักฐานการโอนเงิน",
+      href: "/payment",
+    },
+    {
+      label: "ดาวน์โหลด",
+      description: "ประกาศ ระเบียบ และแบบฟอร์ม",
+      href: "/announcements",
+    },
+  ] as FooterLinkItem[],
+  policyLinks: [
+    {
+      label: "นโยบายคุกกี้",
+      description: "Cookies Policy",
+      href: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2772&catid=80`,
+      external: true,
+    },
+    {
+      label: "นโยบายข้อมูลส่วนบุคคล",
+      description: "Privacy Notice",
+      href: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2759&catid=80`,
+      external: true,
+    },
+    {
+      label: "แบบคำร้องขอใช้สิทธิของเจ้าของข้อมูล",
+      description: "PDPA Request",
+      href: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2771&catid=80`,
+      external: true,
+    },
+  ] as FooterLinkItem[],
 };
 
 export const HERO_STATS = [
@@ -312,7 +442,7 @@ export const SERVICES: ServiceItem[] = [
   },
 ];
 
-// 10 รายการจริงจาก https://papc.pharmacycouncil.org/
+// รายการจริงจาก https://papc.pharmacycouncil.org/
 export const ANNOUNCEMENTS: AnnouncementItem[] = [
   {
     id: "a1",
@@ -407,6 +537,52 @@ export const ANNOUNCEMENTS: AnnouncementItem[] = [
     date: "อย. / สรร.",
     fileSize: "PDF",
     url: `${PAPC_BASE}/share/file/file_1724.รายการยาอันตรายที่ต้องทำบัญชี.PDF`,
+  },
+  {
+    id: "a11",
+    docNo: "ประกาศ อย.",
+    title: "ประกาศสำนักงานคณะกรรมการอาหารและยา เรื่อง รายการยาที่ต้องรายงานต่อสำนักงานคณะกรรมการอาหารและยา",
+    category: "คู่มือและแบบฟอร์ม",
+    date: "อย.",
+    fileSize: "PDF",
+    url: `${PAPC_BASE}/share/file/file_1723.รายการยาที่ต้องทำรายงาน.PDF`,
+  },
+  {
+    id: "a12",
+    docNo: "ส.ร.ร. 01",
+    title: "ส.ร.ร. 01 ใบแสดงเจตจำนงเพื่อการรับรองคุณภาพร้านยา",
+    category: "แบบฟอร์มสำนักงานฯ",
+    date: "ฉบับปัจจุบัน",
+    fileSize: "หน้าดาวน์โหลดสำนักงานฯ",
+    url: PAPC_DOWNLOAD_URL,
+    linkKind: "index",
+  },
+  {
+    id: "a13",
+    docNo: "ส.ร.ร. 02",
+    title: "ส.ร.ร. 02 แบบให้ข้อมูลและประเมินตนเองตามมาตรฐานร้านยา",
+    category: "แบบฟอร์มสำนักงานฯ",
+    date: "ฉบับปัจจุบัน",
+    fileSize: "DOCX",
+    url: "https://pharmacycouncil.org/pharmacycouncil/templates/pa/files/PA-FormSRR-02.docx",
+  },
+  {
+    id: "a14",
+    docNo: "ส.ร.ร. 06",
+    title: "ส.ร.ร. 06 ใบแสดงเจตจำนงขอรับการต่ออายุการรับรองคุณภาพร้านยาและแบบประเมินตนเอง",
+    category: "แบบฟอร์มสำนักงานฯ",
+    date: "ฉบับปัจจุบัน",
+    fileSize: "DOC",
+    url: "https://pharmacycouncil.org/pharmacycouncil/templates/pa/files/PA-FormSRR-06.doc",
+  },
+  {
+    id: "a15",
+    docNo: "ส.ร.ร. 07",
+    title: "ส.ร.ร. 07 ใบแสดงเจตจำนงขอรับการต่ออายุการรับรองคุณภาพร้านยา",
+    category: "แบบฟอร์มสำนักงานฯ",
+    date: "ฉบับปัจจุบัน",
+    fileSize: "DOC",
+    url: "https://pharmacycouncil.org/pharmacycouncil/templates/pa/files/PA-FormSRR-07.doc",
   },
 ];
 

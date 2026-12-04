@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { Calendar, Download, FileText, Search } from "lucide-react";
+import { Calendar, Download, ExternalLink, FileText, Search } from "lucide-react";
 import { ANNOUNCEMENTS, type AnnouncementCategory } from "@/data/mockData";
 
 const CATEGORIES: ("ทั้งหมด" | AnnouncementCategory)[] = [
@@ -9,6 +9,7 @@ const CATEGORIES: ("ทั้งหมด" | AnnouncementCategory)[] = [
   "ประกาศรับรองร้านยาคุณภาพ",
   "ระเบียบและหลักเกณฑ์",
   "คู่มือและแบบฟอร์ม",
+  "แบบฟอร์มสำนักงานฯ",
 ];
 
 export function AnnouncementsSection() {
@@ -115,16 +116,28 @@ export function AnnouncementsSection() {
                 </div>
 
                 <div className="flex shrink-0 items-center sm:pl-4">
-                  <a
-                    href={item.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={() => setDownloadedId(item.id)}
-                    className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#cdcaa5] bg-[#fbfdf0] px-4 py-2 text-xs font-semibold text-[#454500] transition hover:border-[#737300] hover:bg-[#737300] hover:text-white sm:w-auto sm:text-sm"
-                  >
-                    <Download className="h-4 w-4" />
-                    {downloadedId === item.id ? "เปิดเอกสารแล้ว" : "เปิดดูเอกสาร"}
-                  </a>
+                  {item.linkKind === "index" ? (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#cdcaa5] bg-[#fbfdf0] px-4 py-2 text-xs font-semibold text-[#454500] transition hover:border-[#737300] hover:bg-[#737300] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] sm:w-auto sm:text-sm"
+                    >
+                      <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                      ไปหน้าดาวน์โหลดของสำนักงานฯ
+                    </a>
+                  ) : (
+                    <a
+                      href={item.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setDownloadedId(item.id)}
+                      className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-[#cdcaa5] bg-[#fbfdf0] px-4 py-2 text-xs font-semibold text-[#454500] transition hover:border-[#737300] hover:bg-[#737300] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] sm:w-auto sm:text-sm"
+                    >
+                      <Download className="h-4 w-4" aria-hidden="true" />
+                      {downloadedId === item.id ? "เปิดเอกสารแล้ว" : "เปิดดูเอกสาร"}
+                    </a>
+                  )}
                 </div>
               </div>
             ))}

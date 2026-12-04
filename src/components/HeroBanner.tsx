@@ -73,7 +73,7 @@ export function HeroBanner() {
           <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#737300]/10 blur-2xl" />
           <div className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#3e4414]/10 blur-2xl" />
 
-          <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-6 pb-8 pt-4 sm:px-10 lg:grid-cols-12 lg:px-14">
+          <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-6 pb-8 pt-4 sm:px-10 md:px-14 lg:grid-cols-12">
             <div className="lg:col-span-8">
               <span className="inline-flex items-center rounded-full border border-[#737300]/30 bg-white/75 px-3.5 py-1 text-xs font-semibold text-[#454500] backdrop-blur-xs sm:text-sm">
                 {slide.badge}

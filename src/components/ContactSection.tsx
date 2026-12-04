@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { CheckCircle2, Clock, Mail, MapPin, Phone, Send } from "lucide-react";
 import { CONTACT_INFO } from "@/data/mockData";
@@ -22,7 +23,11 @@ export function ContactSection() {
           ติดต่อสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม
         </h1>
         <p className="mt-1.5 text-sm text-[#4b5563] sm:text-base">
-          สอบถามข้อมูลการขอรับรอง ต่ออายุร้านยาคุณภาพ แจ้งชำระเงิน หรือส่งข้อความถึงเจ้าหน้าที่สำนักงานฯ
+          สอบถามข้อมูลการขอรับรอง ต่ออายุร้านยาคุณภาพ{" "}
+          <Link href="/payment" className="font-medium text-[#737300] hover:underline">
+            แจ้งชำระเงิน
+          </Link>{" "}
+          หรือส่งข้อความถึงเจ้าหน้าที่สำนักงานฯ
         </p>
       </div>
 
