@@ -8,14 +8,14 @@
 
 | บทบาท | โค้ดสี | การใช้งาน |
 |---|---|---|
-| **Primary Olive (สีเขียวหลักของโปรเจกต์)** | `#737300` | แถบ Navbar ด้านบน, แถบขีดล่างเมนูที่เลือก, ปุ่มหลัก (Primary CTA), ไอคอนโซเชียลวงกลม, แถบ Copyright ล่างสุดของ Footer |
+| **Primary Olive (สีเขียวหลักของโปรเจกต์)** | `#737300` / `#7a7a1f` | แถบ Navbar ด้านบน (`#737300`), แถบขีดล่างเมนูที่เลือก, ปุ่มหลัก (Primary CTA), ไอคอนโซเชียลวงกลมและแถบ Copyright ล่างสุดของ Footer (`#7a7a1f`) |
 | **Primary Hover / Dark** | `#5a5a00` | สถานะ Hover ของปุ่มหลักและไอคอนโซเชียล |
 | **Deep Olive Text** | `#454500` / `#4b5320` / `#3e4414` | ข้อความบน Badge อ่อน, ป้าย CPE, หัวข้อรองในกล่องข้อมูล |
 | **Card Title & Accent Olive** | `#797a2e` / `#8a9040` / `#a7a365` | หัวข้อการ์ดบริการ (`#797a2e`), ป้ายหมวดหมู่ข่าว (`#8a9040`), เส้นคั่นแถวประชุมวิชาการ (`#a7a365`) |
 | **Sidebar Active Gradient** | `linear-gradient(90deg, #72721b 0%, #c5c58c 100%)` | ปุ่มแท็บที่เลือกใน SidebarTabsSection |
 | **Service Icon Gradient** | `linear-gradient(219deg, #f2f1e4, #cdcaa5)` | วงกลมไอคอนขนาด `83×83px` มุมขวาบนของการ์ดบริการ |
 | **Border / Soft Tint** | `#c9cc9c` / `#cdcaa5` / `#dce2c1` | ขอบบน Footer (`#c9cc9c`), เส้นขอบปุ่มรอง, กรอบตาราง |
-| **Section Surfaces** | `#ffffff` / `#f9f9f6` / `#f7f7f0` / `#f9f9f9` | พื้นหลังหน้าเว็บ (`#fff`), พื้นหลังโซนบริการ (`#f9f9f6`), พื้นหลังโซนข่าวพร้อมคลื่น SVG (`#f7f7f0`), พื้นหลัง Footer (`#f9f9f9`) |
+| **Section Surfaces** | `#ffffff` / `#f9f9f6` / `#f7f7f0` / `#f5f5f5` | พื้นหลังหน้าเว็บ (`#fff`), พื้นหลังโซนบริการ (`#f9f9f6`), พื้นหลังโซนข่าวพร้อมคลื่น SVG (`#f7f7f0`), พื้นหลัง Footer (`#f5f5f5`) |
 | **Neutral Text** | `#111827` / `#1f2937` / `#1e293b` / `#4b5563` / `#6b7280` | หัวข้อหลัก / เนื้อหา / คำอธิบายรอง |
 
 กำหนดค่า CSS token ไว้ใน `src/app/globals.css` (`--color-olive-600: #737300` เป็นสีหลัก)
@@ -35,7 +35,7 @@
 ## 3. โครงสร้างหน้าและองค์ประกอบหลัก
 
 - **Navbar 2 ชั้น (แถบบนโครงสร้างเดิม + แถบเมนูขาวอ้างอิง `pharmacy-web-olive`):**
-  - แถบบนพื้นหลัง `#737300` แบบ full-bleed (`px-4 sm:px-[30px] min-[1441px]:px-16`): ตราสำนักงานฯ (`public/images/papc-logo.png`) + ชื่อ **สำนักงานรับรองร้านยาคุณภาพ** (`16px / 18.4px / 24px`) และชื่อภาษาอังกฤษ (`10.9px / 11.5px / 14px`) + ปุ่มเมนูมือถือบน `<=640px`
+  - แถบบนพื้นหลัง `#737300` แบบ full-bleed (`px-4 sm:px-[30px] min-[1441px]:px-16`): ตราสภาเภสัชกรรมจากต้นฉบับ (`public/images/logo/pharmacy-council-seal.png`, `55×55px`, `padding: 4px`, `object-fit: contain`) ในกรอบวงกลมสีขาวเพื่อให้เห็นชัดบนพื้นมะกอก (และใช้เป็น favicon/app icon ที่ `src/app/icon.png` และ `src/app/favicon.ico`) + ชื่อ **สำนักงานรับรองร้านยาคุณภาพ** (`16px / 18.4px / 24px`) และชื่อภาษาอังกฤษ (`10.9px / 11.5px / 14px`) + ปุ่มเมนูมือถือบน `<=640px`
   - แถบล่างพื้นหลังขาว (`sticky top-0` บน `>=640px`, ขอบล่าง `#f3f4f6`, สูง `60.4px` ที่ `1440px` และ `62px` ที่ `1920px`, `px-[30px] min-[1441px]:px-16`): ใช้กฎ CSS เดียวกับต้นฉบับ `pharmacy-web-olive` ทุก breakpoint (`641–1440px`: `justify-between gap-0`, item `11.2px 3.2px`; `>=1441px`: `justify-start gap-2` (`8px`), item `12px`), ไอเท็ม `14px/500` สี `#4b5563` ครบ **6 รายการตามลำดับ** ได้แก่ `หน้าหลัก` (`/`), `การบริการ` (`/services`), `ข่าวสาร` (`/news`), `ดาวน์โหลด` (`/announcements`), `ติดต่อ` (`/contact`), และ `สมัคร` (`https://www.acc-pharm.com/` เปิดแท็บใหม่ `target="_blank" rel="noopener noreferrer"` พร้อมไอคอนและข้อความ `sr-only` สำหรับ a11y) ไฮไลต์หน้าปัจจุบันด้วยสี `#737300` และแถบขีดล่าง `h-1 rounded-t bg-[#737300]`
   - **Decision 2026-12-04 (thinker):** nav follows reference breakpoint rules — `641–1440px` `space-between`, `≥1441px` left-aligned `gap 8px`; supersedes the brief's `'left-aligned'` wording.
   - เมนูมือถือ (`<=640px`): overlay เต็มจอสี `#737300` (`fixed inset-0 z-[1300]`) พร้อม focus trap (`Tab` / `Shift+Tab` วนภายใน dialog), ตั้ง `inert` บนพื้นหลังขณะเปิด, ปุ่มปิด, รองรับปุ่ม `Escape` พร้อมคืนโฟกัส, `aria-expanded` / `aria-current` และปิดอัตโนมัติเมื่อแตะลิงก์
@@ -57,5 +57,9 @@
 - **ข่าวสารและกิจกรรมล่าสุด (`NewsSection`):**
   - Desktop (`>=640px`): พื้นหลัง `#f7f7f0` (`pt-16 pb-24`) พร้อมคลื่น SVG โทนมะกอกอ่อนด้านล่าง, 6 การ์ด (3 คอลัมน์บน Desktop) โค้ง `20px` ไม่มีขอบ, ภาพปกสูง `220px` + ป้ายหมวดหมู่สี `#8a9040` มุมขวาบน, เนื้อหา `px-6 pt-6 pb-8` หัวข้อ `1.15rem` clamp 2 บรรทัด, คำอธิบาย `0.95rem` clamp 2 บรรทัด
   - Mobile (`<=640px`): พื้นหลังขาว `pt-2 pb-5`, แถบเลื่อนแนวนอน `scroll-snap-type: x mandatory` (`role="region" tabIndex={0}`), การ์ดกว้าง `46%` (`~154.1px` ที่ `375px`) `gap: 12px` ขอบโค้ง `16px` ภาพปกสูง `108px` ป้ายหมวดหมู่มุมซ้ายล่าง ตรงกับ `HomeNewsSection` อ้างอิง
-- **Footer (สไตล์สภาเภสัชกรรมโทนสว่าง + สัดส่วนอ้างอิง):**
-  - พื้นหลัง `#f9f9f9` ขอบบน `border-[#c9cc9c]`, กริด 2 คอลัมน์ `lg:grid-cols-[1fr_1.5fr] lg:gap-16`, หัวข้อซ้าย `19.2px / 25.6px / 32px` สี `#1e293b`, ข้อความ `15px`, ปุ่มโซเชียลวงกลมสี `#737300` ครบ 8 ช่องทางขนาด `40px` (`justify-between` แถวเดียวไม่ล้นที่ `375px`) / `38px` (`gap-3` บน Desktop), คอลัมน์ขวาแสดงลิงก์ที่เกี่ยวข้องและนโยบาย PDPA แบบ 2 คอลัมน์ ปิดท้ายด้วยแถบล่างเต็มความกว้างสี `#737300`
+- **Footer (พอร์ต 1:1 จาก `the-office-of-community-pharmacy-ac.vercel.app` ด้วย `Footer.module.css`):**
+  - พื้นหลัง `#f5f5f5`, ฟอนต์ `IBM Plex Sans Thai` (โหลดผ่าน `next/font/google` และ scope เฉพาะ Footer), ตัวอักษร `#333` ขนาด `14px`, คอนเทนเนอร์ `flex justify-between gap-[60px] px-[80px] py-[40px]` (บน `<=768px` เปลี่ยนเป็น `flex-direction: column; gap: 30px; padding: 30px 20px`)
+  - ฝั่งซ้าย (`flex: 1.2`): หัวข้อ `ติดต่อสภาเภสัชกรรม` (`18px`), ที่อยู่และเบอร์ติดต่อสภาเภสัชกรรม, หัวข้อย่อย `ช่องทางการติดต่อสภาเภสัชกรรม` และไอคอนวงกลม `36×36px` สี `#7a7a1f` ครบ 8 ช่องทางที่เชื่อมลิงก์จริง (`CONTACT_INFO.councilChannels`) พร้อม `aria-label`
+  - ฝั่งขวา (`flex: 1`): `หมายเลขทางโทรศัพท์` (2 คอลัมน์ กด 1–4 และ กด 5–7, 0) และ `บริการอื่น ๆ` (`คำถามที่พบบ่อย`, `งานการศึกษา` → `pharmacycouncil.org`; `มุมดาวน์โหลด` → `/announcements`)
+  - แถบล่างสุด: พื้น `#7a7a1f` ตัวอักษรขาว `13px` จัดกลาง แสดงลิงก์ พ.ร.บ. คุ้มครองข้อมูลส่วนบุคคล (`CONTACT_INFO.privacyUrl`) และ `© 2012-2026`
+  - เส้นทางที่ไม่ได้อยู่ใน Footer คงเข้าถึงได้จาก UI: `/conferences` (ลิงก์ `ดูทั้งหมด →` บนหน้าแรก), `/about` และ `/payment` (ลิงก์ตรงในหน้า `/contact`)

@@ -136,13 +136,13 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1 shadow-sm sm:h-14 sm:w-14 sm:p-1.5">
+            <div className="flex h-[55px] w-[55px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm">
               <Image
-                src="/images/papc-logo.png"
-                alt="ตราร้านยาคุณภาพ สำนักงานรับรองร้านยาคุณภาพ"
-                width={56}
-                height={56}
-                className="h-full w-full object-contain"
+                src="/images/logo/pharmacy-council-seal.png"
+                alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
+                width={55}
+                height={55}
+                className="h-[55px] w-[55px] object-contain p-1"
                 priority
               />
             </div>
@@ -238,13 +238,13 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white p-1">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
                 <Image
-                  src="/images/papc-logo.png"
-                  alt="ตราร้านยาคุณภาพ"
+                  src="/images/logo/pharmacy-council-seal.png"
+                  alt="ตราสภาเภสัชกรรม"
                   width={40}
                   height={40}
-                  className="h-full w-full object-contain"
+                  className="h-10 w-10 object-contain p-1"
                 />
               </div>
               <span className="truncate text-base font-semibold text-white">

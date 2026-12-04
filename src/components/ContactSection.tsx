@@ -23,7 +23,11 @@ export function ContactSection() {
           ติดต่อสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม
         </h1>
         <p className="mt-1.5 text-sm text-[#4b5563] sm:text-base">
-          สอบถามข้อมูลการขอรับรอง ต่ออายุร้านยาคุณภาพ{" "}
+          สอบถามข้อมูลการขอรับรอง ต่ออายุร้านยาคุณภาพ ดูข้อมูล{" "}
+          <Link href="/about" className="font-medium text-[#737300] hover:underline">
+            เกี่ยวกับสำนักงานฯ และรายชื่อร้านยาคุณภาพ
+          </Link>
+          ,{" "}
           <Link href="/payment" className="font-medium text-[#737300] hover:underline">
             แจ้งชำระเงิน
           </Link>{" "}
