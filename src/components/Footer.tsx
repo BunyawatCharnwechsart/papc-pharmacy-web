@@ -124,7 +124,7 @@ export function Footer() {
               <h3 className="mb-5 text-base font-bold text-[#1e293b] sm:text-lg sm:font-semibold">
                 ช่องทางการติดต่อสภาเภสัชกรรม
               </h3>
-              <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
+              <div className="flex flex-wrap items-center gap-3 max-sm:flex-nowrap max-sm:justify-between max-sm:gap-0">
                 {CONTACT_INFO.councilChannels.map((channel) => (
                   <a
                     key={channel.id}
@@ -133,7 +133,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={channel.label}
                     title={channel.label}
-                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#737300] text-white shadow-xs transition hover:bg-[#5a5a00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] sm:size-[38px]"
+                    className="inline-flex size-[38px] shrink-0 items-center justify-center rounded-full bg-[#737300] text-white shadow-xs transition hover:bg-[#5a5a00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:size-10"
                   >
                     <SocialIcon id={channel.id} />
                   </a>

@@ -16,14 +16,14 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
   return (
     <section
       id="news"
-      className="relative overflow-hidden bg-[#f7f7f0] pt-16 pb-24"
+      className="relative overflow-hidden bg-[#f7f7f0] pt-16 pb-24 max-sm:bg-white max-sm:pt-2 max-sm:pb-5"
     >
       {/* Subtle decorative olive SVG wave matching HomeNewsSection */}
       <svg
         aria-hidden="true"
         viewBox="0 0 1440 240"
         preserveAspectRatio="none"
-        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 w-full opacity-45 sm:h-60"
+        className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-44 w-full opacity-45 max-sm:hidden sm:h-60"
       >
         <path
           fill="#e7e9cc"
@@ -36,8 +36,8 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto w-full px-3 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3.5">
+      <div className="relative z-10 mx-auto w-full px-3 max-sm:px-0 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3 max-sm:px-5">
           <h2 className="text-xl font-bold leading-none text-[#111827] sm:text-[2.2rem]">
             ข่าวสารและกิจกรรมล่าสุด
           </h2>
@@ -52,33 +52,38 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
           )}
         </div>
 
-        {/* แสดงข่าวประชาสัมพันธ์ 6 กล่อง (2 แถว x 3 คอลัมน์บน Desktop) ตามบรีฟประชุม */}
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* แสดงข่าวประชาสัมพันธ์ 6 กล่อง (Desktop 3 คอลัมน์ / Mobile horizontal snap rail 46%) */}
+        <div
+          role="region"
+          aria-label="แถบเลื่อนข่าวสารและกิจกรรมล่าสุด"
+          tabIndex={0}
+          className="grid gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:mx-5 max-sm:flex max-sm:flex-nowrap max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:pb-[5.6px] max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid-cols-2 lg:grid-cols-3"
+        >
           {NEWS_ITEMS.map((news) => (
             <button
               key={news.id}
               type="button"
               onClick={() => setActiveNews(news)}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-white text-left shadow-[0_8px_20px_rgba(0,0,0,0.03)] transition duration-200 hover:-translate-y-[5px] hover:shadow-[0_12px_25px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
+              className="group flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-white text-left shadow-[0_8px_20px_rgba(0,0,0,0.03)] transition duration-200 hover:-translate-y-[5px] hover:shadow-[0_12px_25px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:flex-[0_0_46%] max-sm:shrink-0 max-sm:snap-start max-sm:rounded-2xl max-sm:shadow-[0_6px_16px_rgba(17,24,39,0.06)] max-sm:hover:translate-y-0"
             >
-              <div className="relative h-[220px] w-full overflow-hidden bg-[#f0f4e0]">
+              <div className="relative h-[220px] w-full overflow-hidden bg-[#f0f4e0] max-sm:h-[108px]">
                 <Image
                   src={news.image}
                   alt={news.title}
                   fill
-                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
+                  sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 46vw"
                   className="object-cover transition duration-300 group-hover:scale-105"
                 />
-                <span className="absolute right-4 top-4 rounded-full bg-[#8a9040] px-4 py-[5.6px] text-[12.8px] font-medium text-white shadow-xs">
+                <span className="absolute right-4 top-4 rounded-full bg-[#8a9040] px-4 py-[5.6px] text-[12.8px] font-medium text-white shadow-xs max-sm:top-auto max-sm:right-auto max-sm:bottom-[7.2px] max-sm:left-[7.2px] max-sm:bg-white/92 max-sm:px-[8.8px] max-sm:py-[2.9px] max-sm:text-[10.4px] max-sm:leading-[1.5] max-sm:text-[#454500] max-sm:shadow-none">
                   {news.category}
                 </span>
               </div>
 
-              <div className="flex flex-1 flex-col px-6 pt-6 pb-8">
-                <h3 className="mb-3 line-clamp-2 text-[1.15rem] font-bold leading-[1.4] text-[#111827] transition group-hover:text-[#737300]">
+              <div className="flex flex-1 flex-col px-6 pt-6 pb-8 max-sm:px-[11.2px] max-sm:pt-[10.4px] max-sm:pb-3">
+                <h3 className="mb-3 line-clamp-2 text-[1.15rem] font-bold leading-[1.4] text-[#111827] transition group-hover:text-[#737300] max-sm:mb-[5.6px] max-sm:text-[13.12px]">
                   {news.title}
                 </h3>
-                <p className="line-clamp-2 text-[0.95rem] leading-[1.6] text-[#6b7280]">
+                <p className="line-clamp-2 text-[0.95rem] leading-[1.6] text-[#6b7280] max-sm:text-[10.88px] max-sm:leading-[1.45]">
                   {news.excerpt}
                 </p>
               </div>
