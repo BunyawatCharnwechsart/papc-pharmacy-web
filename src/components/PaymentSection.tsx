@@ -209,7 +209,7 @@ export function PaymentSection() {
   });
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section className="mx-auto w-full px-3 py-14 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
       <div className="mb-6 border-b border-[#a7a365] pb-4">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#737300]">
           แจ้งชำระเงิน (Mockup)

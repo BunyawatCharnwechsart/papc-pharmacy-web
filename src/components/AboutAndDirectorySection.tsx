@@ -52,7 +52,10 @@ export function AboutAndDirectorySection() {
   }, [query, province]);
 
   return (
-    <section id="about" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <section
+      id="about"
+      className="mx-auto w-full px-3 py-14 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5"
+    >
       <div className="mb-8 border-b border-[#a7a365] pb-4">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#737300]">
           เกี่ยวกับสำนักงานฯ และเครือข่ายร้านยา

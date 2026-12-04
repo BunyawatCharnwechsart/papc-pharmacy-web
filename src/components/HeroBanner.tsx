@@ -2,175 +2,190 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
-import { ArrowRight, ChevronLeft, ChevronRight, Search } from "lucide-react";
-import { HERO_STATS } from "@/data/mockData";
+import { useCallback, useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
 
-const SLIDES = [
+interface BannerSlide {
+  id: string;
+  src: string;
+  alt: string;
+  href?: string;
+  external?: boolean;
+  linkLabel?: string;
+}
+
+const SLIDES: BannerSlide[] = [
   {
-    id: "s1",
-    badge: "สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม (สรร.)",
-    title: "ร้านยาคุณภาพ",
-    subtitle: "ยกระดับมาตรฐานบริการเภสัชกรรมชุมชน",
-    slogan:
-      "มากกว่าการมีเภสัชกรอยู่ประจำร้าน — ผ่านเกณฑ์มาตรฐาน GPP 5 หมวด 40 ข้อ และงานพัฒนาคุณภาพเพื่อความปลอดภัยของประชาชน",
-    primaryCta: { label: "สมัคร / ต่ออายุร้านยาคุณภาพ", href: "/services" },
-    secondaryCta: { label: "ตรวจสอบรายชื่อร้านยาคุณภาพ", href: "/about" },
-    bg: "from-[#f4f7ee] via-[#dce2c1] to-[#c5c178]",
+    id: "banner-manual",
+    src: "/images/banner/banner-1-manual.webp",
+    alt: "คู่มือร้านยาคุณภาพ ทำได้…ง่ายนิดเดียว — เอกสารและประกาศสำนักงานรับรองร้านยาคุณภาพ",
+    href: "/announcements",
+    linkLabel: "เปิดหน้าประกาศและดาวน์โหลดคู่มือร้านยาคุณภาพ",
   },
   {
-    id: "s2",
-    badge: "กิจกรรมประจำปี พ.ศ. 2569",
-    title: "QUALITY PHARMACY",
-    subtitle: "วันร้านยาคุณภาพ QUALITY PHARMACY DAY 2026",
-    slogan:
-      "ร่วมแลกเปลี่ยนเรียนรู้มาตรฐานร้านยาคุณภาพ แนวทาง GPP และการเชื่อมโยงร้านยาชุมชนเข้าสู่ระบบหลักประกันสุขภาพแห่งชาติ",
-    primaryCta: { label: "ดูรายละเอียดการประชุมวิชาการ", href: "/conferences" },
-    secondaryCta: { label: "อ่านข่าวประชาสัมพันธ์", href: "/news" },
-    bg: "from-[#fbfdf0] via-[#e7ebd1] to-[#cdcaa5]",
+    id: "banner-quit-smoking",
+    src: "/images/banner/banner-2-quit-smoking.webp",
+    alt: "เภสัชอาสาพาเลิกบุหรี่ — ภาพกิจกรรมเครือข่ายร้านยาคุณภาพ สภาเภสัชกรรม",
   },
   {
-    id: "s3",
-    badge: "ประกาศสภาเภสัชกรรม พ.ศ. 2569",
-    title: "ประกาศรับรองล่าสุด",
-    subtitle: "ประกาศสภาเภสัชกรรม ที่ 91–92/2569 และมาตรฐาน ที่ 47/2569",
-    slogan:
-      "ตรวจสอบประกาศรายชื่อร้านยาที่ผ่านการรับรองและต่ออายุ ระเบียบการเพิกถอน หลักเกณฑ์การประเมิน และแบบฟอร์ม ขย.10–13 ในหน้าเดียว",
-    primaryCta: { label: "ดูประกาศและเอกสารทั้งหมด", href: "/announcements" },
-    secondaryCta: { label: "ติดตามสถานะคำขอ", href: "/services" },
-    bg: "from-[#f0f4e0] via-[#dce2c1] to-[#b8b77a]",
+    id: "banner-acc-pharm",
+    src: "/images/banner/banner-3-acc-pharm.webp",
+    alt: "ระบบประเมินร้านยาคุณภาพ (Acc-Pharm) สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
+    href: "https://www.acc-pharm.com/",
+    external: true,
+    linkLabel: "เข้าสู่ระบบประเมินร้านยาคุณภาพ (Acc-Pharm)",
   },
 ];
 
+const AUTOPLAY_MS = 6000;
+
 export function HeroBanner() {
   const [current, setCurrent] = useState(0);
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const paused = hovered || focused;
 
-  useEffect(() => {
-    const timer = setInterval(() => {
-      setCurrent((prev) => (prev + 1) % SLIDES.length);
-    }, 6500);
-    return () => clearInterval(timer);
+  const prev = useCallback(() => {
+    setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
   }, []);
 
-  const prev = () => setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
-  const next = () => setCurrent((c) => (c + 1) % SLIDES.length);
-  const slide = SLIDES[current];
+  const next = useCallback(() => {
+    setCurrent((c) => (c + 1) % SLIDES.length);
+  }, []);
+
+  useEffect(() => {
+    if (paused) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    ) {
+      return;
+    }
+    const timer = window.setInterval(next, AUTOPLAY_MS);
+    return () => window.clearInterval(timer);
+  }, [paused, next]);
+
+  const handleKeyDown = (e: React.KeyboardEvent<HTMLElement>) => {
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      prev();
+    } else if (e.key === "ArrowRight") {
+      e.preventDefault();
+      next();
+    }
+  };
 
   return (
-    <section id="home" className="w-full bg-white">
-      {/* Fixed-height Banner Carousel — prevents layout jump across slides */}
-      <div className="relative h-[420px] w-full overflow-hidden bg-[#2d4a3e] sm:h-[430px] lg:h-[460px]">
-        <div
-          className={`relative flex h-full w-full items-center bg-gradient-to-br ${slide.bg} transition-all duration-500`}
+    <section
+      id="home"
+      aria-roledescription="carousel"
+      aria-label="แบนเนอร์ประชาสัมพันธ์สำนักงานรับรองร้านยาคุณภาพ"
+      tabIndex={0}
+      onKeyDown={handleKeyDown}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget as Node | null)) {
+          setFocused(false);
+        }
+      }}
+      className="relative w-full overflow-hidden bg-[#f4f7ee] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300]"
+    >
+      {/* Fixed aspect-ratio frame so height never jumps across slides (2.49:1 and 2:1) */}
+      <div className="relative aspect-[2/1] max-h-[560px] w-full">
+        {SLIDES.map((slide, idx) => {
+          const isActive = idx === current;
+          const img = (
+            <Image
+              src={slide.src}
+              alt={slide.alt}
+              fill
+              sizes="100vw"
+              priority={idx === 0}
+              className="object-contain object-center"
+            />
+          );
+
+          return (
+            <div
+              key={slide.id}
+              role="group"
+              aria-roledescription="slide"
+              aria-label={`สไลด์ที่ ${idx + 1} จาก ${SLIDES.length}`}
+              aria-hidden={!isActive}
+              className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
+                isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
+              }`}
+            >
+              {slide.href ? (
+                slide.external ? (
+                  <a
+                    href={slide.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={slide.linkLabel ?? slide.alt}
+                    className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
+                  >
+                    {img}
+                  </a>
+                ) : (
+                  <Link
+                    href={slide.href}
+                    tabIndex={isActive ? 0 : -1}
+                    aria-label={slide.linkLabel ?? slide.alt}
+                    className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
+                  >
+                    {img}
+                  </Link>
+                )
+              ) : (
+                <div className="relative h-full w-full">{img}</div>
+              )}
+            </div>
+          );
+        })}
+
+        {/* Prev / Next arrows — hidden on <=640px per reference */}
+        <button
+          type="button"
+          onClick={prev}
+          aria-label="สไลด์ก่อนหน้า"
+          className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-xs transition hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
         >
-          <div
-            className="pointer-events-none absolute inset-0"
-            style={{
-              background:
-                "linear-gradient(90deg, rgba(212,219,150,0.75) 0%, rgba(212,219,150,0.35) 45%, rgba(115,115,0,0.08) 100%)",
-            }}
-          />
-          <div className="pointer-events-none absolute -right-24 -top-24 h-80 w-80 rounded-full bg-[#737300]/10 blur-2xl" />
-          <div className="pointer-events-none absolute -bottom-24 right-1/4 h-72 w-72 rounded-full bg-[#3e4414]/10 blur-2xl" />
+          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={next}
+          aria-label="สไลด์ถัดไป"
+          className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-xs transition hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+        >
+          <ChevronRight className="h-5 w-5" aria-hidden="true" />
+        </button>
 
-          <div className="relative z-10 mx-auto grid w-full max-w-7xl items-center gap-8 px-6 pb-8 pt-4 sm:px-10 md:px-14 lg:grid-cols-12">
-            <div className="lg:col-span-8">
-              <span className="inline-flex items-center rounded-full border border-[#737300]/30 bg-white/75 px-3.5 py-1 text-xs font-semibold text-[#454500] backdrop-blur-xs sm:text-sm">
-                {slide.badge}
-              </span>
-
-              <h1 className="mt-3 line-clamp-1 text-3xl font-extrabold leading-tight tracking-tight text-[#3e4414] drop-shadow-[0_1px_1px_rgba(255,255,255,0.4)] sm:text-5xl lg:text-6xl">
-                {slide.title}
-              </h1>
-
-              <p className="mt-2 line-clamp-1 text-lg font-bold text-[#3e4414] sm:text-2xl lg:text-3xl">
-                {slide.subtitle}
-              </p>
-
-              <p className="mt-2.5 line-clamp-2 max-w-2xl text-sm font-medium leading-relaxed text-[#3e4414]/85 sm:text-base lg:text-lg">
-                {slide.slogan}
-              </p>
-
-              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center">
-                <Link
-                  href={slide.primaryCta.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl bg-[#737300] px-6 py-3 text-sm font-semibold text-white shadow-md transition hover:bg-[#5a5a00] sm:text-base"
-                >
-                  {slide.primaryCta.label}
-                  <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href={slide.secondaryCta.href}
-                  className="inline-flex items-center justify-center gap-2 rounded-xl border-2 border-[#737300] bg-white/80 px-6 py-3 text-sm font-semibold text-[#454500] backdrop-blur-xs transition hover:bg-white sm:text-base"
-                >
-                  <Search className="h-4 w-4" />
-                  {slide.secondaryCta.label}
-                </Link>
-              </div>
-            </div>
-
-            <div className="hidden justify-end lg:col-span-4 lg:flex">
-              <div className="flex flex-col items-center rounded-3xl border border-[#737300]/20 bg-white/85 p-6 shadow-xl backdrop-blur-sm">
-                <Image
-                  src="/images/council-papc-logo.png"
-                  alt="ตราสภาเภสัชกรรมและตราร้านยาคุณภาพ"
-                  width={260}
-                  height={130}
-                  className="h-auto w-60 object-contain"
-                  priority
-                />
-                <div className="mt-3 text-center text-xs font-semibold text-[#454500]">
-                  ตราสัญลักษณ์รับรองร้านยาคุณภาพ สภาเภสัชกรรม
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Left / Right Arrows */}
-          <button
-            type="button"
-            onClick={prev}
-            aria-label="สไลด์ก่อนหน้า"
-            className="absolute left-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#737300]/30 bg-white/80 text-[#3e4414] shadow-sm transition hover:bg-[#737300] hover:text-white md:inline-flex"
-          >
-            <ChevronLeft className="h-5 w-5" />
-          </button>
-          <button
-            type="button"
-            onClick={next}
-            aria-label="สไลด์ถัดไป"
-            className="absolute right-3 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-[#737300]/30 bg-white/80 text-[#3e4414] shadow-sm transition hover:bg-[#737300] hover:text-white md:inline-flex"
-          >
-            <ChevronRight className="h-5 w-5" />
-          </button>
-
-          {/* Pagination Dots */}
-          <div className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2">
-            {SLIDES.map((s, idx) => (
+        {/* Pagination dots */}
+        <div
+          className="absolute bottom-4 left-1/2 z-20 flex -translate-x-1/2 gap-2 max-sm:bottom-2.5"
+          role="group"
+          aria-label="เลือกสไลด์แบนเนอร์"
+        >
+          {SLIDES.map((s, idx) => {
+            const active = idx === current;
+            return (
               <button
                 key={s.id}
                 type="button"
                 onClick={() => setCurrent(idx)}
-                aria-label={`ไปยังสไลด์ที่ ${idx + 1}`}
-                className={`h-2.5 w-2.5 rounded-full border-2 border-[#737300] transition ${
-                  idx === current ? "scale-110 bg-[#737300]" : "bg-transparent"
+                aria-label={`ไปยังสไลด์ที่ ${idx + 1}: ${s.alt}`}
+                aria-current={active ? "true" : undefined}
+                className={`h-2.5 w-2.5 rounded-full border-2 border-[#737300] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] ${
+                  active ? "scale-110 bg-[#737300]" : "bg-white/80 hover:bg-[#dce2c1]"
                 }`}
               />
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Olive Key Stats Strip */}
-      <div className="border-b border-[#dce2c1] bg-[#fbfdf0]">
-        <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-y divide-[#dce2c1] sm:divide-y-0 lg:grid-cols-4">
-          {HERO_STATS.map((stat) => (
-            <div key={stat.label} className="px-5 py-5 sm:px-6">
-              <div className="text-2xl font-bold text-[#737300] sm:text-3xl">{stat.value}</div>
-              <div className="mt-0.5 text-sm font-semibold text-[#1f2937]">{stat.label}</div>
-              <div className="mt-0.5 text-xs text-[#6b7280]">{stat.detail}</div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

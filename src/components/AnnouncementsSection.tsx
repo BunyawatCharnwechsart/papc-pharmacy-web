@@ -1,7 +1,15 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useState } from "react";
-import { Calendar, Download, ExternalLink, FileText, Search } from "lucide-react";
+import {
+  ArrowRight,
+  Calendar,
+  Download,
+  ExternalLink,
+  FileText,
+  Search,
+} from "lucide-react";
 import { ANNOUNCEMENTS, type AnnouncementCategory } from "@/data/mockData";
 
 const CATEGORIES: ("ทั้งหมด" | AnnouncementCategory)[] = [
@@ -12,7 +20,11 @@ const CATEGORIES: ("ทั้งหมด" | AnnouncementCategory)[] = [
   "แบบฟอร์มสำนักงานฯ",
 ];
 
-export function AnnouncementsSection() {
+interface AnnouncementsSectionProps {
+  showViewAll?: boolean;
+}
+
+export function AnnouncementsSection({ showViewAll = false }: AnnouncementsSectionProps) {
   const [category, setCategory] = useState<"ทั้งหมด" | AnnouncementCategory>("ทั้งหมด");
   const [search, setSearch] = useState("");
   const [downloadedId, setDownloadedId] = useState<string | null>(null);
@@ -30,54 +42,61 @@ export function AnnouncementsSection() {
   }, [category, search]);
 
   return (
-    <section id="announcements" className="bg-white py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col justify-between gap-4 border-b border-[#a7a365] pb-4 md:flex-row md:items-end">
-          <div className="max-w-2xl">
-            <span className="text-xs font-semibold uppercase tracking-wider text-[#737300]">
-              ประกาศ กฎหมาย และเอกสารดาวน์โหลด
-            </span>
-            <h2 className="mt-1 text-2xl font-bold text-[#1f2937] sm:text-3xl">
-              ประกาศรับรองร้านยาคุณภาพ ระเบียบ และคู่มือ
-            </h2>
-            <p className="mt-1.5 text-sm text-[#4b5563] sm:text-base">
-              รวบรวมประกาศสภาเภสัชกรรม ระเบียบ หลักเกณฑ์ GPP และแบบฟอร์มจาก papc.pharmacycouncil.org ไว้ในหน้าเดียว
-            </p>
+    <section id="announcements" className="bg-white py-16">
+      <div className="mx-auto w-full px-3 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3.5">
+          <h2 className="text-xl font-bold leading-normal text-[#1f2937] sm:text-[2.1rem]">
+            ประกาศรับรองร้านยาคุณภาพ ระเบียบ และคู่มือ
+          </h2>
+          {showViewAll && (
+            <Link
+              href="/announcements"
+              className="inline-flex shrink-0 items-center gap-1.5 text-base font-semibold text-[#737300] transition hover:text-[#454500] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:text-sm"
+            >
+              <span>ดูทั้งหมด</span>
+              <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            </Link>
+          )}
+        </div>
+
+        <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
+          <div className="flex flex-wrap gap-2">
+            {CATEGORIES.map((cat) => {
+              const active = category === cat;
+              return (
+                <button
+                  key={cat}
+                  type="button"
+                  onClick={() => setCategory(cat)}
+                  className={`rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
+                    active
+                      ? "bg-[#737300] text-white shadow-xs"
+                      : "bg-[#fbfdf0] text-[#4b5563] ring-1 ring-[#dce2c1] hover:bg-[#f0f4e0] hover:text-[#737300]"
+                  }`}
+                >
+                  {cat}
+                </button>
+              );
+            })}
           </div>
 
-          <div className="relative w-full md:w-80">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]" />
+          <div className="relative w-full lg:w-80">
+            <Search
+              className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#6b7280]"
+              aria-hidden="true"
+            />
             <input
               type="text"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="ค้นหาเลขที่ประกาศหรือชื่อเอกสาร..."
-              className="w-full rounded-xl border border-[#d1d5db] bg-white py-2.5 pl-10 pr-4 text-sm text-[#1f2937] outline-none focus:border-[#737300] focus:ring-2 focus:ring-[#f0f4e0]"
+              aria-label="ค้นหาเลขที่ประกาศหรือชื่อเอกสาร"
+              className="h-12 w-full rounded-xl border border-[#d1d5db] bg-white pl-10 pr-4 text-[14.4px] text-[#1f2937] outline-none focus:border-[#737300] focus:ring-2 focus:ring-[#f0f4e0]"
             />
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-2">
-          {CATEGORIES.map((cat) => {
-            const active = category === cat;
-            return (
-              <button
-                key={cat}
-                type="button"
-                onClick={() => setCategory(cat)}
-                className={`rounded-full px-4 py-2 text-xs font-medium transition sm:text-sm ${
-                  active
-                    ? "bg-[#737300] text-white shadow-xs"
-                    : "bg-[#fbfdf0] text-[#4b5563] ring-1 ring-[#dce2c1] hover:bg-[#f0f4e0] hover:text-[#737300]"
-                }`}
-              >
-                {cat}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="mt-6 overflow-hidden rounded-2xl border border-[#dce2c1] bg-white shadow-xs">
+        <div className="mt-6 overflow-hidden rounded-[20px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.04)] ring-1 ring-[#eef1e2]">
           <div className="divide-y divide-[#eef1e2]">
             {items.map((item) => (
               <div
@@ -86,7 +105,7 @@ export function AnnouncementsSection() {
               >
                 <div className="flex items-start gap-3.5">
                   <div className="mt-0.5 flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#f0f4e0] text-[#737300] ring-1 ring-[#dce2c1]">
-                    <FileText className="h-5 w-5" />
+                    <FileText className="h-5 w-5" aria-hidden="true" />
                   </div>
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
@@ -107,7 +126,7 @@ export function AnnouncementsSection() {
                     </h3>
                     <div className="mt-1 flex items-center gap-3 text-xs text-[#6b7280]">
                       <span className="inline-flex items-center gap-1">
-                        <Calendar className="h-3.5 w-3.5 text-[#8a9040]" />
+                        <Calendar className="h-3.5 w-3.5 text-[#8a9040]" aria-hidden="true" />
                         {item.date}
                       </span>
                       <span>• {item.fileSize}</span>

@@ -26,7 +26,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full lg:contents">
       {/* Top solid olive band */}
       <div className="w-full bg-[#737300] text-white">
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-6 lg:px-8">
+        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-16">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
@@ -42,10 +42,10 @@ export function Navbar() {
               />
             </div>
             <div className="min-w-0 leading-snug">
-              <div className="text-[15px] font-bold tracking-wide text-white sm:text-xl">
+              <div className="text-[15px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl">
                 {CONTACT_INFO.officeNameShort}
               </div>
-              <div className="text-[11px] leading-tight text-white/90 sm:text-sm">
+              <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm">
                 {CONTACT_INFO.officeNameEn}
               </div>
             </div>
@@ -69,7 +69,7 @@ export function Navbar() {
         aria-label="เมนูหลัก"
         className="sticky top-0 z-50 hidden w-full border-b border-[#e5e7eb] bg-white shadow-sm lg:block"
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
+        <div className="flex w-full items-center justify-between px-4 sm:px-[30px] min-[1441px]:px-16">
           {NAV_LINKS.map((item) => {
             const active = isActiveRoute(item.href);
             return (
@@ -77,10 +77,10 @@ export function Navbar() {
                 key={item.href}
                 href={item.href}
                 aria-current={active ? "page" : undefined}
-                className={`relative flex-1 py-3.5 text-center text-base font-medium transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] ${
+                className={`relative flex-1 py-5 text-center text-sm font-medium transition focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] ${
                   active
-                    ? "font-semibold text-[#737300]"
-                    : "text-[#374151] hover:text-[#737300]"
+                    ? "text-[#737300]"
+                    : "text-[#4b5563] hover:text-[#737300]"
                 }`}
               >
                 <span>{item.label}</span>

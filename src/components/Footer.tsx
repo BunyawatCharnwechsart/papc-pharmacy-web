@@ -7,7 +7,7 @@ import {
 } from "@/data/mockData";
 
 function SocialIcon({ id }: { id: CouncilChannelId }) {
-  const cls = "h-4 w-4 sm:h-5 sm:w-5";
+  const cls = "h-4 w-4 sm:h-[18px] sm:w-[18px]";
   switch (id) {
     case "website":
       return <Globe className={cls} aria-hidden="true" />;
@@ -46,11 +46,11 @@ function SocialIcon({ id }: { id: CouncilChannelId }) {
 
 function FooterLinkRow({ item }: { item: FooterLinkItem }) {
   const content = (
-    <span className="inline-flex flex-wrap items-baseline gap-x-1.5 text-sm leading-snug">
-      <span className="font-semibold text-[#1f2937] transition group-hover:text-[#737300]">
+    <span className="inline-flex flex-wrap items-baseline gap-x-1.5 text-[15px] leading-snug">
+      <span className="font-semibold text-[#1e293b] transition group-hover:text-[#737300]">
         {item.label}
       </span>
-      <span className="text-[#6b7280] transition group-hover:text-[#454500]">
+      <span className="text-sm text-[#64748b] transition group-hover:text-[#454500]">
         {item.description}
       </span>
     </span>
@@ -81,23 +81,23 @@ function FooterLinkRow({ item }: { item: FooterLinkItem }) {
 
 export function Footer() {
   return (
-    <footer id="contact" className="border-t border-[#c9cc9c] bg-[#f7f7f7] text-[#374151]">
-      <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
+    <footer id="contact" className="border-t border-[#c9cc9c] bg-[#f9f9f9] text-[#334155]">
+      <div className="mx-auto w-full px-3 py-12 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+        <div className="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.5fr] lg:gap-16">
           {/* Left column: Contact info + 8 Council social channels */}
-          <div className="lg:col-span-6">
-            <h2 className="text-2xl font-bold text-[#1f2937] sm:text-3xl">
+          <div>
+            <h2 className="mb-6 text-[19.2px] font-bold leading-normal text-[#1e293b] sm:text-[25.6px] md:text-[32px]">
               ติดต่อสำนักงานรับรองร้านยาคุณภาพ
             </h2>
 
-            <p className="mt-3 text-sm leading-relaxed text-[#4b5563] sm:text-base">
+            <p className="text-[14.7px] leading-[1.6] text-[#475569] sm:text-[15px]">
               {CONTACT_INFO.officeName} {CONTACT_INFO.addressLine1}{" "}
               {CONTACT_INFO.addressLine2}
             </p>
 
-            <div className="mt-4 space-y-1.5 text-sm text-[#374151] sm:text-base">
+            <div className="mt-4 space-y-3 text-[15px] text-[#334155]">
               <p>
-                <span className="font-bold text-[#1f2937]">โทรศัพท์ :</span>{" "}
+                <span className="font-semibold text-[#1e293b]">โทรศัพท์ :</span>{" "}
                 <a
                   href={CONTACT_INFO.phoneHref}
                   className="transition hover:text-[#737300] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
@@ -106,11 +106,11 @@ export function Footer() {
                 </a>
               </p>
               <p>
-                <span className="font-bold text-[#1f2937]">โทรสาร :</span>{" "}
+                <span className="font-semibold text-[#1e293b]">โทรสาร :</span>{" "}
                 <span>{CONTACT_INFO.fax}</span>
               </p>
               <p>
-                <span className="font-bold text-[#1f2937]">Email :</span>{" "}
+                <span className="font-semibold text-[#1e293b]">Email :</span>{" "}
                 <a
                   href={`mailto:${CONTACT_INFO.email}`}
                   className="transition hover:text-[#737300] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
@@ -120,11 +120,11 @@ export function Footer() {
               </p>
             </div>
 
-            <div className="mt-6">
-              <h3 className="text-base font-bold text-[#1f2937]">
+            <div className="mt-8">
+              <h3 className="mb-5 text-base font-bold text-[#1e293b] sm:text-lg sm:font-semibold">
                 ช่องทางการติดต่อสภาเภสัชกรรม
               </h3>
-              <div className="mt-3 flex flex-wrap items-center gap-1.5 sm:gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5 sm:gap-3">
                 {CONTACT_INFO.councilChannels.map((channel) => (
                   <a
                     key={channel.id}
@@ -133,7 +133,7 @@ export function Footer() {
                     rel="noopener noreferrer"
                     aria-label={channel.label}
                     title={channel.label}
-                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#737300] text-white shadow-xs transition hover:bg-[#5a5a00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] sm:h-10 sm:w-10"
+                    className="inline-flex size-9 shrink-0 items-center justify-center rounded-full bg-[#737300] text-white shadow-xs transition hover:bg-[#5a5a00] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] sm:size-[38px]"
                   >
                     <SocialIcon id={channel.id} />
                   </a>
@@ -143,10 +143,12 @@ export function Footer() {
           </div>
 
           {/* Right column: Related links + Policy & PDPA in 2-column directory layout */}
-          <div className="lg:col-span-6">
+          <div>
             <div>
-              <h3 className="text-base font-bold text-[#1f2937]">ลิงก์ที่เกี่ยวข้อง</h3>
-              <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              <h3 className="mb-5 text-base font-bold text-[#1e293b] sm:text-lg sm:font-semibold">
+                ลิงก์ที่เกี่ยวข้อง
+              </h3>
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                 {CONTACT_INFO.relatedLinks.map((item) => (
                   <li key={item.label}>
                     <FooterLinkRow item={item} />
@@ -155,11 +157,11 @@ export function Footer() {
               </ul>
             </div>
 
-            <div className="mt-7 border-t border-[#e5e7eb] pt-5">
-              <h3 className="text-base font-bold text-[#1f2937]">
+            <div className="mt-8 border-t border-[#e5e7eb] pt-6">
+              <h3 className="mb-5 text-base font-bold text-[#1e293b] sm:text-lg sm:font-semibold">
                 นโยบายและข้อมูลส่วนบุคคล
               </h3>
-              <ul className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 sm:grid-cols-2">
+              <ul className="grid grid-cols-1 gap-x-6 gap-y-3 sm:grid-cols-2">
                 {CONTACT_INFO.policyLinks.map((item) => (
                   <li key={item.label}>
                     <FooterLinkRow item={item} />
@@ -172,7 +174,7 @@ export function Footer() {
       </div>
 
       {/* Bottom full-width solid olive bar */}
-      <div className="w-full bg-[#737300] px-4 py-3.5 text-center text-sm font-medium text-white">
+      <div className="w-full bg-[#737300] px-3 py-3.5 text-center text-[15.2px] font-normal text-white/95 sm:px-8 sm:py-5 sm:text-sm">
         {CONTACT_INFO.copyrightText}
       </div>
     </footer>

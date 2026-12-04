@@ -48,11 +48,14 @@ export interface AnnouncementItem {
 export interface ConferenceItem {
   id: string;
   title: string;
+  day: string;
+  month: string;
   date: string;
   format: "Online (Zoom)" | "On-site" | "Hybrid";
   cpeCredits: string;
   status: "เปิดรับสมัคร" | "เร็วๆ นี้" | "ปิดรับสมัครแล้ว";
   audience: string;
+  image: string;
   url: string;
 }
 
@@ -64,6 +67,7 @@ export interface NewsItem {
   category: string;
   date: string;
   accent: string;
+  image: string;
   url: string;
 }
 
@@ -590,31 +594,40 @@ export const CONFERENCES: ConferenceItem[] = [
   {
     id: "c1",
     title: "วันร้านยาคุณภาพ QUALITY PHARMACY DAY 2026",
+    day: "2569",
+    month: "ประจำปี",
     date: "ประจำปี พ.ศ. 2569",
     format: "Hybrid",
     cpeCredits: "หน่วยกิต CPE",
     status: "เปิดรับสมัคร",
     audience: "เภสัชกรร้านยาคุณภาพและผู้สนใจทั่วไป",
+    image: "/images/highlight/highlight1.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=4239&catid=81`,
   },
   {
     id: "c2",
     title: "การอบรมหนังสือรับรองผู้มีหน้าที่ปฏิบัติการในร้านยา (รอบที่ 130)",
+    day: "130",
+    month: "รอบที่",
     date: "ระยะเวลา 6 ชม.",
     format: "Online (Zoom)",
     cpeCredits: "6.0 หน่วยกิต CPE",
     status: "เปิดรับสมัคร",
     audience: "เภสัชกรผู้มีหน้าที่ปฏิบัติการในร้านยา",
+    image: "/images/highlight/highlight2.png",
     url: `${PAPC_BASE}/index.php?option=training&subpage=training_detail&id=1&round=130`,
   },
   {
     id: "c3",
     title: "หัวข้อการอบรมและการสมัครหลักสูตรพัฒนาคุณภาพร้านยาทั้งหมด",
+    day: "2569",
+    month: "ตลอดปี",
     date: "ตลอดปี พ.ศ. 2569",
     format: "Hybrid",
     cpeCredits: "ตามหลักสูตร",
     status: "เปิดรับสมัคร",
     audience: "เภสัชกรชุมชนและผู้ตรวจประเมินร้านยาคุณภาพ",
+    image: "/images/highlight/highlight3.png",
     url: `${PAPC_BASE}/index.php?option=training&subpage=training`,
   },
 ];
@@ -631,6 +644,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "กิจกรรมเด่น",
     date: "ปี 2569",
     accent: "from-emerald-600 to-teal-700",
+    image: "/images/highlight/highlight1.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=4239&catid=81`,
   },
   {
@@ -643,6 +657,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "ประกาศสำคัญ",
     date: "ปี 2569",
     accent: "from-teal-600 to-cyan-700",
+    image: "/images/highlight/highlight2.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=4142&catid=50`,
   },
   {
@@ -655,6 +670,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "องค์ความรู้ GPP",
     date: "บทความวิชาการ",
     accent: "from-emerald-700 to-lime-700",
+    image: "/images/highlight/highlight3.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2696&catid=52`,
   },
   {
@@ -667,6 +683,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "กฎหมายและจรรยาบรรณ",
     date: "บทความวิชาการ",
     accent: "from-sky-600 to-blue-700",
+    image: "/images/highlight/highlight4.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2695&catid=52`,
   },
   {
@@ -679,6 +696,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "ระบบสุขภาพ",
     date: "บทความวิชาการ",
     accent: "from-amber-600 to-orange-700",
+    image: "/images/about/about.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2081&catid=52`,
   },
   {
@@ -691,6 +709,7 @@ export const NEWS_ITEMS: NewsItem[] = [
     category: "นโยบาย PDPA",
     date: "ประกาศสำนักงาน",
     accent: "from-indigo-600 to-emerald-700",
+    image: "/images/location/location1.png",
     url: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2790&catid=52`,
   },
 ];

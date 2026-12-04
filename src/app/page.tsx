@@ -3,15 +3,17 @@ import { ConferencesSection } from "@/components/ConferencesSection";
 import { HeroBanner } from "@/components/HeroBanner";
 import { NewsSection } from "@/components/NewsSection";
 import { ServiceCardsSection } from "@/components/ServiceCardsSection";
+import { SidebarTabsSection } from "@/components/SidebarTabsSection";
 
 export default function HomePage() {
   return (
     <>
       <HeroBanner />
+      <SidebarTabsSection />
       <ServiceCardsSection />
-      <AnnouncementsSection />
-      <ConferencesSection />
-      <NewsSection />
+      <AnnouncementsSection showViewAll />
+      <ConferencesSection showViewAll />
+      <NewsSection showViewAll />
     </>
   );
 }

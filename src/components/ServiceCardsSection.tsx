@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import {
-  ArrowRight,
   ClipboardCheck,
   FilePlus2,
   MessageSquareWarning,
@@ -39,56 +38,41 @@ export function ServiceCardsSection() {
   };
 
   return (
-    <section id="services" className="border-y border-[#dce2c1] bg-[#f4f7ee] py-14">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8 border-b border-[#a7a365] pb-4">
-          <span className="text-xs font-semibold uppercase tracking-wider text-[#737300]">
-            งานบริการออนไลน์
-          </span>
-          <h2 className="mt-1 text-2xl font-bold text-[#1f2937] sm:text-3xl">
+    <section id="services" className="bg-[#f9f9f6] py-14 sm:pt-12 sm:pb-14">
+      <div className="mx-auto w-full px-3 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+        {/* 4 กล่องบริการหลักพอดี ไม่มีปุ่ม "ดูทั้งหมด" ตามบรีฟประชุม */}
+        <div className="mb-8 max-sm:mb-3.5">
+          <h2 className="text-xl font-bold leading-normal text-[#1f2937] sm:text-[2.1rem]">
             บริการหลักสำหรับร้านยาและประชาชน
           </h2>
-          <p className="mt-1.5 text-sm text-[#4b5563] sm:text-base">
-            เลือกบริการที่ต้องการเพื่อเริ่มต้นดำเนินการ สมัครใหม่ ต่ออายุ ตรวจสอบสถานะ หรือแจ้งข้อร้องเรียน
-          </p>
         </div>
 
-        {/* 4 กล่องบริการหลักพอดี ไม่มีปุ่ม "ดูทั้งหมด" ตามบรีฟประชุม 15:00 น. */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {SERVICES.map((service) => {
             const Icon = ICONS[service.id];
             return (
-              <div
+              <button
                 key={service.id}
-                className="group flex flex-col justify-between rounded-2xl border border-[#dce2c1] bg-white p-6 shadow-xs transition hover:-translate-y-0.5 hover:border-[#737300] hover:shadow-md"
+                type="button"
+                onClick={() => openModal(service)}
+                className="group relative flex min-h-[240px] cursor-pointer flex-col justify-end rounded-[20px] bg-white p-8 text-left shadow-[0_10px_30px_rgba(0,0,0,0.03)] transition duration-200 hover:-translate-y-2 hover:shadow-[0_15px_40px_rgba(0,0,0,0.07)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#f0f4e0] text-[#737300] transition group-hover:bg-[#737300] group-hover:text-white">
-                      <Icon className="h-6 w-6" />
-                    </div>
-                    <span className="rounded-full bg-[#fbfdf0] px-2.5 py-1 text-xs font-medium text-[#454500] ring-1 ring-[#dce2c1]">
-                      {service.badge}
-                    </span>
-                  </div>
+                <span
+                  aria-hidden="true"
+                  className="absolute right-6 top-6 flex size-[83px] items-center justify-center rounded-full bg-[linear-gradient(219deg,#f2f1e4,#cdcaa5)] text-[#737300] transition duration-200 group-hover:scale-105"
+                >
+                  <Icon className="size-[44px] stroke-[1.4]" />
+                </span>
 
-                  <h3 className="mt-5 text-lg font-semibold text-[#1f2937]">
+                <div className="pt-[88px]">
+                  <h3 className="mb-2.5 text-[22px] font-bold leading-[1.2] text-[#797a2e] sm:text-[24px]">
                     {service.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#4b5563]">
+                  <p className="line-clamp-3 text-[13px] leading-[1.4] text-[#444]">
                     {service.description}
                   </p>
                 </div>
-
-                <button
-                  type="button"
-                  onClick={() => openModal(service)}
-                  className="mt-6 inline-flex items-center justify-between rounded-xl bg-[#fbfdf0] px-4 py-2.5 text-sm font-semibold text-[#454500] ring-1 ring-[#cdcaa5] transition group-hover:bg-[#737300] group-hover:text-white group-hover:ring-[#737300]"
-                >
-                  <span>{service.ctaLabel}</span>
-                  <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
+              </button>
             );
           })}
         </div>
@@ -118,7 +102,7 @@ export function ServiceCardsSection() {
               <button
                 type="button"
                 onClick={() => setSelected(null)}
-                className="rounded-lg p-1.5 text-[#6b7280] hover:bg-[#f3f4f6]"
+                className="rounded-lg p-1.5 text-[#6b7280] hover:bg-[#f3f4f6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
                 aria-label="ปิดหน้าต่าง"
               >
                 <X className="h-5 w-5" />
@@ -186,7 +170,7 @@ export function ServiceCardsSection() {
                 <a
                   href={selected.href}
                   target="_blank"
-                  rel="noreferrer"
+                  rel="noopener noreferrer"
                   className="rounded-xl bg-[#737300] px-5 py-2 text-sm font-semibold text-white hover:bg-[#5a5a00]"
                 >
                   ไปที่ระบบดำเนินการ
