@@ -1,16 +1,34 @@
-import Image from "next/image";
+import { ClipboardCheck, FilePlus2, MessageSquareWarning, RefreshCw } from "lucide-react";
+import { CONTACT_INFO } from "@/data/mockData";
 import styles from "./EServiceSection.module.css";
 
-// Ported 1:1 from https://pharmacy-web-olive.vercel.app/home (E-Service).
-// Links go to the Pharmacy Council e-service login (mockup — no backend here).
-const ESERVICE_URL =
-  "https://www.pharmacycouncil.org/index.php?option=com_plecenter_login&view=eservice";
-
+// Layout ported 1:1 from https://pharmacy-web-olive.vercel.app/home (E-Service).
+// Services of the Office of Pharmacy Accreditation (mockup — links go to the real systems).
 const E_SERVICES = [
-  { title: "คำขอสมาชิก", desc: "ขอสมัครสมาชิกสภาเภสัชกรรม", icon: "/images/eservice/member.png" },
-  { title: "คำขอรหัสผ่าน", desc: "ขอรหัสผ่านสมาชิกสภาเภสัชกรรม", icon: "/images/eservice/password.png" },
-  { title: "ต่อใบอนุญาต", desc: "ต่ออายุใบอนุญาตผู้ประกอบวิชาชีพเภสัชกรรม", icon: "/images/eservice/license.png" },
-  { title: "ประกาศนียบัตร", desc: "คำขอประกาศนียบัตรวิชาชีพเภสัชกรรม", icon: "/images/eservice/certificate.png" },
+  {
+    title: "สมัครใหม่",
+    desc: "ยื่นคำขอรับรองร้านยาคุณภาพผ่านระบบ Acc-Pharm",
+    Icon: FilePlus2,
+    href: CONTACT_INFO.accPharmUrl,
+  },
+  {
+    title: "ต่ออายุร้านยาคุณภาพ",
+    desc: "ยื่นคำขอต่ออายุการรับรองก่อนใบรับรองหมดอายุ",
+    Icon: RefreshCw,
+    href: CONTACT_INFO.accPharmUrl,
+  },
+  {
+    title: "ติดตามสถานะการรับรอง",
+    desc: "ตรวจสอบความคืบหน้าคำขอ นัดหมายตรวจ และผลการพิจารณา",
+    Icon: ClipboardCheck,
+    href: CONTACT_INFO.accPharmUrl,
+  },
+  {
+    title: "รับเรื่องร้องเรียนร้านยาคุณภาพ",
+    desc: "แจ้งข้อร้องเรียนเกี่ยวกับการให้บริการของร้านยาคุณภาพ",
+    Icon: MessageSquareWarning,
+    href: "https://papc.pharmacycouncil.org/index.php?option=complaint&subpage=complaint",
+  },
 ];
 
 export function EServiceSection() {
@@ -26,13 +44,13 @@ export function EServiceSection() {
           {E_SERVICES.map((s) => (
             <a
               key={s.title}
-              href={ESERVICE_URL}
+              href={s.href}
               target="_blank"
               rel="noopener noreferrer"
               className={styles.card}
             >
               <div className={styles.iconCircle}>
-                <Image src={s.icon} alt="" width={40} height={40} className={styles.icon} />
+                <s.Icon className={styles.icon} strokeWidth={1.8} color="#737300" aria-hidden="true" />
               </div>
               <h3 className={styles.cardTitle}>{s.title}</h3>
               <p className={styles.cardDesc}>{s.desc}</p>

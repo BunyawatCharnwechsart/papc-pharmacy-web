@@ -48,7 +48,7 @@
   align-items: center;
   justify-content: center;
 }
-.icon { width: 40px; height: 100%; object-fit: contain; }
+.icon { width: 40px; height: 40px; }
 .cardTitle { color: #797a2e; font-size: 26px; font-weight: 700; margin: auto 0 10px; line-height: 1.2; }
 .cardDesc {
   color: #444;
@@ -85,6 +85,7 @@
     display: flex;
     grid-template-columns: none;
     gap: 10px;
+    align-items: stretch;
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding: 2px 0.75rem 8px 0;
@@ -106,7 +107,8 @@
   }
   .card:hover { transform: none; box-shadow: none; }
   .iconCircle { position: static; width: 56px; height: 56px; margin: 0 auto 10px; }
-  .card .cardTitle { width: 100%; font-size: 13px; margin: 0; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .cardTitle { width: 100%; font-size: 13px; margin: 0; line-height: 1.3; }
+  .card { height: auto; }
   .cardDesc { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
