@@ -3,7 +3,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface BannerSlide {
   id: string;
@@ -146,24 +145,6 @@ export function HeroBanner() {
             </div>
           );
         })}
-
-        {/* Prev / Next arrows — hidden on <=640px per reference */}
-        <button
-          type="button"
-          onClick={prev}
-          aria-label="สไลด์ก่อนหน้า"
-          className="absolute left-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-xs transition hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
-        >
-          <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-        </button>
-        <button
-          type="button"
-          onClick={next}
-          aria-label="สไลด์ถัดไป"
-          className="absolute right-4 top-1/2 z-20 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur-xs transition hover:bg-black/50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
-        >
-          <ChevronRight className="h-5 w-5" aria-hidden="true" />
-        </button>
 
         {/* Pagination dots */}
         <div
