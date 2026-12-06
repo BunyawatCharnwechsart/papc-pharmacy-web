@@ -52,3 +52,12 @@
   .meetingTitle { font-size: 1.05rem; }
   .detailRowFlex { flex-direction: column; align-items: flex-start; gap: 0.75rem; }
 }
+
+/* Whole card is clickable via the title link */
+.meetingCard { position: relative; transition: background 0.2s; border-radius: 12px; }
+.meetingCard:hover { background: #fafaf3; }
+.meetingCard:hover .meetingTitle { color: #737300; }
+.cardLink { color: inherit; text-decoration: none; }
+.cardLink::after { content: ""; position: absolute; inset: 0; border-radius: 12px; z-index: 1; }
+.cardLink:focus-visible { outline: none; }
+.cardLink:focus-visible::after { outline: 2px solid #737300; outline-offset: 4px; }

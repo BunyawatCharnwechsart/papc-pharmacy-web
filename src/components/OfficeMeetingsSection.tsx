@@ -2,57 +2,10 @@ import Image from "next/image";
 import { CalendarDays, MapPin, Tag, Users } from "lucide-react";
 import styles from "./OfficeMeetingsSection.module.css";
 
+import Link from "next/link";
+import { MEETINGS } from "@/data/meetings";
+
 // Layout ported 1:1 from https://pharmacy-web-olive.vercel.app/home (HomeMeetings); mockup data.
-interface Meeting {
-  day: string;
-  month: string;
-  title: string;
-  place: string;
-  dates: string;
-  audiences: { label: string; active?: boolean }[];
-  capacity: string;
-  category: string;
-  image: string;
-}
-
-const PLACE = "ห้อง Sapphire 204-206 ศูนย์การประชุม อิมแพ็ค ฟอรั่ม เมืองทองธานี จังหวัดนนทบุรี";
-
-const MEETINGS: Meeting[] = [
-  {
-    day: "2",
-    month: "พ.ค.",
-    title: "สภาเภสัชกรรมเปิดอบรมหลักสูตรรอบรมระยะสั้นการบริบาลทางเภสัชกรรม(สาขาปฐมภูมิ) รุ่นที่ 5",
-    place: PLACE,
-    dates: "02 พ.ค. 2569 - 13 ก.ย. 2569",
-    audiences: [{ label: "บุคคลทั่วไป" }, { label: "เภสัชกร", active: true }],
-    capacity: "100 คน",
-    category: "ราชวิทยาลัย",
-    image: "/images/meetings/meeting-1.jpg",
-  },
-  {
-    day: "1",
-    month: "มี.ค.",
-    title: "Pharmacy Research and Innovation Summit 2025: (PRIS2025) Synergizing for the better future",
-    place: PLACE,
-    dates: "02 มี.ค. 2569 - 13 มี.ค. 2569",
-    audiences: [{ label: "เภสัชกร", active: true }],
-    capacity: "100 คน",
-    category: "ราชวิทยาลัย",
-    image: "/images/meetings/meeting-2.jpg",
-  },
-  {
-    day: "13",
-    month: "ก.พ.",
-    title: "การฝึกอบรม ประกาศนียบัตรวิชาชีพเภสัชกรรม (สาขาบริหารจัดการผลิตภัณฑ์สมุนไพร) รุ่นที่ 3",
-    place: PLACE,
-    dates: "02 พ.ค. 2569 - 13 ก.ย. 2569",
-    audiences: [{ label: "บุคคลทั่วไป" }],
-    capacity: "100 คน",
-    category: "ราชวิทยาลัย",
-    image: "/images/meetings/meeting-3.jpg",
-  },
-];
-
 export function OfficeMeetingsSection() {
   return (
     <section className={styles.section} aria-labelledby="office-meetings-heading">
@@ -71,7 +24,12 @@ export function OfficeMeetingsSection() {
                 <span className={styles.dateMonth}>{m.month}</span>
               </div>
               <div className={styles.meetingContent}>
-                <h3 className={styles.meetingTitle}>{m.title}</h3>
+                <h3 className={styles.meetingTitle}>
+                  {/* Stretched link: the whole card opens the detail page */}
+                  <Link href={`/meetings/${m.id}`} className={styles.cardLink}>
+                    {m.title}
+                  </Link>
+                </h3>
                 <div className={styles.meetingDetails}>
                   <div className={styles.detailRow}>
                     <span className={styles.detailIcon}>
