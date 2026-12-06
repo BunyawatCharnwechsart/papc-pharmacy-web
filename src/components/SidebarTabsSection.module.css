@@ -616,3 +616,20 @@
   overflow: visible;
   text-overflow: clip;
 }
+
+/* History tab: collapse the long original text on phones only */
+.histMore { display: none; }
+@media (max-width: 640px) {
+  .histCollapsed { max-height: 34rem; overflow: hidden; position: relative; }
+  .histCollapsed::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 7rem;
+    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #fff);
+  }
+  .histMore {
+    display: block; width: 100%; margin: 0.75rem 0 0; padding: 0.75rem 1rem;
+    border: 2px solid #737300; border-radius: 12px; background: #fff; color: #737300;
+    font: inherit; font-weight: 600; cursor: pointer;
+  }
+  .histMore:hover { background: #737300; color: #fff; }
+  .histMore:focus-visible { outline: 2px solid #737300; outline-offset: 3px; }
+}
