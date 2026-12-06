@@ -1,9 +1,9 @@
 import { AnnouncementsSection } from "@/components/AnnouncementsSection";
 import { ConferencesSection } from "@/components/ConferencesSection";
+import { EServiceSection } from "@/components/EServiceSection";
 import { HeroBanner } from "@/components/HeroBanner";
 import { HighlightSection } from "@/components/HighlightSection";
 import { NewsSection } from "@/components/NewsSection";
-import { ServiceCardsSection } from "@/components/ServiceCardsSection";
 import { SidebarTabsSection } from "@/components/SidebarTabsSection";
 
 export default function HomePage() {
@@ -12,7 +12,7 @@ export default function HomePage() {
       <HeroBanner />
       <SidebarTabsSection />
       <HighlightSection />
-      <ServiceCardsSection />
+      <EServiceSection />
       <AnnouncementsSection showViewAll />
       <ConferencesSection showViewAll />
       <NewsSection showViewAll />
