@@ -7,7 +7,7 @@ import styles from "./EServiceSection.module.css";
 const E_SERVICES = [
   {
     title: "สมัครใหม่",
-    desc: "ยื่นคำขอรับรองร้านยาคุณภาพผ่านระบบ Acc-Pharm",
+    desc: "ยื่นคำขอรับรองร้านยาคุณภาพผ่านระบบ Acc‑Pharm",
     Icon: FilePlus2,
     href: CONTACT_INFO.accPharmUrl,
   },
