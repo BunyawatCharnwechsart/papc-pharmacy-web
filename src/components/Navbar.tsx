@@ -15,11 +15,11 @@ interface NavItem {
 
 const NAV_LINKS: NavItem[] = [
   { label: "หน้าหลัก", href: "/" },
-  { label: "การบริการ", href: "/services" },
+  { label: "งานบริการ", href: "/services" },
   { label: "ข่าวสาร", href: "/news" },
   { label: "ดาวน์โหลด", href: "/announcements" },
   { label: "ติดต่อ", href: "/contact" },
-  { label: "สมัคร", href: "https://www.acc-pharm.com/", external: true },
+  { label: "สมัครร้านยาคุณภาพ", href: "https://www.acc-pharm.com/", external: true },
 ];
 
 /** ปุ่มเข้าสู่ระบบ (Mockup: ลิงก์ไประบบ acc-pharm ของจริง ไม่มี Backend ในเว็บนี้) */
