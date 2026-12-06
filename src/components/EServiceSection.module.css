@@ -1,10 +1,10 @@
 /* Ported 1:1 from https://pharmacy-web-olive.vercel.app/home (PopularServices "E-Service") */
-/* Gradient background (user request 2026-12-06): tints of brand olive #737300 */
+/* Gradient background top -> bottom (user request 2026-12-06): tints of brand olive #737300 */
 .section {
   margin: auto;
   padding: 40px 0 48px;
   background: linear-gradient(
-    135deg,
+    180deg,
     color-mix(in srgb, #737300 4%, #fff) 0%,
     color-mix(in srgb, #737300 14%, #fff) 55%,
     color-mix(in srgb, #737300 32%, #fff) 100%
