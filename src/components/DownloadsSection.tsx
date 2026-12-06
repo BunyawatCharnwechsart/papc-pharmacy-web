@@ -77,8 +77,7 @@ function Dropdown({ label, icon, options, value, onChange }: DropdownProps) {
 }
 
 export function DownloadsSection() {
-  // Sidebar category; the search-box dropdown also allows "ทั้งหมด"
-  const [category, setCategory] = useState(DOWNLOAD_CATEGORIES[0].name);
+  const [category, setCategory] = useState(ALL);
   const [year, setYear] = useState(ALL);
   const [draft, setDraft] = useState("");
   const [keyword, setKeyword] = useState("");
@@ -162,15 +161,15 @@ export function DownloadsSection() {
         <aside className={styles.sidebar}>
           <h2 className={styles.sidebarTitle}>ประเภทเอกสาร</h2>
           <nav className={styles.sidebarNav} aria-label="ประเภทเอกสาร">
-            {DOWNLOAD_CATEGORIES.map((c) => (
+            {categoryOptions.map((o) => (
               <button
-                key={c.name}
+                key={o.value}
                 type="button"
-                className={`${styles.sidebarLink} ${category === c.name ? styles.sidebarLinkActive : ""}`}
-                aria-pressed={category === c.name}
-                onClick={() => setCategory(c.name)}
+                className={`${styles.sidebarLink} ${category === o.value ? styles.sidebarLinkActive : ""}`}
+                aria-pressed={category === o.value}
+                onClick={() => setCategory(o.value)}
               >
-                {c.name}
+                {o.label}
               </button>
             ))}
           </nav>
