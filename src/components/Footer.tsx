@@ -170,7 +170,7 @@ export function Footer() {
         <div className={styles.right}>
           <div>
             <h4>บริการของสำนักงาน</h4>
-            <div className={styles.phoneGrid}>
+            <div className={`${styles.phoneGrid} ${styles.serviceGrid}`}>
               {serviceColumns.map((col, i) => (
                 <ul key={i}>
                   {col.map((link) => (
@@ -199,10 +199,9 @@ export function Footer() {
 
           <div className={styles.services}>
             <h4>นโยบายและข้อมูลส่วนบุคคล</h4>
-            <p className={styles.servicesLinks}>
-              {CONTACT_INFO.policyLinks.map((link, i) => (
-                <span key={link.label}>
-                  {i > 0 && "  "}
+            <ul className={styles.linkList}>
+              {CONTACT_INFO.policyLinks.map((link) => (
+                <li key={link.label}>
                   <a
                     href={link.href}
                     target="_blank"
@@ -210,10 +209,11 @@ export function Footer() {
                     className={styles.serviceLink}
                   >
                     {link.label}
+                    <span className="sr-only"> (เปิดในแท็บใหม่)</span>
                   </a>
-                </span>
+                </li>
               ))}
-            </p>
+            </ul>
           </div>
         </div>
       </div>

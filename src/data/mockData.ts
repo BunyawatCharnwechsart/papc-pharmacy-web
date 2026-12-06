@@ -146,7 +146,7 @@ export const CONTACT_INFO = {
       href: "/about",
     },
     {
-      label: "สมัครใหม่/ต่ออายุ/ติดตามสถานะ",
+      label: "สมัครใหม่ / ต่ออายุ / ติดตามสถานะ",
       description: "acc-pharm.com",
       href: "https://www.acc-pharm.com/",
       external: true,
@@ -158,12 +158,12 @@ export const CONTACT_INFO = {
       external: true,
     },
     {
-      label: "ประชุมวิชาการ/หัวข้อการอบรม",
+      label: "ประชุมวิชาการ / หัวข้อการอบรม",
       description: "กำหนดการและหลักสูตรอบรม",
       href: "/conferences",
     },
     {
-      label: "แนะนำ/ร้องเรียน/ติชม",
+      label: "แนะนำ / ร้องเรียน / ติชม",
       description: "ติดต่อสำนักงานรับรองฯ",
       href: "/contact",
     },
