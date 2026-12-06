@@ -2,9 +2,10 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { QualityPharmacyPanel } from "./QualityPharmacyPanel";
 import styles from "./SidebarTabsSection.module.css";
 
-type TabId = "history" | "vision" | "committee" | "location";
+type TabId = "history" | "vision" | "committee" | "pharmacies" | "location";
 
 interface MenuItem {
   id: TabId;
@@ -15,6 +16,7 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "history", label: "ประวัติความเป็นมา" },
   { id: "vision", label: "วิสัยทัศน์และพันธกิจ" },
   { id: "committee", label: "คณะกรรมการบริหาร" },
+  { id: "pharmacies", label: "รายชื่อร้านยาคุณภาพ" },
   { id: "location", label: "ติดต่อและสถานที่ตั้ง" },
 ];
 
@@ -503,6 +505,7 @@ export function SidebarTabsSection() {
               {isActive && item.id === "history" && <HistoryPanel />}
               {isActive && item.id === "vision" && <VisionMissionPanel />}
               {isActive && item.id === "committee" && <CommitteePanel />}
+              {isActive && item.id === "pharmacies" && <QualityPharmacyPanel />}
               {isActive && item.id === "location" && <LocationPanel />}
             </div>
           );
