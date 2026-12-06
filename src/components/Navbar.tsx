@@ -140,16 +140,14 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            <div className="flex h-[55px] w-[55px] shrink-0 items-center justify-center overflow-hidden rounded-full bg-white shadow-sm">
-              <Image
-                src="/images/logo/pharmacy-council-seal.png"
-                alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
-                width={55}
-                height={55}
-                className="h-[55px] w-[55px] object-contain p-1"
-                priority
-              />
-            </div>
+            <Image
+              src="/images/logo/pharmacy-council-seal.png"
+              alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
+              width={39}
+              height={55}
+              className="h-[55px] w-auto shrink-0"
+              priority
+            />
             <div className="min-w-0 leading-snug">
               <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
@@ -253,15 +251,13 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full bg-white">
-                <Image
-                  src="/images/logo/pharmacy-council-seal.png"
-                  alt="ตราสภาเภสัชกรรม"
-                  width={40}
-                  height={40}
-                  className="h-10 w-10 object-contain p-1"
-                />
-              </div>
+              <Image
+                src="/images/logo/pharmacy-council-seal.png"
+                alt="ตราสภาเภสัชกรรม"
+                width={28}
+                height={40}
+                className="h-10 w-auto shrink-0"
+              />
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
               </span>
