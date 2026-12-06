@@ -536,179 +536,6 @@
   }
 }
 
-/* Tab 4: Location */
-.locSection {
-  width: 100%;
-  padding: 0;
-}
-
-.locContainer {
-  grid-template-columns: 1fr 1.2fr;
-  align-items: stretch;
-  gap: 24px;
-  display: grid;
-}
-
-.locLeftColumn {
-  flex-direction: column;
-  gap: 0;
-  display: flex;
-}
-
-.locMainImage {
-  object-fit: cover;
-  border-radius: 16px;
-  width: 100%;
-  height: auto;
-  display: block;
-}
-
-.locLeftText {
-  padding: 20px 4px;
-}
-
-.locLeftText h3 {
-  color: #111;
-  margin: 0 0 10px;
-  font-size: 24px;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.locLeftText p {
-  color: #777;
-  margin: 0;
-  font-size: 18px;
-  font-weight: 400;
-  line-height: 1.6;
-}
-
-.locRightColumn {
-  background: linear-gradient(
-    to bottom right,
-    #5c5c39 0%,
-    #8d8d47 49%,
-    #a4a422 99%
-  );
-  border-radius: 16px;
-  flex-direction: column;
-  gap: 20px;
-  padding: 28px;
-  display: flex;
-}
-
-.locRightTitle {
-  color: #fff;
-  margin: 0;
-  font-size: 24px;
-  font-weight: 700;
-  line-height: 1.4;
-}
-
-.locContactList {
-  flex-direction: column;
-  gap: 18px;
-  display: flex;
-}
-
-.locContactItem {
-  align-items: flex-start;
-  gap: 12px;
-  display: flex;
-}
-
-.locContactIcon {
-  flex-shrink: 0;
-  justify-content: center;
-  align-items: center;
-  width: 24px;
-  height: 24px;
-  margin-top: 1px;
-  display: flex;
-}
-
-.locContactItem h4 {
-  color: #fff;
-  margin: 0 0 3px;
-  font-size: 16px;
-  font-weight: 600;
-  line-height: 1.3;
-}
-
-.locContactItem p {
-  color: #ffffffd9;
-  word-break: break-word;
-  margin: 0;
-  font-size: 14px;
-  font-weight: 400;
-  line-height: 1.6;
-}
-
-@media (max-width: 1024px) {
-  .locContainer {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .locMainImage {
-    object-position: center 20%;
-    height: 350px;
-  }
-
-  .locRightColumn {
-    padding: 24px;
-  }
-}
-
-@media (max-width: 768px) {
-  .locContainer {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
-  .locRightTitle {
-    font-size: 18px;
-  }
-
-  .locRightColumn {
-    padding: 20px;
-  }
-
-  .locLeftText h3 {
-    font-size: 22px;
-  }
-
-  .locLeftText p {
-    font-size: 15px;
-  }
-
-  .locMainImage {
-    height: 250px;
-  }
-}
-
-@media (max-width: 480px) {
-  .locLeftText h3 {
-    font-size: 20px;
-  }
-
-  .locLeftText p {
-    font-size: 14px;
-  }
-
-  .locContactItem h4 {
-    font-size: 12px;
-  }
-
-  .locContactItem p {
-    font-size: 11px;
-  }
-
-  .locRightTitle {
-    font-size: 16px;
-  }
-}
-
 /* Tab 1: history article copied verbatim from the old papc site */
 .histArticle {
   color: #374151;
@@ -774,4 +601,18 @@
   .histImageRight { float: none; display: block; max-width: 100%; margin: 0 auto 12px; }
   .histSymbol { flex-direction: column; align-items: center; }
   .histSymbolImage { flex-basis: auto; }
+}
+
+/* Deputy director row sits between the director and the executive members */
+.commDeputyRow {
+  margin-top: 40px;
+  margin-bottom: 40px;
+}
+
+/* Let full names and positions wrap instead of being cut off */
+.commMemberName,
+.commMemberRole {
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
 }

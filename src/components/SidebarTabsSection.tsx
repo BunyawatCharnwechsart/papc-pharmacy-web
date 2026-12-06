@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import { QualityPharmacyPanel } from "./QualityPharmacyPanel";
 import styles from "./SidebarTabsSection.module.css";
 
-type TabId = "history" | "vision" | "committee" | "pharmacies" | "location";
+type TabId = "history" | "vision" | "committee" | "pharmacies";
 
 interface MenuItem {
   id: TabId;
@@ -17,88 +17,37 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "vision", label: "วิสัยทัศน์และพันธกิจ" },
   { id: "committee", label: "คณะกรรมการบริหาร" },
   { id: "pharmacies", label: "รายชื่อร้านยาคุณภาพ" },
-  { id: "location", label: "ติดต่อและสถานที่ตั้ง" },
 ];
 
-const COMMITTEE_MEMBERS = [
-  {
-    image: "/images/committee/member1.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "คำอธิบาย",
-  },
-  {
-    image: "/images/committee/member2.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "รองประธาน",
-  },
-  {
-    image: "/images/committee/member3.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member4.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member5.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member6.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member7.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member8.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member9.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member10.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member11.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member12.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
-  {
-    image: "/images/committee/member13.png",
-    name: "ชื่อ นามสกุล",
-    role: "ตำแหน่ง",
-    position: "กรรมการ",
-  },
+// คณะผู้บริหารสำนักงานรับรองร้านยาคุณภาพ — names and photos from the office's executive chart
+// (images.jpeg supplied by the user, 2026-12-06)
+interface Executive {
+  image: string;
+  name: string;
+  position?: string;
+}
+
+const DIRECTOR: Executive = {
+  image: "/images/committee/exec-1.jpg",
+  name: "ภญ.เพ็ญกิพา แก้วเกตุทอง",
+  position: "ผู้อำนวยการสำนักงานรับรองร้านยาคุณภาพ",
+};
+
+const DEPUTY_DIRECTOR: Executive = {
+  image: "/images/committee/exec-2.jpg",
+  name: "ดร.ภญ.สุรางคณา พึ่งรุ่ง",
+  position: "รองผู้อำนวยการสำนักงานรับรองร้านยาคุณภาพ",
+};
+
+const EXECUTIVES: Executive[] = [
+  { image: "/images/committee/exec-3.jpg", name: "ภก.วิศิษฐ์ ประวีณวงศ์วุฒิ" },
+  { image: "/images/committee/exec-4.jpg", name: "รศ.(พิเศษ) ภก.กิตติ พิทักษ์นิตินันท์" },
+  { image: "/images/committee/exec-5.jpg", name: "รศ.ภญ.สุณี เลิศสินอุดม" },
+  { image: "/images/committee/exec-6.jpg", name: "ภญ.ภัทรวนงค์ จองศิริเลิศ" },
+  { image: "/images/committee/exec-7.jpg", name: "ภญ.วรนัดดา ศรีสุพรรณ" },
+  { image: "/images/committee/exec-8.jpg", name: "ภก.ประสาท ลิ้มตุลย์" },
+  { image: "/images/committee/exec-9.jpg", name: "ภก.วราวุธ เสริมสินสิริ" },
+  { image: "/images/committee/exec-10.jpg", name: "ดร.ภญ.ยุพิน ลาวัลย์ประเสริฐ" },
 ];
 
 // Text copied verbatim from https://papc.pharmacycouncil.org/index.php?option=aboutus&subpage=history
@@ -217,177 +166,44 @@ function VisionMissionPanel() {
   );
 }
 
-function CommitteePanel() {
-  const chairman = COMMITTEE_MEMBERS[0];
-  const members = COMMITTEE_MEMBERS.slice(1);
-
+function LeaderCard({ person, extraRowClass }: { person: Executive; extraRowClass?: string }) {
   return (
-    <div className={styles.commSection}>
-      <div className={styles.commHeader}>
-        <h2>
-          &quot;พัฒนาศักยภาพเภสัชกรไทยอย่างยั่งยืน
-          <br />
-          เพื่อความปลอดภัยด้านยาและสุขภาพของประชาชน&quot;
-        </h2>
-        <p>
-          คณะกรรมการการศึกษาเภสัชศาสตร์บริหารงานโดยทีมสหวิชาชีพ
-          เพื่อบูรณาการความรู้และประสบการณ์ในทุกด้าน
-        </p>
-      </div>
-
-      <div className={styles.commChairmanRow}>
-        <div className={`${styles.commCard} ${styles.commChairmanCard}`}>
-          <div className={styles.commPhotoArea}>
-            <img
-              src={chairman.image}
-              alt={`${chairman.name} - ประธานคณะกรรมการ`}
-              className={styles.commMemberPhoto}
-            />
-          </div>
-          <div className={styles.commNameArea}>
-            <span className={styles.commMemberName}>{chairman.name}</span>
-            <span className={styles.commMemberRole}>{chairman.role}</span>
-            <span className={styles.commMemberPosition}>
-              {chairman.position}
-            </span>
-          </div>
+    <div className={`${styles.commChairmanRow} ${extraRowClass ?? ""}`}>
+      <div className={`${styles.commCard} ${styles.commChairmanCard}`}>
+        <div className={styles.commPhotoArea}>
+          <img src={person.image} alt={person.name} className={styles.commMemberPhoto} />
         </div>
-      </div>
-
-      <div className={styles.commMembersRow}>
-        {members.map((member, index) => (
-          <div key={member.image} className={styles.commCard}>
-            <div className={styles.commPhotoArea}>
-              <img
-                src={member.image}
-                alt={`${member.name} - กรรมการลำดับที่ ${index + 2}`}
-                className={styles.commMemberPhoto}
-              />
-            </div>
-            <div className={styles.commNameArea}>
-              <span className={styles.commMemberName}>{member.name}</span>
-              <span className={styles.commMemberRole}>{member.role}</span>
-            </div>
-          </div>
-        ))}
+        <div className={styles.commNameArea}>
+          <span className={styles.commMemberName}>{person.name}</span>
+          <span className={styles.commMemberRole}>{person.position}</span>
+        </div>
       </div>
     </div>
   );
 }
 
-function MapPinSvg() {
+function CommitteePanel() {
   return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#fff"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-      <circle cx="12" cy="10" r="3" />
-    </svg>
-  );
-}
+    <div className={styles.commSection}>
+      <div className={styles.commHeader}>
+        <h2>คณะผู้บริหารสำนักงานรับรองร้านยาคุณภาพ</h2>
+        <p>The Office of Community Pharmacy Accreditation (Thailand)</p>
+      </div>
 
-function PhoneSvg() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#fff"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z" />
-    </svg>
-  );
-}
+      <LeaderCard person={DIRECTOR} />
+      <LeaderCard person={DEPUTY_DIRECTOR} extraRowClass={styles.commDeputyRow} />
 
-function MailSvg() {
-  return (
-    <svg
-      width="18"
-      height="18"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="#fff"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
-      <polyline points="22,6 12,13 2,6" />
-    </svg>
-  );
-}
-
-function LocationPanel() {
-  return (
-    <div className={styles.locSection}>
-      <div className={styles.locContainer}>
-        <div className={styles.locLeftColumn}>
-          <img
-            src="/images/location/location1.png"
-            alt="เภสัชกรให้คำปรึกษาในร้านยาคุณภาพ"
-            className={styles.locMainImage}
-          />
-          <div className={styles.locLeftText}>
-            <h3>&quot;เหนือกว่าการจ่ายยา คือการบริบาลด้วยคุณภาพ&quot;</h3>
-            <p>
-              เราไม่ได้มองแค่ &apos;ยา&apos; แต่เรามองไปที่ &apos;คน&apos;
-              เป้าหมายของเราคือการสร้างเครือข่ายร้านยาที่เป็นเสาหลักด่านแรกของระบบสาธารณสุขไทย
-            </p>
-          </div>
-        </div>
-
-        <div className={styles.locRightColumn}>
-          <h2 className={styles.locRightTitle}>สำนักงานรับรองร้านยาคุณภาพ</h2>
-          <div className={styles.locContactList}>
-            <div className={styles.locContactItem}>
-              <div className={styles.locContactIcon}>
-                <MapPinSvg />
-              </div>
-              <div>
-                <h4>ที่อยู่สำนักงานรับรองร้านยาคุณภาพ</h4>
-                <p>
-                  88/19 อาคารมหิตลาธิเบศร ชั้น 8 กระทรวงสาธารณสุข
-                  <br />
-                  ถ. ติวานนท์ อำเภอเมืองนนทบุรี นนทบุรี 11000
-                </p>
-              </div>
+      <div className={styles.commMembersRow}>
+        {EXECUTIVES.map((member) => (
+          <div key={member.image} className={styles.commCard}>
+            <div className={styles.commPhotoArea}>
+              <img src={member.image} alt={member.name} className={styles.commMemberPhoto} />
             </div>
-
-            <div className={styles.locContactItem}>
-              <div className={styles.locContactIcon}>
-                <PhoneSvg />
-              </div>
-              <div>
-                <h4>โทรศัพท์</h4>
-                <p>02-591-9992 ต่อ 6 02-591-9996</p>
-              </div>
-            </div>
-
-            <div className={styles.locContactItem}>
-              <div className={styles.locContactIcon}>
-                <MailSvg />
-              </div>
-              <div>
-                <h4>อีเมล</h4>
-                <p>papc@pharmacycouncil.org</p>
-              </div>
+            <div className={styles.commNameArea}>
+              <span className={styles.commMemberName}>{member.name}</span>
             </div>
           </div>
-        </div>
+        ))}
       </div>
     </div>
   );
@@ -474,7 +290,6 @@ export function SidebarTabsSection() {
               {isActive && item.id === "vision" && <VisionMissionPanel />}
               {isActive && item.id === "committee" && <CommitteePanel />}
               {isActive && item.id === "pharmacies" && <QualityPharmacyPanel />}
-              {isActive && item.id === "location" && <LocationPanel />}
             </div>
           );
         })}
