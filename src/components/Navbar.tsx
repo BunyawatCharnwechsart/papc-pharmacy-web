@@ -140,16 +140,19 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            <Image
-              src="/images/logo/pharmacy-council-seal.png"
-              alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
-              width={39}
-              height={55}
-              className="h-[55px] w-auto shrink-0"
-              priority
-            />
+            {/* Office logo (from papc.pharmacycouncil.org); white tile keeps the green mark readable on olive */}
+            <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1.5 sm:h-[55px] sm:rounded-xl sm:px-2">
+              <Image
+                src="/images/logo/papc-office-logo.png"
+                alt="ตราสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม"
+                width={187}
+                height={120}
+                className="h-8 w-auto sm:h-[45px]"
+                priority
+              />
+            </span>
             <div className="min-w-0 leading-snug">
-              <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
+              <div className="text-[15px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
               </div>
               <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm!">
@@ -250,13 +253,15 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <Image
-                src="/images/logo/pharmacy-council-seal.png"
-                alt="ตราสภาเภสัชกรรม"
-                width={28}
-                height={40}
-                className="h-10 w-auto shrink-0"
-              />
+              <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1.5">
+                <Image
+                  src="/images/logo/papc-office-logo.png"
+                  alt="ตราสำนักงานรับรองร้านยาคุณภาพ"
+                  width={187}
+                  height={120}
+                  className="h-8 w-auto"
+                />
+              </span>
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
               </span>
