@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
-import { AnnouncementsSection } from "@/components/AnnouncementsSection";
+import { DownloadsSection } from "@/components/DownloadsSection";
 
 export const metadata: Metadata = {
-  title: "ประกาศและกฎหมาย | สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
+  title: "ดาวน์โหลด | สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
 };
 
-export default function AnnouncementsPage() {
-  return <AnnouncementsSection />;
+export default function DownloadsPage() {
+  return <DownloadsSection />;
 }
