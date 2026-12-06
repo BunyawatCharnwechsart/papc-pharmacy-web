@@ -1,5 +1,15 @@
 /* Ported 1:1 from https://pharmacy-web-olive.vercel.app/home (PopularServices "E-Service") */
-.section { margin: auto; padding: 40px 0 8px; background: #fff; }
+/* Gradient background (user request 2026-12-06): tints of brand olive #737300 */
+.section {
+  margin: auto;
+  padding: 40px 0 48px;
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, #737300 4%, #fff) 0%,
+    color-mix(in srgb, #737300 14%, #fff) 55%,
+    color-mix(in srgb, #737300 32%, #fff) 100%
+  );
+}
 .sectionCon { max-width: 1536px; width: 90%; margin: 0 auto; padding: 20px; }
 .sectionHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
 .title { font-size: 2.1rem; font-weight: 700; color: #1f2937; margin: 0; }
@@ -66,7 +76,7 @@
   .section h2 { font-size: 28px; }
 }
 @media (max-width: 640px) {
-  .section { padding: 12px 0 4px; }
+  .section { padding: 12px 0 12px; }
   .sectionCon { width: 100%; padding: 0 0 0 0.75rem; }
   .sectionHeader { margin-bottom: 0.85rem; gap: 0.5rem; padding-right: 0.75rem; }
   .title, .section h2 { font-size: 1.25rem; }
