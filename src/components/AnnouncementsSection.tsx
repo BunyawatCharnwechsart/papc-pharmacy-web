@@ -24,6 +24,9 @@ interface AnnouncementsSectionProps {
   showViewAll?: boolean;
 }
 
+/** หน้าแรก (showViewAll) แสดงไม่เกินจำนวนนี้ ที่เหลือดูได้ที่ /announcements */
+const HOME_LIMIT = 10;
+
 export function AnnouncementsSection({ showViewAll = false }: AnnouncementsSectionProps) {
   const [category, setCategory] = useState<"ทั้งหมด" | AnnouncementCategory>("ทั้งหมด");
   const [search, setSearch] = useState("");
@@ -31,7 +34,7 @@ export function AnnouncementsSection({ showViewAll = false }: AnnouncementsSecti
 
   const items = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return ANNOUNCEMENTS.filter((item) => {
+    const filtered = ANNOUNCEMENTS.filter((item) => {
       const matchCat = category === "ทั้งหมด" || item.category === category;
       const matchSearch =
         !q ||
@@ -39,7 +42,8 @@ export function AnnouncementsSection({ showViewAll = false }: AnnouncementsSecti
         item.docNo.toLowerCase().includes(q);
       return matchCat && matchSearch;
     });
-  }, [category, search]);
+    return showViewAll ? filtered.slice(0, HOME_LIMIT) : filtered;
+  }, [category, search, showViewAll]);
 
   return (
     <section id="announcements" className="bg-white py-16">
