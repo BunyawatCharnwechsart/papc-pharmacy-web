@@ -11,8 +11,8 @@ export default function HomePage() {
     <>
       <HeroBanner />
       <SidebarTabsSection />
-      <HighlightSection />
       <EServiceSection />
+      <HighlightSection />
       <AnnouncementsSection showViewAll />
       <ConferencesSection showViewAll />
       <NewsSection showViewAll />
