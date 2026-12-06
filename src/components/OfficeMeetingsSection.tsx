@@ -1,6 +1,5 @@
 import Image from "next/image";
-import Link from "next/link";
-import { CalendarDays, ChevronRight, MapPin, Tag, Users } from "lucide-react";
+import { CalendarDays, MapPin, Tag, Users } from "lucide-react";
 import styles from "./OfficeMeetingsSection.module.css";
 
 // Layout ported 1:1 from https://pharmacy-web-olive.vercel.app/home (HomeMeetings); mockup data.
@@ -62,9 +61,6 @@ export function OfficeMeetingsSection() {
           <h2 id="office-meetings-heading" className={styles.title}>
             การประชุมสำนักงานรับรองร้านยาคุณภาพ
           </h2>
-          <Link href="/conferences" className={styles.viewAll}>
-            ดูทั้งหมด <ChevronRight size={16} aria-hidden="true" />
-          </Link>
         </div>
 
         <div className={styles.meetingList}>
