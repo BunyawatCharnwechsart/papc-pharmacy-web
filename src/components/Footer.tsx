@@ -120,28 +120,35 @@ function ReferenceSocialIcon({ id }: { id: CouncilChannelId }) {
 }
 
 export function Footer() {
+  const halfway = Math.ceil(CONTACT_INFO.relatedLinks.length / 2);
+  const serviceColumns = [
+    CONTACT_INFO.relatedLinks.slice(0, halfway),
+    CONTACT_INFO.relatedLinks.slice(halfway),
+  ];
+
   return (
     <footer id="contact" className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.left}>
-          <h3>ติดต่อสภาเภสัชกรรม</h3>
+          <h3>ติดต่อสำนักงานรับรองร้านยาคุณภาพ</h3>
           <p>
-            สำนักงานเลขาธิการสภาเภสัชกรรม อาคารมหิตลาธิเบศร์ ชั้น 8
-            กระทรวงสาธารณสุข เลขที่ 88/19 หมู่ 4 ถนนติวานนท์ ตำบลตลาดขวัญ
-            อำเภอเมือง จังหวัดนนทบุรี 11000
+            {CONTACT_INFO.officeName} {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
           </p>
           <p>
-            <b>โทรศัพท์ :</b> 0 2591 9992 (คู่สายอัตโนมัติ)
+            <b>โทรศัพท์ :</b>{" "}
+            <a href={CONTACT_INFO.phoneHref} className={styles.serviceLink}>
+              0 2591 9992-5 กด 6
+            </a>
           </p>
           <p>
-            <b>โทรสาร :</b> 0 2591 9996
+            <b>Email :</b>{" "}
+            <a href={`mailto:${CONTACT_INFO.email}`} className={styles.serviceLink}>
+              {CONTACT_INFO.email}
+            </a>
           </p>
-          <p>
-            <b>Email :</b> pharthai@pharmacycouncil.org
-          </p>
-          <p className={styles.subTitle}>ช่องทางการติดต่อสภาเภสัชกรรม</p>
+          <p className={styles.subTitle}>ช่องทางการติดต่อสำนักงานรับรองร้านยาคุณภาพ</p>
           <div className={styles.icons}>
-            {CONTACT_INFO.councilChannels.map((channel) => {
+            {CONTACT_INFO.officeChannels.map((channel) => {
               const isHttp = channel.href.startsWith("http");
               return (
                 <a
@@ -162,47 +169,50 @@ export function Footer() {
 
         <div className={styles.right}>
           <div>
-            <h4>หมายเลขทางโทรศัพท์</h4>
+            <h4>บริการของสำนักงาน</h4>
             <div className={styles.phoneGrid}>
-              <ul>
-                <li>กด 1 ฝ่ายกลาง</li>
-                <li>กด 2 ฝ่ายการศึกษา</li>
-                <li>กด 3 ฝ่ายกฎหมาย</li>
-                <li>กด 4 ศูนย์บริการสมาชิก</li>
-              </ul>
-              <ul>
-                <li>กด 5 ศูนย์องค์ความรู้</li>
-                <li>กด 6 สำนักงานรับรองระบบยา</li>
-                <li>กด 7 วิทยาลัยเภสัชกรรม</li>
-                <li>กด 0 ประชาสัมพันธ์</li>
-              </ul>
+              {serviceColumns.map((col, i) => (
+                <ul key={i}>
+                  {col.map((link) => (
+                    <li key={link.label}>
+                      {link.external ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.serviceLink}
+                        >
+                          {link.label}
+                          <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+                        </a>
+                      ) : (
+                        <Link href={link.href} className={styles.serviceLink}>
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              ))}
             </div>
           </div>
 
           <div className={styles.services}>
-            <h4>บริการอื่น ๆ</h4>
+            <h4>นโยบายและข้อมูลส่วนบุคคล</h4>
             <p className={styles.servicesLinks}>
-              <a
-                href="https://www.pharmacycouncil.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.serviceLink}
-              >
-                คำถามที่พบบ่อย
-              </a>
-              {"  "}
-              <a
-                href="https://www.pharmacycouncil.org"
-                target="_blank"
-                rel="noopener noreferrer"
-                className={styles.serviceLink}
-              >
-                งานการศึกษา
-              </a>
-              {"  "}
-              <Link href="/announcements" className={styles.serviceLink}>
-                มุมดาวน์โหลด
-              </Link>
+              {CONTACT_INFO.policyLinks.map((link, i) => (
+                <span key={link.label}>
+                  {i > 0 && "  "}
+                  <a
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={styles.serviceLink}
+                  >
+                    {link.label}
+                  </a>
+                </span>
+              ))}
             </p>
           </div>
         </div>
@@ -220,7 +230,7 @@ export function Footer() {
             ได้ที่นี่
           </a>
         </p>
-        <p>© 2012-2026</p>
+        <p>{CONTACT_INFO.copyrightText}</p>
       </div>
     </footer>
   );

@@ -116,45 +116,26 @@ export const CONTACT_INFO = {
   dataSubjectRequestUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2771&catid=80`,
   hours: "วันจันทร์ – วันศุกร์ เวลา 08.30 – 16.30 น. (เว้นวันหยุดราชการ)",
   copyrightText: "© 2012-2026 สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
-  councilChannels: [
+  // Office's own contact channels (from papc.pharmacycouncil.org contact page / footer)
+  officeChannels: [
     {
       id: "website",
-      label: "เว็บไซต์สภาเภสัชกรรม",
-      href: "https://www.pharmacycouncil.org",
-    },
-    {
-      id: "facebook",
-      label: "Facebook สภาเภสัชกรรม",
-      href: "https://www.facebook.com/thaipharmacycouncil/?locale=th_TH",
-    },
-    {
-      id: "line",
-      label: "LINE Official สภาเภสัชกรรม",
-      href: "https://page.line.me/gjk1725l",
+      label: "เว็บไซต์สำนักงานรับรองร้านยาคุณภาพ",
+      href: `${PAPC_BASE}/`,
     },
     {
       id: "email",
-      label: "อีเมลสภาเภสัชกรรม",
-      href: "mailto:pharthai@pharmacycouncil.org",
-    },
-    {
-      id: "tiktok",
-      label: "TikTok สภาเภสัชกรรม",
-      href: "https://www.tiktok.com/@pharmacycouncilthailand",
-    },
-    {
-      id: "youtube",
-      label: "YouTube สภาเภสัชกรรม",
-      href: "https://www.youtube.com/@pharmacycouncil379",
+      label: "อีเมลสำนักงานรับรองร้านยาคุณภาพ",
+      href: "mailto:papc@pharmacycouncil.org",
     },
     {
       id: "map",
-      label: "แผนที่สภาเภสัชกรรม",
+      label: "แผนที่ อาคารมหิตลาธิเบศร กระทรวงสาธารณสุข",
       href: "https://goo.gl/maps/Mgp11xjThW5DMjFJA",
     },
     {
       id: "phone",
-      label: "โทรศัพท์สภาเภสัชกรรม",
+      label: "โทรศัพท์สำนักงานรับรองร้านยาคุณภาพ 0 2591 9992-5 กด 6",
       href: "tel:025919992",
     },
   ] as CouncilChannel[],
