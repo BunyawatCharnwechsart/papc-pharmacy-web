@@ -140,17 +140,15 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            {/* Office logo (from papc.pharmacycouncil.org); white tile keeps the green mark readable on olive */}
-            <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1.5 sm:h-[55px] sm:rounded-xl sm:px-2">
-              <Image
-                src="/images/logo/papc-office-logo.png"
-                alt="ตราสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม"
-                width={187}
-                height={120}
-                className="h-8 w-auto sm:h-[45px]"
-                priority
-              />
-            </span>
+            {/* Office logo from acc-pharm.com (transparent PNG) */}
+            <Image
+              src="/images/logo/acc-pharm-logo.png"
+              alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+              width={306}
+              height={229}
+              className="h-12 w-auto shrink-0 sm:h-[60px]"
+              priority
+            />
             <div className="min-w-0 leading-snug">
               <div className="text-[15px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
@@ -253,15 +251,13 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1.5">
-                <Image
-                  src="/images/logo/papc-office-logo.png"
-                  alt="ตราสำนักงานรับรองร้านยาคุณภาพ"
-                  width={187}
-                  height={120}
-                  className="h-8 w-auto"
-                />
-              </span>
+              <Image
+                src="/images/logo/acc-pharm-logo.png"
+                alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+                width={306}
+                height={229}
+                className="h-11 w-auto shrink-0"
+              />
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
               </span>
