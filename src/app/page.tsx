@@ -4,6 +4,7 @@ import { EServiceSection } from "@/components/EServiceSection";
 import { HeroBanner } from "@/components/HeroBanner";
 import { HighlightSection } from "@/components/HighlightSection";
 import { NewsSection } from "@/components/NewsSection";
+import { OfficeMeetingsSection } from "@/components/OfficeMeetingsSection";
 import { SidebarTabsSection } from "@/components/SidebarTabsSection";
 
 export default function HomePage() {
@@ -14,6 +15,7 @@ export default function HomePage() {
       <EServiceSection />
       <HighlightSection />
       <DocumentLibrarySection />
+      <OfficeMeetingsSection />
       <AnnouncementsSection showViewAll />
       <NewsSection showViewAll />
     </>
