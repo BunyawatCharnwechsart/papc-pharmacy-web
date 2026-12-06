@@ -1,0 +1,67 @@
+/* Ported 1:1 from https://the-office-of-community-pharmacy-ac.vercel.app/ (HighlightSection) */
+.collegesSection {
+  font-family: var(--font-ibm-plex-sans-thai), "IBM Plex Sans Thai", sans-serif;
+  background-image: linear-gradient(90deg, #fffffff2 30%, #fff9 55%, #fff0 80%), url(/images/highlight/bg.png);
+  background-position: 0;
+  background-repeat: no-repeat;
+  background-size: cover;
+  width: 100%;
+  padding: 80px 40px;
+  position: relative;
+  overflow: hidden;
+}
+.collegesHeader { text-align: center; max-width: 900px; margin: 0 auto 50px; }
+.subtitle { color: #666; margin: 0 0 12px; font-size: 16px; }
+.mainTitle { font-family: inherit; color: #111; margin: 0 0 25px; font-size: 32px; font-weight: 800; line-height: 1.4; }
+.description { color: #555; margin: 0; font-size: 16px; line-height: 1.8; }
+.carouselContainer { flex-direction: column; align-items: center; width: 100%; max-width: 1400px; margin: 0 auto; display: flex; }
+.carouselTrack { justify-content: center; align-items: center; width: 100%; height: 400px; margin-bottom: 30px; display: flex; position: relative; }
+.cardSlide {
+  cursor: pointer;
+  border-radius: 20px;
+  width: 600px;
+  height: 380px;
+  transition: all 0.5s cubic-bezier(0.25, 1, 0.5, 1);
+  position: absolute;
+  overflow: hidden;
+  box-shadow: 0 10px 30px #0000001a;
+}
+.cardImage { object-fit: cover; width: 100%; height: 100%; }
+.imageWrapper { width: 100%; height: 100%; position: absolute; top: 0; left: 0; }
+.imageOverlay { z-index: 2; background: #0006; transition: background 0.5s; position: absolute; inset: 0; }
+.slideCenter { z-index: 3; opacity: 1; transform: translate(0) scale(1); }
+.slideCenter .imageOverlay { background: 0 0; }
+.slideLeft1 { z-index: 2; opacity: 1; transform: translate(-65%) scale(0.8); }
+.slideRight1 { z-index: 2; opacity: 1; transform: translate(65%) scale(0.8); }
+.slideHiddenLeft { z-index: 1; opacity: 0; pointer-events: none; transform: translate(-110%) scale(0.6); }
+.slideHiddenRight { z-index: 1; opacity: 0; pointer-events: none; transform: translate(110%) scale(0.6); }
+.pagination { justify-content: center; gap: 10px; margin-top: 20px; display: flex; }
+.dot {
+  cursor: pointer;
+  background: #dfdfdf;
+  border: none;
+  border-radius: 50%;
+  width: 8px;
+  height: 8px;
+  padding: 0;
+  transition: background 0.3s, transform 0.3s;
+}
+.activeDot { background: #7a7536; transform: scale(1.2); }
+.dot:focus-visible, .cardSlide:focus-visible { outline: 2px solid #737300; outline-offset: 3px; }
+
+@media (max-width: 1024px) {
+  .collegesSection { padding: 60px 20px; }
+  .mainTitle { font-size: 28px; }
+  .cardSlide { width: 450px; height: 300px; }
+  .carouselTrack { height: 340px; }
+}
+@media (max-width: 768px) {
+  .mainTitle { font-size: 24px; }
+  .cardSlide { width: 300px; height: 220px; }
+  .carouselTrack { height: 260px; }
+  .slideLeft1 { transform: translate(-70%) scale(0.8); }
+  .slideRight1 { transform: translate(70%) scale(0.8); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cardSlide, .imageOverlay, .dot { transition: none; }
+}
