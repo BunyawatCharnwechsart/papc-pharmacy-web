@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, Menu, X } from "lucide-react";
+import { ExternalLink, LogIn, Menu, X } from "lucide-react";
 import { CONTACT_INFO } from "@/data/mockData";
 
 interface NavItem {
@@ -21,6 +21,10 @@ const NAV_LINKS: NavItem[] = [
   { label: "ติดต่อ", href: "/contact" },
   { label: "สมัคร", href: "https://www.acc-pharm.com/", external: true },
 ];
+
+/** ปุ่มเข้าสู่ระบบ (Mockup: ลิงก์ไประบบ acc-pharm ของจริง ไม่มี Backend ในเว็บนี้) */
+const LOGIN_URL = "https://www.acc-pharm.com/";
+const LOGIN_LABEL = "เข้าสู่ระบบเภสัชกร";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -131,7 +135,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full sm:contents">
       {/* Top solid olive band (unchanged structure) */}
       <div ref={topBandRef} className="w-full bg-[#737300] text-white">
-        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-16">
+        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-16!">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
@@ -147,14 +151,25 @@ export function Navbar() {
               />
             </div>
             <div className="min-w-0 leading-snug">
-              <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl">
+              <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
               </div>
-              <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm">
+              <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm!">
                 {CONTACT_INFO.officeNameEn}
               </div>
             </div>
           </Link>
+
+          {/* Login button — size per pharmacy-web-olive reference (44px tall, 2px white border, radius 12px) */}
+          <a
+            href={LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-5 py-2 text-base font-medium text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+          >
+            {LOGIN_LABEL}
+            <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+          </a>
 
           <button
             ref={toggleBtnRef}
@@ -299,6 +314,18 @@ export function Navbar() {
               );
             })}
           </nav>
+
+          <a
+            href={LOGIN_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => setOpen(false)}
+            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-5 py-2.5 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+          >
+            <LogIn className="h-5 w-5" aria-hidden="true" />
+            {LOGIN_LABEL}
+            <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+          </a>
         </div>
       )}
     </header>
