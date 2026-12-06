@@ -2,58 +2,45 @@
 
 import { useMemo, useState } from "react";
 import { FileText, ListFilter } from "lucide-react";
-import { ANNOUNCEMENTS, type AnnouncementCategory } from "@/data/mockData";
+import { LAW_CATEGORIES } from "@/data/laws";
 import styles from "./DocumentLibrarySection.module.css";
 
-// Layout ported 1:1 from https://pharmacy-web-olive.vercel.app/laws,
-// filled with this office's documents (ANNOUNCEMENTS) instead of Pharmacy Council laws.
-
-const CATEGORIES: AnnouncementCategory[] = [
-  "ประกาศรับรองร้านยาคุณภาพ",
-  "ระเบียบและหลักเกณฑ์",
-  "คู่มือและแบบฟอร์ม",
-  "แบบฟอร์มสำนักงานฯ",
-];
-type CategoryFilter = "all" | AnnouncementCategory;
-
-const isYear = (d: string) => /^\d{4}$/.test(d);
-const yearLabel = (d: string) => (isYear(d) ? `พ.ศ. ${d}` : d);
+// Layout and law data ported 1:1 from https://pharmacy-web-olive.vercel.app/laws
+// (category sidebar + year-grouped list with year sort).
 
 export function DocumentLibrarySection() {
-  const [category, setCategory] = useState<CategoryFilter>(CATEGORIES[0]);
+  const [categoryName, setCategoryName] = useState(LAW_CATEGORIES[0].name);
   const [newestFirst, setNewestFirst] = useState(true);
 
+  const category = LAW_CATEGORIES.find((c) => c.name === categoryName) ?? LAW_CATEGORIES[0];
+
   const groups = useMemo(() => {
-    const items = ANNOUNCEMENTS.filter((a) => category === "all" || a.category === category);
-    const map = new Map<string, typeof items>();
-    for (const a of items) map.set(a.date, [...(map.get(a.date) ?? []), a]);
-    const keys = [...map.keys()].sort((a, b) => {
-      if (isYear(a) && isYear(b)) return newestFirst ? +b - +a : +a - +b;
-      if (isYear(a)) return -1;
-      if (isYear(b)) return 1;
-      return 0;
-    });
-    return { total: items.length, list: keys.map((k) => ({ key: k, items: map.get(k)! })) };
+    const map = new Map<number, typeof category.items>();
+    for (const item of category.items) map.set(item.year, [...(map.get(item.year) ?? []), item]);
+    return [...map.entries()]
+      .sort(([a], [b]) => (newestFirst ? b - a : a - b))
+      .map(([year, items]) => ({ year, items }));
   }, [category, newestFirst]);
 
   return (
     <section className={styles.section} aria-labelledby="doc-library-heading">
       <h2 id="doc-library-heading" className="sr-only">
-        ประกาศและเอกสาร
+        กฎหมายที่เกี่ยวข้อง
       </h2>
+
       <div className={styles.layoutContainer}>
         <aside className={styles.sidebar}>
-          <h3 className={styles.sidebarTitle}>ประเภทเอกสาร</h3>
-          <nav className={styles.sidebarNav} aria-label="ประเภทเอกสาร">
-            {CATEGORIES.map((c) => (
+          <h3 className={styles.sidebarTitle}>ประเภทกฎหมาย</h3>
+          <nav className={styles.sidebarNav} aria-label="ประเภทกฎหมาย">
+            {LAW_CATEGORIES.map((c) => (
               <button
-                key={c}
+                key={c.name}
                 type="button"
-                className={`${styles.sidebarLink} ${category === c ? styles.sidebarLinkActive : ""}`}
-                aria-pressed={category === c}
-                onClick={() => setCategory(c)}
+                className={`${styles.sidebarLink} ${categoryName === c.name ? styles.sidebarLinkActive : ""}`}
+                aria-pressed={categoryName === c.name}
+                onClick={() => setCategoryName(c.name)}
               >
-                {c}
+                {c.name}
               </button>
             ))}
           </nav>
@@ -61,7 +48,7 @@ export function DocumentLibrarySection() {
 
         <div className={styles.listWrapper}>
           <div className={styles.listHeader}>
-            <h3 className={styles.listTitle}>{category === "all" ? "เอกสารทั้งหมด" : category}</h3>
+            <h3 className={styles.listTitle}>{category.name}</h3>
             <button type="button" className={styles.yearSort} onClick={() => setNewestFirst((v) => !v)}>
               <ListFilter size={16} aria-hidden="true" />
               ปีที่ประกาศ {newestFirst ? "↓" : "↑"}
@@ -69,21 +56,21 @@ export function DocumentLibrarySection() {
             </button>
           </div>
           <p className={styles.listLabel} aria-live="polite">
-            <span className={styles.listCount}>{groups.total} </span>รายการ
+            <span className={styles.listCount}>{category.items.length} </span>รายการ
           </p>
 
-          {groups.total === 0 ? (
-            <p className={styles.emptyState}>ยังไม่มีเอกสารในหมวดนี้</p>
+          {category.items.length === 0 ? (
+            <p className={styles.emptyState}>ไม่พบข้อมูลกฎหมายในหมวดนี้</p>
           ) : (
             <div className={styles.list}>
-              {groups.list.map((g) => (
-                <div key={g.key} className={styles.yearGroup}>
-                  <div className={styles.yearHeading}>{yearLabel(g.key)}</div>
-                  {g.items.map((a) => (
-                    <div key={a.id} className={styles.item}>
+              {groups.map((g) => (
+                <div key={g.year} className={styles.yearGroup}>
+                  <div className={styles.yearHeading}>พ.ศ. {g.year}</div>
+                  {g.items.map((item) => (
+                    <div key={item.url} className={styles.item}>
                       <FileText size={18} className={styles.pdfIcon} aria-hidden="true" />
-                      <a href={a.url} target="_blank" rel="noopener noreferrer" className={styles.itemLink}>
-                        {a.title}
+                      <a href={item.url} target="_blank" rel="noopener noreferrer" className={styles.itemLink}>
+                        {item.title}
                         <span className="sr-only"> (เปิดในแท็บใหม่)</span>
                       </a>
                     </div>
