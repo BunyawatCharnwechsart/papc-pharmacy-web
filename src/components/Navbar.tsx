@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { ExternalLink, LogIn, Menu, X } from "lucide-react";
+import { LogIn, Menu, X } from "lucide-react";
 import { CONTACT_INFO } from "@/data/mockData";
 
 interface NavItem {
@@ -209,7 +209,6 @@ export function Navbar() {
                   className={itemClass}
                 >
                   <span>{item.label}</span>
-                  <ExternalLink className="h-3.5 w-3.5 shrink-0 opacity-75" aria-hidden="true" />
                   <span className="sr-only"> (เปิดในแท็บใหม่)</span>
                 </a>
               );
@@ -291,7 +290,6 @@ export function Navbar() {
                     className={linkClass}
                   >
                     <span>{item.label}</span>
-                    <ExternalLink className="h-4 w-4 shrink-0 opacity-90" aria-hidden="true" />
                     <span className="sr-only"> (เปิดในแท็บใหม่)</span>
                   </a>
                 );
