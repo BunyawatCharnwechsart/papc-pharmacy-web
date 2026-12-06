@@ -1,46 +1,6 @@
-/* Ported 1:1 from https://pharmacy-web-olive.vercel.app/laws (LawsSearch + LawsSidebar + LawsList) */
-.section { background: #fff; font-family: var(--font-kanit), sans-serif; padding-bottom: 3rem; }
+/* Ported 1:1 from https://pharmacy-web-olive.vercel.app/laws (LawsSidebar + LawsList; search box removed per user) */
+.section { background: #fff; font-family: var(--font-kanit), sans-serif; padding: 3rem 0; }
 .section h2, .section h3 { font-family: inherit; }
-
-/* --- Search box --- */
-.searchSection { padding: 1.5rem 0 0.75rem; background: #fff; }
-.searchContainer { max-width: 1536px; width: 90%; margin: 0 auto; padding: 20px; }
-.searchWrapper { background: #f9f9f9; border-radius: 24px; width: 100%; padding: 20px; }
-.searchTitle { font-size: 1.5rem; font-weight: 700; color: #111827; margin: 0 0 1.25rem; }
-.searchRow { display: flex; gap: 0.75rem; align-items: stretch; }
-.dropdown { position: relative; }
-.dropdownBtn {
-  display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem;
-  border: 1px solid #e5e7eb; border-radius: 12px; background: #fff;
-  font: inherit; font-size: 0.95rem; color: #374151; cursor: pointer; white-space: nowrap; height: 100%;
-}
-.dropdownBtn:hover { border-color: #d1d5db; }
-.dropdownMenu {
-  position: absolute; top: calc(100% + 4px); left: 0; min-width: 220px; background: #fff;
-  border: 1px solid #e5e7eb; border-radius: 12px; box-shadow: rgba(0, 0, 0, 0.1) 0 4px 12px;
-  z-index: 20; padding: 0.5rem 0; list-style: none; margin: 0;
-}
-.dropdownItem {
-  padding: 0.6rem 1rem; font: inherit; font-size: 0.95rem; color: #374151; cursor: pointer;
-  border: none; background: none; width: 100%; text-align: left;
-}
-.dropdownItem:hover { background: #f3f4f6; }
-.dropdownItemActive { background: #f5f5e8; font-weight: 600; color: #111827; }
-.inputWrap {
-  flex: 1 1 0%; display: flex; align-items: center; gap: 0.5rem; padding: 0.75rem 1rem;
-  border: 1px solid #e5e7eb; border-radius: 12px; background: #fff;
-}
-.inputWrap:focus-within { border-color: #737300; }
-.inputWrap input { border: none; outline: none; width: 100%; font: inherit; font-size: 0.95rem; color: #374151; background: none; }
-.inputWrap input::placeholder { color: #9ca3af; }
-.inputIcon { color: #9ca3af; flex-shrink: 0; }
-.searchBtn {
-  padding: 0.75rem 2.5rem;
-  background: #737300;
-  color: #fff; border: 1px solid #737300; border-radius: 12px; font: inherit; font-size: 0.95rem; font-weight: 600;
-  cursor: pointer; white-space: nowrap; transition: background 0.2s, color 0.2s;
-}
-.searchBtn:hover { background: #fff; color: #737300; }
 
 /* --- Sidebar + list layout --- */
 .layoutContainer { max-width: 1536px; width: 90%; margin: 1.25rem auto 0; display: flex; gap: 3rem; align-items: flex-start; padding: 0 20px; }
@@ -80,14 +40,10 @@
 .itemLink:hover { color: #8a9040; }
 .emptyState { text-align: center; padding: 3rem; color: #9ca3af; font-size: 1rem; }
 
-.dropdownBtn:focus-visible, .dropdownItem:focus-visible, .searchBtn:focus-visible,
 .sidebarLink:focus-visible, .yearSort:focus-visible, .itemLink:focus-visible {
   outline: 2px solid #737300; outline-offset: 2px;
 }
 
-@media (max-width: 1024px) {
-  .searchContainer { max-width: 90%; }
-}
 @media (max-width: 768px) {
   .layoutContainer { max-width: 100%; width: 100%; flex-direction: column; }
   .sidebar { width: 100%; position: static; }
@@ -95,14 +51,6 @@
   .sidebarLink { padding: 0.6rem 1rem; }
 }
 @media (min-width: 641px) and (max-width: 1440px) {
-  .searchSection { padding: 32px 0 8px; }
-  .searchContainer { width: 90%; max-width: 1536px; padding: 0; }
-  .searchTitle { margin-bottom: 16px; font-size: 20px; line-height: 30px; }
-  .searchRow { flex-wrap: nowrap; gap: 12px; }
-  .dropdown { flex: 0 0 auto; }
-  .dropdownBtn, .inputWrap, .searchBtn { height: 49px; border-radius: 12px; }
-  .inputWrap { flex: 1 1 0%; min-width: 0; }
-  .searchBtn { padding: 0 1.4rem; }
   .layoutContainer { flex-direction: row; width: 90%; max-width: 1536px; margin-top: 24px; padding: 0; gap: 24px; }
   .sidebar { width: 232px; position: sticky; top: 80px; margin-bottom: 0; padding: 16px; }
   .sidebarTitle { margin-bottom: 12px; font-size: 16px; line-height: 24px; }
@@ -117,17 +65,6 @@
   .itemLink { font-size: 15px; line-height: 21px; }
 }
 @media (max-width: 640px) {
-  .searchSection { padding-top: 0.75rem; }
-  .searchContainer { width: 100%; max-width: 100%; padding: 0 1rem; }
-  .searchWrapper { padding: 1rem; border-radius: 18px; }
-  .searchTitle { font-size: 1.2rem; margin-bottom: 0.85rem; }
-  .searchRow { flex-wrap: wrap; gap: 0.55rem; }
-  .dropdown { flex: 1 1 calc(50% - 0.3rem); min-width: 0; }
-  .dropdownBtn { width: 100%; min-width: 0; padding: 0.65rem 0.7rem; border-radius: 14px; font-size: 0.82rem; }
-  .dropdownBtn span { overflow: hidden; text-overflow: ellipsis; }
-  .inputWrap { flex: 1 1 auto; min-width: 0; padding: 0.65rem 0.9rem; border-radius: 14px; }
-  .inputIcon { display: none; }
-  .searchBtn { flex: 0 0 auto; width: auto; padding: 0.65rem 1.15rem; border-radius: 14px; }
   .layoutContainer { width: 100%; margin-top: 0.75rem; padding: 0 1rem 1.5rem; gap: 0.85rem; }
   .sidebar { width: 100%; position: static; background: none; padding: 0; border-radius: 0; margin-bottom: 0.35rem; }
   .sidebarTitle { font-size: 1.05rem; margin-bottom: 0.65rem; }
