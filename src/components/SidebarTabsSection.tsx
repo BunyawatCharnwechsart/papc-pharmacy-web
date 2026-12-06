@@ -29,7 +29,7 @@ interface Executive {
 
 const DIRECTOR: Executive = {
   image: "/images/committee/exec-1.jpg",
-  name: "ภญ.เพ็ญกิพา แก้วเกตุทอง",
+  name: "ภญ.เพ็ญทิพา แก้วเกตุทอง",
   position: "ผู้อำนวยการสำนักงานรับรองร้านยาคุณภาพ",
 };
 
@@ -43,9 +43,9 @@ const EXECUTIVES: Executive[] = [
   { image: "/images/committee/exec-3.jpg", name: "ภก.วิศิษฐ์ ประวีณวงศ์วุฒิ" },
   { image: "/images/committee/exec-4.jpg", name: "รศ.(พิเศษ) ภก.กิตติ พิทักษ์นิตินันท์" },
   { image: "/images/committee/exec-5.jpg", name: "รศ.ภญ.สุณี เลิศสินอุดม" },
-  { image: "/images/committee/exec-6.jpg", name: "ภญ.ภัทรวนงค์ จองศิริเลิศ" },
+  { image: "/images/committee/exec-6.jpg", name: "ภญ.ภัทรอนงค์ จองศิริเลิศ" },
   { image: "/images/committee/exec-7.jpg", name: "ภญ.วรนัดดา ศรีสุพรรณ" },
-  { image: "/images/committee/exec-8.jpg", name: "ภก.ประสาท ลิ้มตุลย์" },
+  { image: "/images/committee/exec-8.jpg", name: "ภก.ประสาท ลิ่มดุลย์" },
   { image: "/images/committee/exec-9.jpg", name: "ภก.วราวุธ เสริมสินสิริ" },
   { image: "/images/committee/exec-10.jpg", name: "ดร.ภญ.ยุพิน ลาวัลย์ประเสริฐ" },
 ];
