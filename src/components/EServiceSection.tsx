@@ -1,6 +1,4 @@
 import Image from "next/image";
-import Link from "next/link";
-import { MoveRight } from "lucide-react";
 import styles from "./EServiceSection.module.css";
 
 // Ported 1:1 from https://pharmacy-web-olive.vercel.app/home (E-Service).
@@ -23,9 +21,6 @@ export function EServiceSection() {
           <h2 id="eservice-heading" className={styles.title}>
             E-Service
           </h2>
-          <Link href="/services" className={styles.viewAll}>
-            ดูทั้งหมด <MoveRight width={20} height={20} aria-hidden="true" />
-          </Link>
         </div>
         <div className={styles.grid}>
           {E_SERVICES.map((s) => (
