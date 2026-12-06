@@ -140,17 +140,16 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            {/* Office logo from acc-pharm.com (transparent PNG) */}
             <Image
-              src="/images/logo/acc-pharm-logo.png"
-              alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
-              width={306}
-              height={229}
-              className="h-12 w-auto shrink-0 sm:h-[60px]"
+              src="/images/logo/pharmacy-council-seal.png"
+              alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
+              width={39}
+              height={55}
+              className="h-[55px] w-auto shrink-0"
               priority
             />
             <div className="min-w-0 leading-snug">
-              <div className="text-[15px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
+              <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
               </div>
               <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm!">
@@ -252,11 +251,11 @@ export function Navbar() {
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Image
-                src="/images/logo/acc-pharm-logo.png"
-                alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
-                width={306}
-                height={229}
-                className="h-11 w-auto shrink-0"
+                src="/images/logo/pharmacy-council-seal.png"
+                alt="ตราสภาเภสัชกรรม"
+                width={28}
+                height={40}
+                className="h-10 w-auto shrink-0"
               />
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
