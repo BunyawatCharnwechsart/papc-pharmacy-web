@@ -36,21 +36,50 @@ const SLIDES: BannerSlide[] = [
   },
 ];
 
-const AUTOPLAY_MS = 3000;
+const AUTOPLAY_MS = 2000;
+
+const SLIDE_MS = 700;
+const N = SLIDES.length;
+// Track = [clone of last, ...slides, clone of first] so it can keep sliding left forever
+const TRACK = [SLIDES[N - 1], ...SLIDES, SLIDES[0]];
 
 export function HeroBanner() {
-  const [current, setCurrent] = useState(0);
+  // pos is the index in TRACK; real slides live at 1..N
+  const [pos, setPos] = useState(1);
+  const [animate, setAnimate] = useState(true);
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
   const paused = hovered || focused;
+  const current = (pos - 1 + N) % N;
 
   const prev = useCallback(() => {
-    setCurrent((c) => (c - 1 + SLIDES.length) % SLIDES.length);
+    setAnimate(true);
+    setPos((p) => (p <= 0 ? p : p - 1));
   }, []);
 
   const next = useCallback(() => {
-    setCurrent((c) => (c + 1) % SLIDES.length);
+    setAnimate(true);
+    setPos((p) => (p >= N + 1 ? p : p + 1));
   }, []);
+
+  // After sliding onto a clone, jump (without animation) to the matching real slide
+  const handleTransitionEnd = (e: React.TransitionEvent<HTMLDivElement>) => {
+    if (e.target !== e.currentTarget) return;
+    if (pos === N + 1) {
+      setAnimate(false);
+      setPos(1);
+    } else if (pos === 0) {
+      setAnimate(false);
+      setPos(N);
+    }
+  };
+
+  // Re-enable animation on the frame after an instant jump
+  useEffect(() => {
+    if (animate) return;
+    const id = requestAnimationFrame(() => requestAnimationFrame(() => setAnimate(true)));
+    return () => cancelAnimationFrame(id);
+  }, [animate]);
 
   useEffect(() => {
     if (paused) return;
@@ -92,59 +121,69 @@ export function HeroBanner() {
       className="relative w-full overflow-hidden bg-[#f4f7ee] focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300]"
     >
       {/* Fixed aspect-ratio frame so height never jumps across slides (2.49:1 and 2:1) */}
-      <div className="relative aspect-[2/1] max-h-[560px] w-full">
-        {SLIDES.map((slide, idx) => {
-          const isActive = idx === current;
-          const img = (
-            <Image
-              src={slide.src}
-              alt={slide.alt}
-              fill
-              sizes="100vw"
-              priority={idx === 0}
-              className="object-contain object-center"
-            />
-          );
+      <div className="relative aspect-[2/1] max-h-[560px] w-full overflow-hidden">
+        {/* Horizontal track: slides move to the left and loop seamlessly */}
+        <div
+          className="flex h-full w-full motion-reduce:!transition-none"
+          style={{
+            transform: `translateX(-${pos * 100}%)`,
+            transition: animate ? `transform ${SLIDE_MS}ms ease-in-out` : "none",
+          }}
+          onTransitionEnd={handleTransitionEnd}
+        >
+          {TRACK.map((slide, tIdx) => {
+            const isClone = tIdx === 0 || tIdx === N + 1;
+            const idx = (tIdx - 1 + N) % N;
+            const isActive = tIdx === pos;
+            const img = (
+              <Image
+                src={slide.src}
+                alt={isClone ? "" : slide.alt}
+                fill
+                sizes="100vw"
+                priority={tIdx === 1}
+                className="object-contain object-center"
+              />
+            );
 
-          return (
-            <div
-              key={slide.id}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`สไลด์ที่ ${idx + 1} จาก ${SLIDES.length}`}
-              aria-hidden={!isActive}
-              className={`absolute inset-0 transition-opacity duration-500 ease-in-out ${
-                isActive ? "z-10 opacity-100" : "pointer-events-none z-0 opacity-0"
-              }`}
-            >
-              {slide.href ? (
-                slide.external ? (
-                  <a
-                    href={slide.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    tabIndex={isActive ? 0 : -1}
-                    aria-label={slide.linkLabel ?? slide.alt}
-                    className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
-                  >
-                    {img}
-                  </a>
+            return (
+              <div
+                key={`${slide.id}-${tIdx}`}
+                role={isClone ? undefined : "group"}
+                aria-roledescription={isClone ? undefined : "slide"}
+                aria-label={isClone ? undefined : `สไลด์ที่ ${idx + 1} จาก ${N}`}
+                aria-hidden={isClone || !isActive}
+                className="relative h-full w-full shrink-0"
+              >
+                {slide.href ? (
+                  slide.external ? (
+                    <a
+                      href={slide.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      tabIndex={isActive && !isClone ? 0 : -1}
+                      aria-label={slide.linkLabel ?? slide.alt}
+                      className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
+                    >
+                      {img}
+                    </a>
+                  ) : (
+                    <Link
+                      href={slide.href}
+                      tabIndex={isActive && !isClone ? 0 : -1}
+                      aria-label={slide.linkLabel ?? slide.alt}
+                      className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
+                    >
+                      {img}
+                    </Link>
+                  )
                 ) : (
-                  <Link
-                    href={slide.href}
-                    tabIndex={isActive ? 0 : -1}
-                    aria-label={slide.linkLabel ?? slide.alt}
-                    className="relative block h-full w-full focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#737300]"
-                  >
-                    {img}
-                  </Link>
-                )
-              ) : (
-                <div className="relative h-full w-full">{img}</div>
-              )}
-            </div>
-          );
-        })}
+                  <div className="relative h-full w-full">{img}</div>
+                )}
+              </div>
+            );
+          })}
+        </div>
 
         {/* Pagination dots */}
         <div
@@ -158,7 +197,10 @@ export function HeroBanner() {
               <button
                 key={s.id}
                 type="button"
-                onClick={() => setCurrent(idx)}
+                onClick={() => {
+                  setAnimate(true);
+                  setPos(idx + 1);
+                }}
                 aria-label={`ไปยังสไลด์ที่ ${idx + 1}: ${s.alt}`}
                 aria-current={active ? "true" : undefined}
                 className={`h-2.5 w-2.5 rounded-full border-2 border-[#737300] transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] ${
