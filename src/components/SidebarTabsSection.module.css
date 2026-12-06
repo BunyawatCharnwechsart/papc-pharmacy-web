@@ -708,3 +708,70 @@
     font-size: 16px;
   }
 }
+
+/* Tab 1: history article copied verbatim from the old papc site */
+.histArticle {
+  color: #374151;
+  font-size: 17px;
+  line-height: 1.9;
+}
+.histArticle p {
+  margin: 0 0 1.1em;
+  text-indent: 2em;
+}
+.histArticle strong {
+  color: #737300;
+  font-weight: 700;
+}
+.histArticle ol,
+.histArticle ul {
+  margin: 0 0 1.1em;
+  padding-left: 2.5em;
+}
+.histArticle ol { list-style: decimal; }
+.histArticle ul { list-style: disc; }
+.histArticle li { margin-bottom: 0.3em; }
+.histSubheading {
+  clear: both;
+  color: #111;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  margin: 1.6em 0 0.7em;
+  padding-left: 12px;
+  border-left: 4px solid #737300;
+}
+.histImageRight {
+  float: right;
+  width: 233px;
+  max-width: 45%;
+  height: auto;
+  margin: 0.3em 0 10px 16px;
+  border-radius: 12px;
+}
+.histSymbol {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+.histSymbolImage {
+  flex: 0 0 234px;
+  text-align: center;
+  font-size: 15px;
+  color: #6b7280;
+}
+.histSymbolImage p { text-indent: 0; }
+.histLogo {
+  display: block;
+  width: 234px;
+  height: auto;
+  margin: 0 auto 10px;
+  border-radius: 12px;
+}
+@media (max-width: 640px) {
+  .histArticle { font-size: 15px; line-height: 1.8; }
+  .histSubheading { font-size: 18px; }
+  .histImageRight { float: none; display: block; max-width: 100%; margin: 0 auto 12px; }
+  .histSymbol { flex-direction: column; align-items: center; }
+  .histSymbolImage { flex-basis: auto; }
+}
