@@ -24,7 +24,7 @@ const NAV_LINKS: NavItem[] = [
 
 /** ปุ่มเข้าสู่ระบบ (Mockup: ลิงก์ไประบบ acc-pharm ของจริง ไม่มี Backend ในเว็บนี้) */
 const LOGIN_URL = "https://www.acc-pharm.com/";
-const LOGIN_LABEL = "เข้าสู่ระบบเภสัชกร";
+const LOGIN_LABEL = "เข้าสู่ระบบร้านยาคุณภาพ";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
