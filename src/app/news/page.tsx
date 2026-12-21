@@ -6,5 +6,5 @@ export const metadata: Metadata = {
 };
 
 export default function NewsPage() {
-  return <NewsSection />;
+  return <NewsSection mobileGrid />;
 }

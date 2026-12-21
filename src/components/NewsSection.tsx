@@ -8,15 +8,21 @@ import { NEWS_ITEMS, type NewsItem } from "@/data/mockData";
 
 interface NewsSectionProps {
   showViewAll?: boolean;
+  /** Phones (<=640px): show the news as a two-column card grid instead of the swipe rail. */
+  mobileGrid?: boolean;
 }
 
-export function NewsSection({ showViewAll = false }: NewsSectionProps) {
+const MOBILE_RAIL =
+  "max-sm:mx-5 max-sm:flex max-sm:flex-nowrap max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:pb-[5.6px] max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden";
+const MOBILE_GRID = "max-sm:mx-3 max-sm:grid-cols-2 max-sm:gap-3";
+
+export function NewsSection({ showViewAll = false, mobileGrid = false }: NewsSectionProps) {
   const [activeNews, setActiveNews] = useState<NewsItem | null>(null);
 
   return (
     <section
       id="news"
-      className="relative overflow-hidden bg-[#f7f7f0] pt-16 pb-24 max-sm:bg-white max-sm:pt-2 max-sm:pb-5"
+      className={`relative overflow-hidden bg-[#f7f7f0] pt-16 pb-24 max-sm:bg-white max-sm:pb-5 ${mobileGrid ? "max-sm:pt-5" : "max-sm:pt-2"}`}
     >
       {/* Subtle decorative olive SVG wave matching HomeNewsSection */}
       <svg
@@ -37,7 +43,7 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
       </svg>
 
       <div className="relative z-10 mx-auto w-full px-3 max-sm:px-0 sm:px-[30px] min-[1441px]:max-w-[1920px] min-[1441px]:px-20!">
-        <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3 max-sm:px-5">
+        <div className={`mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3 ${mobileGrid ? "max-sm:px-3" : "max-sm:px-5"}`}>
           <h2 className="text-xl font-bold leading-none text-[#111827] sm:text-[2.2rem]">
             ข่าวสารและกิจกรรมล่าสุด
           </h2>
@@ -52,19 +58,19 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
           )}
         </div>
 
-        {/* แสดงข่าวประชาสัมพันธ์ 6 กล่อง (Desktop 3 คอลัมน์ / Mobile horizontal snap rail 46%) */}
+        {/* แสดงข่าวประชาสัมพันธ์ 6 กล่อง (Desktop 3 คอลัมน์ / Mobile: snap rail 46% หรือ grid 2 คอลัมน์) */}
         <div
           role="region"
-          aria-label="แถบเลื่อนข่าวสารและกิจกรรมล่าสุด"
+          aria-label={mobileGrid ? "ข่าวสารและกิจกรรมล่าสุด" : "แถบเลื่อนข่าวสารและกิจกรรมล่าสุด"}
           tabIndex={0}
-          className="grid gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:mx-5 max-sm:flex max-sm:flex-nowrap max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:overflow-x-auto max-sm:pb-[5.6px] max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden sm:grid-cols-2 lg:grid-cols-3"
+          className={`grid gap-6 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] ${mobileGrid ? MOBILE_GRID : MOBILE_RAIL} sm:grid-cols-2 lg:grid-cols-3`}
         >
           {NEWS_ITEMS.map((news) => (
             <button
               key={news.id}
               type="button"
               onClick={() => setActiveNews(news)}
-              className="group flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-white text-left shadow-[0_8px_20px_rgba(0,0,0,0.03)] transition duration-200 hover:-translate-y-[5px] hover:shadow-[0_12px_25px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:flex-[0_0_46%] max-sm:shrink-0 max-sm:snap-start max-sm:rounded-2xl max-sm:shadow-[0_6px_16px_rgba(17,24,39,0.06)] max-sm:hover:translate-y-0"
+              className={`group flex cursor-pointer flex-col overflow-hidden rounded-[20px] bg-white text-left shadow-[0_8px_20px_rgba(0,0,0,0.03)] transition duration-200 hover:-translate-y-[5px] hover:shadow-[0_12px_25px_rgba(0,0,0,0.08)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:rounded-2xl max-sm:shadow-[0_6px_16px_rgba(17,24,39,0.06)] max-sm:hover:translate-y-0 ${mobileGrid ? "" : "max-sm:flex-[0_0_46%] max-sm:shrink-0 max-sm:snap-start"}`}
             >
               <div className="relative h-[220px] w-full overflow-hidden bg-[#f0f4e0] max-sm:h-[108px]">
                 <Image

@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function TrainingPage() {
-  return <ConferencesSection heading="หลักสูตรฝึกอบรม" items={TRAININGS} />;
+  return <ConferencesSection heading="หลักสูตรฝึกอบรม" items={TRAININGS} mobileGrid />;
 }
