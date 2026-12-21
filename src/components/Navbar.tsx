@@ -141,12 +141,13 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
+            {/* Quality-pharmacy logo (transparent PNG), straight on the olive band */}
             <Image
-              src="/images/logo/pharmacy-council-seal.png"
-              alt="ตราสภาเภสัชกรรม สำนักงานรับรองคุณภาพร้านยา"
-              width={39}
-              height={55}
-              className="h-[55px] w-auto shrink-0"
+              src="/images/logo/quality-pharmacy-logo.png"
+              alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+              width={318}
+              height={240}
+              className="h-10 w-auto shrink-0 sm:h-[55px]"
               priority
             />
             <div className="min-w-0 leading-snug">
@@ -252,10 +253,10 @@ export function Navbar() {
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <Image
-                src="/images/logo/pharmacy-council-seal.png"
-                alt="ตราสภาเภสัชกรรม"
-                width={28}
-                height={40}
+                src="/images/logo/quality-pharmacy-logo.png"
+                alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+                width={318}
+                height={240}
                 className="h-10 w-auto shrink-0"
               />
               <span className="truncate text-base font-semibold text-white">
