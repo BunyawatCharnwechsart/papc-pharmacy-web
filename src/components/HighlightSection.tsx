@@ -44,7 +44,7 @@ export function HighlightSection() {
   return (
     <section className={styles.collegesSection} aria-labelledby="highlight-heading">
       <div className={styles.collegesHeader}>
-        <p className={styles.subtitle}>Highlight สำนักงานรับรองร้านยาคุณภาพ</p>
+        <p className={styles.subtitle}>Highlight สำนักงานรับรองคุณภาพร้านยา</p>
         <h2 id="highlight-heading" className={styles.mainTitle}>
           &quot;ยกระดับวิชาชีพเภสัชกรรม
           <br />

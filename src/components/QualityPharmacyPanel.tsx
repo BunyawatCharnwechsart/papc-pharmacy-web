@@ -69,7 +69,7 @@ export function QualityPharmacyPanel() {
     <>
       <h2 className={styles.mainHeading}>รายชื่อร้านยาคุณภาพ</h2>
       <p className={styles.subText}>
-        ค้นหาร้านยาที่ผ่านการรับรองจากสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม
+        ค้นหาร้านยาที่ผ่านการรับรองจากสำนักงานรับรองคุณภาพร้านยา สภาเภสัชกรรม
         {data && ` ทั้งหมด ${data.pharmacies.length.toLocaleString("th-TH")} ร้านทั่วประเทศ`}
       </p>
 

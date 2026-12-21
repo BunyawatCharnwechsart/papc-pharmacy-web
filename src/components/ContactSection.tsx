@@ -20,7 +20,7 @@ export function ContactSection() {
           ติดต่อสำนักงานฯ
         </span>
         <h1 className="mt-1 text-2xl font-bold text-[#1f2937] sm:text-3xl">
-          ติดต่อสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม
+          ติดต่อสำนักงานรับรองคุณภาพร้านยา สภาเภสัชกรรม
         </h1>
         <p className="mt-1.5 text-sm text-[#4b5563] sm:text-base">
           สอบถามข้อมูลการขอรับรอง ต่ออายุร้านยาคุณภาพ ดูข้อมูล{" "}
@@ -88,7 +88,7 @@ export function ContactSection() {
                 ส่งข้อความเรียบร้อยแล้ว (Prototype Demo)
               </div>
               <p className="mt-1 text-sm text-[#4b5563]">
-                ขอบคุณที่ติดต่อสำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม
+                ขอบคุณที่ติดต่อสำนักงานรับรองคุณภาพร้านยา สภาเภสัชกรรม
               </p>
               <button
                 type="button"

@@ -17,7 +17,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "banner-manual",
     src: "/images/banner/banner-1-manual.webp",
-    alt: "คู่มือร้านยาคุณภาพ ทำได้…ง่ายนิดเดียว — เอกสารและประกาศสำนักงานรับรองร้านยาคุณภาพ",
+    alt: "คู่มือร้านยาคุณภาพ ทำได้…ง่ายนิดเดียว — เอกสารและประกาศสำนักงานรับรองคุณภาพร้านยา",
     href: "/announcements",
     linkLabel: "เปิดหน้าประกาศและดาวน์โหลดคู่มือร้านยาคุณภาพ",
   },
@@ -29,7 +29,7 @@ const SLIDES: BannerSlide[] = [
   {
     id: "banner-acc-pharm",
     src: "/images/banner/banner-3-acc-pharm.webp",
-    alt: "ระบบประเมินร้านยาคุณภาพ (Acc-Pharm) สำนักงานรับรองร้านยาคุณภาพ สภาเภสัชกรรม",
+    alt: "ระบบประเมินร้านยาคุณภาพ (Acc-Pharm) สำนักงานรับรองคุณภาพร้านยา สภาเภสัชกรรม",
     href: "https://www.acc-pharm.com/",
     external: true,
     linkLabel: "เข้าสู่ระบบประเมินร้านยาคุณภาพ (Acc-Pharm)",
@@ -107,7 +107,7 @@ export function HeroBanner() {
     <section
       id="home"
       aria-roledescription="carousel"
-      aria-label="แบนเนอร์ประชาสัมพันธ์สำนักงานรับรองร้านยาคุณภาพ"
+      aria-label="แบนเนอร์ประชาสัมพันธ์สำนักงานรับรองคุณภาพร้านยา"
       tabIndex={0}
       onKeyDown={handleKeyDown}
       onMouseEnter={() => setHovered(true)}

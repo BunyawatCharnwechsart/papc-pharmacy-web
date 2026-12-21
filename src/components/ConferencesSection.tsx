@@ -1,19 +1,29 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, CalendarDays, Monitor, Users } from "lucide-react";
-import { CONFERENCES } from "@/data/mockData";
+import { CONFERENCES, type ConferenceItem } from "@/data/mockData";
 
 interface ConferencesSectionProps {
   showViewAll?: boolean;
+  heading?: string;
+  items?: ConferenceItem[];
 }
 
-export function ConferencesSection({ showViewAll = false }: ConferencesSectionProps) {
+/** Links that leave the site open in a new tab; /meetings/[id] stays in this tab. */
+const linkTarget = (url: string) =>
+  url.startsWith("http") ? { target: "_blank", rel: "noopener noreferrer" } : {};
+
+export function ConferencesSection({
+  showViewAll = false,
+  heading = "การประชุมวิชาการและพัฒนาศักยภาพเภสัชกร",
+  items = CONFERENCES,
+}: ConferencesSectionProps) {
   return (
     <section id="conferences" className="bg-white py-16 max-sm:pt-5 max-sm:pb-2">
       <div className="mx-auto w-full px-3 max-sm:pr-0 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3.5 max-sm:pr-3">
           <h2 className="text-xl font-bold leading-normal text-[#1f2937] sm:text-[2.1rem]">
-            การประชุมวิชาการและพัฒนาศักยภาพเภสัชกร
+            {heading}
           </h2>
           {showViewAll && (
             <Link
@@ -28,11 +38,11 @@ export function ConferencesSection({ showViewAll = false }: ConferencesSectionPr
 
         <div
           role="region"
-          aria-label="แถบเลื่อนการประชุมวิชาการและพัฒนาศักยภาพเภสัชกร"
+          aria-label={`แถบเลื่อน${heading}`}
           tabIndex={0}
           className="space-y-8 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:flex max-sm:flex-row max-sm:snap-x max-sm:snap-mandatory max-sm:gap-3 max-sm:space-y-0 max-sm:overflow-x-auto max-sm:pr-3 max-sm:pb-[5.6px] max-sm:[scrollbar-width:none] max-sm:[&::-webkit-scrollbar]:hidden"
         >
-          {CONFERENCES.map((conf) => (
+          {items.map((conf) => (
             <article
               key={conf.id}
               className="relative flex flex-col gap-5 border-b border-[#a7a365] pb-8 max-sm:grid max-sm:flex-[0_0_88%] max-sm:shrink-0 max-sm:snap-start max-sm:grid-cols-[118px_minmax(0,1fr)] max-sm:items-center max-sm:gap-x-[11.2px] max-sm:gap-y-[5.6px] max-sm:rounded-[20px] max-sm:border-b-0 max-sm:bg-[#f9fafb] max-sm:py-2 max-sm:pr-[10px] max-sm:pl-2 md:flex-row md:items-start md:gap-8"
@@ -52,8 +62,7 @@ export function ConferencesSection({ showViewAll = false }: ConferencesSectionPr
                 <h3 className="text-xl font-bold leading-[1.4] text-[#1f2937] max-sm:line-clamp-2 max-sm:text-[15.2px] max-sm:leading-[1.35]">
                   <a
                     href={conf.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...linkTarget(conf.url)}
                     className="transition hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
                   >
                     {conf.title}
@@ -84,8 +93,7 @@ export function ConferencesSection({ showViewAll = false }: ConferencesSectionPr
                   </span>
                   <a
                     href={conf.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                    {...linkTarget(conf.url)}
                     className="inline-flex items-center gap-1 text-sm font-semibold text-[#737300] transition hover:text-[#454500] hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:text-xs"
                   >
                     <span className="max-sm:hidden">ลงทะเบียน / ดูรายละเอียด</span>
@@ -98,8 +106,7 @@ export function ConferencesSection({ showViewAll = false }: ConferencesSectionPr
               {/* Right image on desktop / left 118x136 image on mobile rail */}
               <a
                 href={conf.url}
-                target="_blank"
-                rel="noopener noreferrer"
+                {...linkTarget(conf.url)}
                 className="relative block h-[180px] w-full shrink-0 overflow-hidden rounded-2xl bg-[#f4f7ee] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300] max-sm:col-start-1 max-sm:row-start-1 max-sm:h-full max-sm:min-h-[136px] max-sm:w-[118px] md:h-[150px] md:w-[220px] min-[1441px]:h-[180px] min-[1441px]:w-[280px]"
               >
                 <Image

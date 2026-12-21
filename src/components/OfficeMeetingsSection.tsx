@@ -12,7 +12,7 @@ export function OfficeMeetingsSection() {
       <div className={styles.container}>
         <div className={styles.sectionHeader}>
           <h2 id="office-meetings-heading" className={styles.title}>
-            การประชุมสำนักงานรับรองร้านยาคุณภาพ
+            การประชุมสำนักงานรับรองคุณภาพร้านยา
           </h2>
         </div>
 

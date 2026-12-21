@@ -19,7 +19,7 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "pharmacies", label: "รายชื่อร้านยาคุณภาพ" },
 ];
 
-// คณะผู้บริหารสำนักงานรับรองร้านยาคุณภาพ — names and photos from the office's executive chart
+// คณะผู้บริหารสำนักงานรับรองคุณภาพร้านยา — names and photos from the office's executive chart
 // (images.jpeg supplied by the user, 2026-12-06)
 interface Executive {
   image: string;
@@ -30,13 +30,13 @@ interface Executive {
 const DIRECTOR: Executive = {
   image: "/images/committee/exec-1.jpg",
   name: "ภญ.เพ็ญทิพา แก้วเกตุทอง",
-  position: "ผู้อำนวยการสำนักงานรับรองร้านยาคุณภาพ",
+  position: "ผู้อำนวยการสำนักงานรับรองคุณภาพร้านยา",
 };
 
 const DEPUTY_DIRECTOR: Executive = {
   image: "/images/committee/exec-2.jpg",
   name: "ดร.ภญ.สุรางคณา พึ่งรุ่ง",
-  position: "รองผู้อำนวยการสำนักงานรับรองร้านยาคุณภาพ",
+  position: "รองผู้อำนวยการสำนักงานรับรองคุณภาพร้านยา",
 };
 
 const EXECUTIVES: Executive[] = [
@@ -123,7 +123,7 @@ function VisionMissionPanel() {
         <div className={styles.vmImageSide}>
           <img
             src="/images/visionmission/visionmission1.png"
-            alt="ภาพประกอบวิสัยทัศน์สำนักงานรับรองร้านยาคุณภาพ"
+            alt="ภาพประกอบวิสัยทัศน์สำนักงานรับรองคุณภาพร้านยา"
             className={styles.vmCardImage}
           />
           <div className={styles.vmImageFade} aria-hidden="true" />
@@ -146,7 +146,7 @@ function VisionMissionPanel() {
         <div className={styles.vmImageSide}>
           <img
             src="/images/visionmission/visionmission2.png"
-            alt="ภาพประกอบพันธกิจสำนักงานรับรองร้านยาคุณภาพ"
+            alt="ภาพประกอบพันธกิจสำนักงานรับรองคุณภาพร้านยา"
             className={styles.vmCardImage}
           />
           <div className={styles.vmImageFade} aria-hidden="true" />
@@ -171,7 +171,7 @@ function VisionMissionPanel() {
         <div className={styles.vmImageSide}>
           <img
             src="/images/visionmission/visionmission3.png"
-            alt="ภาพประกอบเป้าหมายสำนักงานรับรองร้านยาคุณภาพ"
+            alt="ภาพประกอบเป้าหมายสำนักงานรับรองคุณภาพร้านยา"
             className={styles.vmCardImage}
           />
           <div className={styles.vmImageFade} aria-hidden="true" />
@@ -201,7 +201,7 @@ function CommitteePanel() {
   return (
     <div className={styles.commSection}>
       <div className={styles.commHeader}>
-        <h2>คณะผู้บริหารสำนักงานรับรองร้านยาคุณภาพ</h2>
+        <h2>คณะผู้บริหารสำนักงานรับรองคุณภาพร้านยา</h2>
         <p>The Office of Community Pharmacy Accreditation (Thailand)</p>
       </div>
 
@@ -251,7 +251,7 @@ export function SidebarTabsSection() {
   return (
     <section
       className={styles.historySection}
-      aria-label="ข้อมูลสำนักงานรับรองร้านยาคุณภาพ"
+      aria-label="ข้อมูลสำนักงานรับรองคุณภาพร้านยา"
     >
       <div className={styles.historyMenu}>
         <h3>
@@ -261,7 +261,7 @@ export function SidebarTabsSection() {
         </h3>
         <div
           role="tablist"
-          aria-label="หัวข้อข้อมูลสำนักงานรับรองร้านยาคุณภาพ"
+          aria-label="หัวข้อข้อมูลสำนักงานรับรองคุณภาพร้านยา"
           aria-orientation="vertical"
           className={styles.menuList}
         >

@@ -17,6 +17,7 @@ const NAV_LINKS: NavItem[] = [
   { label: "หน้าหลัก", href: "/" },
   { label: "งานบริการ", href: "/services" },
   { label: "ข่าวสาร", href: "/news" },
+  { label: "ฝึกอบรม", href: "/training" },
   { label: "ดาวน์โหลด", href: "/announcements" },
   { label: "ติดต่อ", href: "/contact" },
   { label: "สมัครร้านยาคุณภาพ", href: "https://www.acc-pharm.com/", external: true },
@@ -142,7 +143,7 @@ export function Navbar() {
           >
             <Image
               src="/images/logo/pharmacy-council-seal.png"
-              alt="ตราสภาเภสัชกรรม สำนักงานรับรองร้านยาคุณภาพ"
+              alt="ตราสภาเภสัชกรรม สำนักงานรับรองคุณภาพร้านยา"
               width={39}
               height={55}
               className="h-[55px] w-auto shrink-0"

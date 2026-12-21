@@ -130,7 +130,7 @@ export function Footer() {
     <footer id="contact" className={styles.footer}>
       <div className={styles.container}>
         <div className={styles.left}>
-          <h3>ติดต่อสำนักงานรับรองร้านยาคุณภาพ</h3>
+          <h3>ติดต่อสำนักงานรับรองคุณภาพร้านยา</h3>
           <p>
             {CONTACT_INFO.officeName} {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
           </p>
@@ -146,7 +146,7 @@ export function Footer() {
               {CONTACT_INFO.email}
             </a>
           </p>
-          <p className={styles.subTitle}>ช่องทางการติดต่อสำนักงานรับรองร้านยาคุณภาพ</p>
+          <p className={styles.subTitle}>ช่องทางการติดต่อสำนักงานรับรองคุณภาพร้านยา</p>
           <div className={styles.icons}>
             {CONTACT_INFO.officeChannels.map((channel) => {
               const isHttp = channel.href.startsWith("http");
