@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Clock, Mail, MapPin, Phone } from "lucide-react";
 import { CONTACT_INFO, type CouncilChannelId } from "@/data/mockData";
 import styles from "./Footer.module.css";
 
@@ -120,33 +121,44 @@ function ReferenceSocialIcon({ id }: { id: CouncilChannelId }) {
 }
 
 export function Footer() {
-  const halfway = Math.ceil(CONTACT_INFO.relatedLinks.length / 2);
-  const serviceColumns = [
-    CONTACT_INFO.relatedLinks.slice(0, halfway),
-    CONTACT_INFO.relatedLinks.slice(halfway),
-  ];
-
   return (
     <footer id="contact" className={styles.footer}>
       <div className={styles.container}>
-        <div className={styles.left}>
-          <h3>ติดต่อสำนักงานรับรองคุณภาพร้านยา</h3>
-          <p>
-            {CONTACT_INFO.officeName} {CONTACT_INFO.addressLine1} {CONTACT_INFO.addressLine2}
-          </p>
-          <p>
-            <b>โทรศัพท์ :</b>{" "}
-            <a href={CONTACT_INFO.phoneHref} className={styles.serviceLink}>
-              0 2591 9992-5 กด 6
-            </a>
-          </p>
-          <p>
-            <b>Email :</b>{" "}
-            <a href={`mailto:${CONTACT_INFO.email}`} className={styles.serviceLink}>
-              {CONTACT_INFO.email}
-            </a>
-          </p>
-          <p className={styles.subTitle}>ช่องทางการติดต่อสำนักงานรับรองคุณภาพร้านยา</p>
+        <div className={styles.brand}>
+          <Link href="/" className={styles.brandRow}>
+            <span>
+              <span className={styles.brandName}>{CONTACT_INFO.officeNameShort}</span>
+              <span className={styles.brandEn}>{CONTACT_INFO.officeNameEn}</span>
+            </span>
+          </Link>
+
+          <ul className={styles.contactList}>
+            <li>
+              <MapPin aria-hidden="true" />
+              <span>
+                {CONTACT_INFO.officeName} {CONTACT_INFO.addressLine1}
+                <br />
+                {CONTACT_INFO.addressLine2}
+              </span>
+            </li>
+            <li>
+              <Phone aria-hidden="true" />
+              <a href={CONTACT_INFO.phoneHref} className={styles.link}>
+                0 2591 9992-5 กด 6
+              </a>
+            </li>
+            <li>
+              <Mail aria-hidden="true" />
+              <a href={`mailto:${CONTACT_INFO.email}`} className={styles.link}>
+                {CONTACT_INFO.email}
+              </a>
+            </li>
+            <li>
+              <Clock aria-hidden="true" />
+              <span>{CONTACT_INFO.hours}</span>
+            </li>
+          </ul>
+
           <div className={styles.icons}>
             {CONTACT_INFO.officeChannels.map((channel) => {
               const isHttp = channel.href.startsWith("http");
@@ -167,70 +179,51 @@ export function Footer() {
           </div>
         </div>
 
-        <div className={styles.right}>
-          <div>
-            <h4>บริการของสำนักงาน</h4>
-            <div className={`${styles.phoneGrid} ${styles.serviceGrid}`}>
-              {serviceColumns.map((col, i) => (
-                <ul key={i}>
-                  {col.map((link) => (
-                    <li key={link.label}>
-                      {link.external ? (
-                        <a
-                          href={link.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className={styles.serviceLink}
-                        >
-                          {link.label}
-                          <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-                        </a>
-                      ) : (
-                        <Link href={link.href} className={styles.serviceLink}>
-                          {link.label}
-                        </Link>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              ))}
-            </div>
-          </div>
-
-          <div className={styles.services}>
-            <h4>นโยบายและข้อมูลส่วนบุคคล</h4>
-            <ul className={styles.linkList}>
-              {CONTACT_INFO.policyLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.serviceLink}
-                  >
+        <nav className={styles.column} aria-labelledby="footer-services">
+          <h4 id="footer-services">บริการของสำนักงาน</h4>
+          <ul className={styles.linkList}>
+            {CONTACT_INFO.relatedLinks.map((link) => (
+              <li key={link.label}>
+                {link.external ? (
+                  <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
                     {link.label}
                     <span className="sr-only"> (เปิดในแท็บใหม่)</span>
                   </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </div>
+                ) : (
+                  <Link href={link.href} className={styles.link}>
+                    {link.label}
+                  </Link>
+                )}
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <nav className={styles.column} aria-labelledby="footer-policies">
+          <h4 id="footer-policies">นโยบายและข้อมูลส่วนบุคคล</h4>
+          <ul className={styles.linkList}>
+            {CONTACT_INFO.policyLinks.map((link) => (
+              <li key={link.label}>
+                <a href={link.href} target="_blank" rel="noopener noreferrer" className={styles.link}>
+                  {link.label}
+                  <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <div className={styles.bottom}>
-        <p>
-          ท่านสามารถศึกษารายละเอียดการดำเนินการตาม พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล{" "}
-          <a
-            href={CONTACT_INFO.privacyUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.link}
-          >
-            ได้ที่นี่
-          </a>
-        </p>
-        <p>{CONTACT_INFO.copyrightText}</p>
+        <div className={styles.bottomInner}>
+          <p>
+            ท่านสามารถศึกษารายละเอียดการดำเนินการตาม พระราชบัญญัติคุ้มครองข้อมูลส่วนบุคคล{" "}
+            <a href={CONTACT_INFO.privacyUrl} target="_blank" rel="noopener noreferrer" className={styles.bottomLink}>
+              ได้ที่นี่
+            </a>
+          </p>
+          <p>{CONTACT_INFO.copyrightText}</p>
+        </div>
       </div>
     </footer>
   );
