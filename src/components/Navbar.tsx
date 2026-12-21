@@ -135,7 +135,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full sm:contents">
       {/* Top solid olive band (unchanged structure) */}
       <div ref={topBandRef} className="w-full bg-[#737300] text-white">
-        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-16!">
+        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-20!">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
@@ -188,7 +188,7 @@ export function Navbar() {
           >=1441px:   px-16 (64px), justify-start gap-2 (8px), item padding 12px (bar 62px) */}
       <nav
         aria-label="เมนูหลัก"
-        className="sticky top-0 z-50 hidden w-full border-b border-[#f3f4f6] bg-white px-[30px] sm:block min-[1441px]:px-16"
+        className="sticky top-0 z-50 hidden w-full border-b border-[#f3f4f6] bg-white px-[30px] sm:block min-[1441px]:px-20!"
       >
         <div className="flex w-full items-center justify-between gap-0 py-2 min-[1441px]:justify-start min-[1441px]:gap-2">
           {NAV_LINKS.map((item) => {

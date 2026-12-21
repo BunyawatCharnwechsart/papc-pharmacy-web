@@ -54,7 +54,7 @@ export function AboutAndDirectorySection() {
   return (
     <section
       id="about"
-      className="mx-auto w-full px-3 py-14 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5"
+      className="mx-auto w-full px-3 py-14 sm:px-[30px] min-[1441px]:max-w-[1920px] min-[1441px]:px-20!"
     >
       <div className="mb-8 border-b border-[#a7a365] pb-4">
         <span className="text-xs font-semibold uppercase tracking-wider text-[#737300]">

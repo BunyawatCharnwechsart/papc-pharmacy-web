@@ -42,7 +42,7 @@ export function ServiceCardsSection() {
       id="services"
       className="bg-[#f9f9f6] py-14 max-sm:bg-white max-sm:pt-3 max-sm:pb-1 sm:pt-12 sm:pb-14"
     >
-      <div className="mx-auto w-full px-3 max-sm:pr-0 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+      <div className="mx-auto w-full px-3 max-sm:pr-0 sm:px-[30px] min-[1441px]:max-w-[1920px] min-[1441px]:px-20!">
         {/* 4 กล่องบริการหลักพอดี ไม่มีปุ่ม "ดูทั้งหมด" ตามบรีฟประชุม */}
         <div className="mb-8 max-sm:mb-3.5 max-sm:pr-3">
           <h2 className="text-xl font-bold leading-normal text-[#1f2937] sm:text-[2.1rem]">

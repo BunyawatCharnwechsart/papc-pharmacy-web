@@ -126,3 +126,8 @@
   .card { transition: none; }
   .card:hover { transform: none; }
 }
+
+/* Page line, wide screens (>=1441px): full width up to 1920px, 80px inset — matches the Tailwind sections and the navbar */
+@media (min-width: 1441px) {
+  .sectionCon { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
+}
