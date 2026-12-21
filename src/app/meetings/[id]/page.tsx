@@ -13,7 +13,7 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const { id } = await params;
   const m = MEETINGS.find((x) => x.id === id);
-  return { title: m ? `${m.title} | สำนักงานรับรองร้านยาคุณภาพ` : "ไม่พบการประชุม" };
+  return { title: m ? `${m.title} | สำนักงานรับรองคุณภาพร้านยา` : "ไม่พบการประชุม" };
 }
 
 export default async function MeetingDetailPage({ params }: { params: Promise<{ id: string }> }) {
@@ -29,7 +29,7 @@ export default async function MeetingDetailPage({ params }: { params: Promise<{ 
           กลับหน้าหลัก
         </Link>
 
-        <p className={styles.eyebrow}>การประชุมสำนักงานรับรองร้านยาคุณภาพ</p>
+        <p className={styles.eyebrow}>การประชุมสำนักงานรับรองคุณภาพร้านยา</p>
         <h1 className={styles.title}>{m.title}</h1>
 
         <div className={styles.layout}>
