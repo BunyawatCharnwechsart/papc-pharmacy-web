@@ -633,3 +633,21 @@
   .histMore:hover { background: #737300; color: #fff; }
   .histMore:focus-visible { outline: 2px solid #737300; outline-offset: 3px; }
 }
+
+/* Page line: same content edges as every other section
+   (>=1441px: 90% wide, max 1536px, 20px inset; 641-1440px: 30px; <=640px: 12px) */
+.historySection { width: 90%; max-width: 1536px; margin: 0 auto; padding-left: 20px; padding-right: 20px; }
+@media (max-width: 1440px) {
+  .historySection { width: 100%; max-width: none; padding-left: 30px; padding-right: 30px; }
+}
+@media (max-width: 768px) {
+  .historySection { padding-left: 30px !important; padding-right: 30px !important; }
+}
+@media (max-width: 640px) {
+  .historySection { padding-left: 12px !important; padding-right: 12px !important; }
+}
+
+/* Page line, wide screens (>=1441px): full width up to 1920px, 80px inset — matches the Tailwind sections and the navbar */
+@media (min-width: 1441px) {
+  .historySection { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
+}

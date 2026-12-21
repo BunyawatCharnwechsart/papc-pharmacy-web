@@ -10,7 +10,7 @@ interface ConferencesSectionProps {
 export function ConferencesSection({ showViewAll = false }: ConferencesSectionProps) {
   return (
     <section id="conferences" className="bg-white py-16 max-sm:pt-5 max-sm:pb-2">
-      <div className="mx-auto w-full px-3 max-sm:pr-0 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+      <div className="mx-auto w-full px-3 max-sm:pr-0 sm:px-[30px] min-[1441px]:max-w-[1920px] min-[1441px]:px-20!">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3.5 max-sm:pr-3">
           <h2 className="text-xl font-bold leading-normal text-[#1f2937] sm:text-[2.1rem]">
             การประชุมวิชาการและพัฒนาศักยภาพเภสัชกร

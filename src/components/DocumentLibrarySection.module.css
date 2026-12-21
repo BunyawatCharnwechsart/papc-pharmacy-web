@@ -86,3 +86,17 @@
   .pdfIcon { display: block; flex-shrink: 0; margin-top: 0.15rem; color: #e11d48; }
   .itemLink { font-size: 0.9rem; line-height: 1.45; }
 }
+
+/* Page line: same content edges as every other section
+   (>=1441px: 90% wide, max 1536px, 20px inset; 641-1440px: 30px; <=640px: 12px) */
+@media (min-width: 641px) and (max-width: 1440px) {
+  .layoutContainer { width: 100%; max-width: none; padding-left: 30px; padding-right: 30px; }
+}
+@media (max-width: 640px) {
+  .layoutContainer { padding-left: 12px; padding-right: 12px; }
+}
+
+/* Page line, wide screens (>=1441px): full width up to 1920px, 80px inset — matches the Tailwind sections and the navbar */
+@media (min-width: 1441px) {
+  .layoutContainer { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
+}

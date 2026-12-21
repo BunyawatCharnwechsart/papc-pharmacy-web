@@ -36,7 +36,7 @@ export function NewsSection({ showViewAll = false }: NewsSectionProps) {
         />
       </svg>
 
-      <div className="relative z-10 mx-auto w-full px-3 max-sm:px-0 sm:px-[30px] min-[1441px]:w-[90%] min-[1441px]:max-w-[1536px] min-[1441px]:px-5">
+      <div className="relative z-10 mx-auto w-full px-3 max-sm:px-0 sm:px-[30px] min-[1441px]:max-w-[1920px] min-[1441px]:px-20!">
         <div className="mb-8 flex flex-wrap items-center justify-between gap-4 max-sm:mb-3 max-sm:px-5">
           <h2 className="text-xl font-bold leading-none text-[#111827] sm:text-[2.2rem]">
             ข่าวสารและกิจกรรมล่าสุด
