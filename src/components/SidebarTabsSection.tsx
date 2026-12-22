@@ -2,6 +2,7 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { CommitteePanel } from "./CommitteePanel";
 import { QualityPharmacyPanel } from "./QualityPharmacyPanel";
 import styles from "./SidebarTabsSection.module.css";
 
@@ -17,37 +18,6 @@ const MENU_ITEMS: MenuItem[] = [
   { id: "vision", label: "วิสัยทัศน์และพันธกิจ" },
   { id: "committee", label: "คณะกรรมการบริหาร" },
   { id: "pharmacies", label: "รายชื่อร้านยาคุณภาพ" },
-];
-
-// คณะผู้บริหารสำนักงานรับรองคุณภาพร้านยา — names and photos from the office's executive chart
-// (images.jpeg supplied by the user, 2026-12-06)
-interface Executive {
-  image: string;
-  name: string;
-  position?: string;
-}
-
-const DIRECTOR: Executive = {
-  image: "/images/committee/exec-1.jpg",
-  name: "ภญ.เพ็ญทิพา แก้วเกตุทอง",
-  position: "ผู้อำนวยการสำนักงานรับรองคุณภาพร้านยา",
-};
-
-const DEPUTY_DIRECTOR: Executive = {
-  image: "/images/committee/exec-2.jpg",
-  name: "ดร.ภญ.สุรางคณา พึ่งรุ่ง",
-  position: "รองผู้อำนวยการสำนักงานรับรองคุณภาพร้านยา",
-};
-
-const EXECUTIVES: Executive[] = [
-  { image: "/images/committee/exec-3.jpg", name: "ภก.วิศิษฐ์ ประวีณวงศ์วุฒิ" },
-  { image: "/images/committee/exec-4.jpg", name: "รศ.(พิเศษ) ภก.กิตติ พิทักษ์นิตินันท์" },
-  { image: "/images/committee/exec-5.jpg", name: "รศ.ภญ.สุณี เลิศสินอุดม" },
-  { image: "/images/committee/exec-6.jpg", name: "ภญ.ภัทรอนงค์ จองศิริเลิศ" },
-  { image: "/images/committee/exec-7.jpg", name: "ภญ.วรนัดดา ศรีสุพรรณ" },
-  { image: "/images/committee/exec-8.jpg", name: "ภก.ประสาท ลิ่มดุลย์" },
-  { image: "/images/committee/exec-9.jpg", name: "ภก.วราวุธ เสริมสินสิริ" },
-  { image: "/images/committee/exec-10.jpg", name: "ดร.ภญ.ยุพิน ลาวัลย์ประเสริฐ" },
 ];
 
 // Text copied verbatim from https://papc.pharmacycouncil.org/index.php?option=aboutus&subpage=history
@@ -176,49 +146,6 @@ function VisionMissionPanel() {
           />
           <div className={styles.vmImageFade} aria-hidden="true" />
         </div>
-      </div>
-    </div>
-  );
-}
-
-function LeaderCard({ person, extraRowClass }: { person: Executive; extraRowClass?: string }) {
-  return (
-    <div className={`${styles.commChairmanRow} ${extraRowClass ?? ""}`}>
-      <div className={`${styles.commCard} ${styles.commChairmanCard}`}>
-        <div className={styles.commPhotoArea}>
-          <img src={person.image} alt={person.name} className={styles.commMemberPhoto} />
-        </div>
-        <div className={styles.commNameArea}>
-          <span className={styles.commMemberName}>{person.name}</span>
-          <span className={styles.commMemberRole}>{person.position}</span>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function CommitteePanel() {
-  return (
-    <div className={styles.commSection}>
-      <div className={styles.commHeader}>
-        <h2>คณะผู้บริหารสำนักงานรับรองคุณภาพร้านยา</h2>
-        <p>The Office of Community Pharmacy Accreditation (Thailand)</p>
-      </div>
-
-      <LeaderCard person={DIRECTOR} />
-      <LeaderCard person={DEPUTY_DIRECTOR} extraRowClass={styles.commDeputyRow} />
-
-      <div className={styles.commMembersRow}>
-        {EXECUTIVES.map((member) => (
-          <div key={member.image} className={styles.commCard}>
-            <div className={styles.commPhotoArea}>
-              <img src={member.image} alt={member.name} className={styles.commMemberPhoto} />
-            </div>
-            <div className={styles.commNameArea}>
-              <span className={styles.commMemberName}>{member.name}</span>
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );
