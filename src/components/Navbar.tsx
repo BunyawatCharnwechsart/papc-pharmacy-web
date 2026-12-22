@@ -141,15 +141,17 @@ export function Navbar() {
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
-            {/* Quality-pharmacy logo (transparent PNG), straight on the olive band */}
-            <Image
-              src="/images/logo/quality-pharmacy-logo.png"
-              alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
-              width={318}
-              height={240}
-              className="h-10 w-auto shrink-0 sm:h-[55px]"
-              priority
-            />
+            {/* Quality-pharmacy logo on a white tile so the green mark reads on the olive band */}
+            <span className="flex h-12 shrink-0 items-center rounded-lg bg-white px-1 sm:h-[68px] sm:rounded-xl sm:px-2">
+              <Image
+                src="/images/logo/quality-pharmacy-logo.png"
+                alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+                width={318}
+                height={240}
+                className="h-10 w-auto sm:h-[58px]"
+                priority
+              />
+            </span>
             <div className="min-w-0 leading-snug">
               <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
                 {CONTACT_INFO.officeNameShort}
@@ -252,13 +254,15 @@ export function Navbar() {
               onClick={() => setOpen(false)}
               className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <Image
-                src="/images/logo/quality-pharmacy-logo.png"
-                alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
-                width={318}
-                height={240}
-                className="h-10 w-auto shrink-0"
-              />
+              <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1">
+                <Image
+                  src="/images/logo/quality-pharmacy-logo.png"
+                  alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
+                  width={318}
+                  height={240}
+                  className="h-8 w-auto"
+                />
+              </span>
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
               </span>
