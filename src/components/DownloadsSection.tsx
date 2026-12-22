@@ -76,9 +76,11 @@ function Dropdown({ label, icon, options, value, onChange }: DropdownProps) {
   );
 }
 
-export function DownloadsSection() {
+/** `currentYear` (พ.ศ.) comes from the server so the prerendered page and the browser agree. */
+export function DownloadsSection({ currentYear }: { currentYear: number }) {
   const [category, setCategory] = useState(ALL);
-  const [year, setYear] = useState(ALL);
+  // Start on the current year, or on the latest year with documents while the new year has none
+  const [year, setYear] = useState(() => String(YEARS.find((y) => y <= currentYear) ?? ALL));
   const [draft, setDraft] = useState("");
   const [keyword, setKeyword] = useState("");
   const [newestFirst, setNewestFirst] = useState(true);
@@ -102,6 +104,13 @@ export function DownloadsSection() {
       groups: keys.map((k) => ({ key: k, items: map.get(k)! })),
     };
   }, [category, year, keyword, newestFirst]);
+
+  const selectCategory = (name: string) => {
+    setCategory(name);
+    // Most categories have nothing in the current year: show all their years instead of an empty list
+    const items = DOWNLOAD_CATEGORIES.find((c) => c.name === name)?.items;
+    if (items && !items.some((i) => String(i.year) === year)) setYear(ALL);
+  };
 
   const categoryOptions = [
     { value: ALL, label: "ทั้งหมด" },
@@ -130,7 +139,7 @@ export function DownloadsSection() {
                 icon={<LayoutGrid size={18} aria-hidden="true" />}
                 options={categoryOptions}
                 value={category}
-                onChange={setCategory}
+                onChange={selectCategory}
               />
               <Dropdown
                 label={year === ALL ? "ปีที่ประกาศ" : `พ.ศ. ${year}`}
@@ -167,7 +176,7 @@ export function DownloadsSection() {
                 type="button"
                 className={`${styles.sidebarLink} ${category === o.value ? styles.sidebarLinkActive : ""}`}
                 aria-pressed={category === o.value}
-                onClick={() => setCategory(o.value)}
+                onClick={() => selectCategory(o.value)}
               >
                 {o.label}
               </button>
@@ -189,7 +198,14 @@ export function DownloadsSection() {
           </p>
 
           {total === 0 ? (
-            <p className={styles.emptyState}>ไม่พบเอกสารที่ค้นหา</p>
+            <div className={styles.emptyState}>
+              <p>ไม่พบเอกสารที่ค้นหา{year !== ALL && ` ในปี พ.ศ. ${year}`}</p>
+              {year !== ALL && (
+                <button type="button" className={styles.allYearsBtn} onClick={() => setYear(ALL)}>
+                  ค้นหาทุกปี
+                </button>
+              )}
+            </div>
           ) : (
             <div className={styles.list}>
               {groups.map((g) => (

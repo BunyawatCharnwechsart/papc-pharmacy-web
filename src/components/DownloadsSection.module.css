@@ -163,3 +163,22 @@
 @media (min-width: 1441px) {
   .searchContainer, .layoutContainer { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
 }
+
+.allYearsBtn {
+  margin-top: 12px;
+  padding: 10px 20px;
+  border: 1px solid #737300;
+  border-radius: 9999px;
+  color: #737300;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.allYearsBtn:hover {
+  background: #f4f7ee;
+}
+
+.allYearsBtn:focus-visible {
+  outline: 2px solid #737300;
+  outline-offset: 2px;
+}
