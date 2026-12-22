@@ -142,13 +142,13 @@ export function Navbar() {
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
           >
             {/* Quality-pharmacy logo on a white tile so the green mark reads on the olive band */}
-            <span className="flex h-12 shrink-0 items-center rounded-lg bg-white px-1 sm:h-[68px] sm:rounded-xl sm:px-2">
+            <span className="flex h-10 shrink-0 items-center rounded-lg bg-white px-1 sm:h-[55px] sm:rounded-xl sm:px-2">
               <Image
                 src="/images/logo/quality-pharmacy-logo.png"
                 alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
                 width={318}
                 height={240}
-                className="h-10 w-auto sm:h-[58px]"
+                className="h-8 w-auto sm:h-[47px]"
                 priority
               />
             </span>
