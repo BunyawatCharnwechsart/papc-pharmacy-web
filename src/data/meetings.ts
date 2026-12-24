@@ -3,6 +3,8 @@ export interface Meeting {
   id: string;
   day: string;
   month: string;
+  /** Buddhist era (พ.ศ.) */
+  year: string;
   title: string;
   place: string;
   dates: string;
@@ -20,6 +22,7 @@ export const MEETINGS: Meeting[] = [
     id: "primary-care-5",
     day: "2",
     month: "พ.ค.",
+    year: "2569",
     title: "สภาเภสัชกรรมเปิดอบรมหลักสูตรรอบรมระยะสั้นการบริบาลทางเภสัชกรรม(สาขาปฐมภูมิ) รุ่นที่ 5",
     place: PLACE,
     dates: "02 พ.ค. 2569 - 13 ก.ย. 2569",
@@ -33,6 +36,7 @@ export const MEETINGS: Meeting[] = [
     id: "pris-2025",
     day: "1",
     month: "มี.ค.",
+    year: "2569",
     title: "Pharmacy Research and Innovation Summit 2025: (PRIS2025) Synergizing for the better future",
     place: PLACE,
     dates: "02 มี.ค. 2569 - 13 มี.ค. 2569",
@@ -46,6 +50,7 @@ export const MEETINGS: Meeting[] = [
     id: "herbal-3",
     day: "13",
     month: "ก.พ.",
+    year: "2569",
     title: "การฝึกอบรม ประกาศนียบัตรวิชาชีพเภสัชกรรม (สาขาบริหารจัดการผลิตภัณฑ์สมุนไพร) รุ่นที่ 3",
     place: PLACE,
     dates: "02 พ.ค. 2569 - 13 ก.ย. 2569",

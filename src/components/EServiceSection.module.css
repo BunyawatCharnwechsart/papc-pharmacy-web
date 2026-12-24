@@ -1,151 +1,235 @@
-/* Ported 1:1 from https://pharmacy-web-olive.vercel.app/home (PopularServices "E-Service") */
-/* Gradient background top -> bottom (user request 2026-12-06): tints of brand olive #737300 */
+/* E-Service: layout follows the home page of web.pharmacycouncil.org.
+   Side insets follow this site's page line: 80px (max 1920px) from 1441px, 30px from 641px, 12px on phones. */
+
 .section {
-  margin: auto;
   padding: 40px 0 48px;
-  background: linear-gradient(
-    180deg,
-    color-mix(in srgb, #737300 4%, #fff) 0%,
-    color-mix(in srgb, #737300 14%, #fff) 55%,
-    color-mix(in srgb, #737300 32%, #fff) 100%
-  );
-}
-.sectionCon { max-width: 1536px; width: 90%; margin: 0 auto; padding: 20px; }
-.sectionHeader { display: flex; align-items: center; justify-content: space-between; margin-bottom: 2rem; }
-.title { font-size: 2.1rem; font-weight: 700; color: #1f2937; margin: 0; }
-.viewAll { font-size: 0.85rem; color: #737300; text-decoration: none; font-weight: 500; display: flex; align-items: center; gap: 0.5rem; transition: opacity 0.2s; }
-.viewAll:hover { opacity: 0.7; }
-.grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; align-items: stretch; width: 100%; }
-.card {
   background: #fff;
-  border-radius: 20px;
-  padding: 32px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+  padding: 0 80px;
+}
+
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 32px;
+}
+
+.heading {
+  font-size: 2.2rem;
+  font-weight: 600;
+  line-height: 1;
+  color: #1f2937;
+}
+
+.viewAll {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 12px;
+  font-weight: 600;
+  color: #737300;
+  white-space: nowrap;
+  transition: opacity 0.2s;
+}
+
+.viewAll:hover {
+  opacity: 0.7;
+}
+
+.viewAll:focus-visible,
+.card:focus-visible {
+  outline: 2px solid #737300;
+  outline-offset: 2px;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.list li {
+  display: flex;
+}
+
+.card {
   position: relative;
-  box-shadow: rgba(0, 0, 0, 0.03) 0 10px 30px;
-  transition: 0.3s;
-  height: 100%;
-  box-sizing: border-box;
-  min-height: 240px;
   display: flex;
   flex-direction: column;
   justify-content: flex-end;
-  cursor: pointer;
-  text-decoration: none;
-  color: inherit;
-  overflow: hidden;
+  width: 100%;
+  min-height: 256px;
+  padding: 32px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 3%);
+  transition: transform 0.3s, box-shadow 0.3s;
 }
-.card:hover { transform: translateY(-8px); box-shadow: rgba(0, 0, 0, 0.07) 0 15px 40px; }
-.card:focus-visible, .viewAll:focus-visible { outline: 2px solid #737300; outline-offset: 3px; }
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 40px rgb(0 0 0 / 7%);
+}
+
 .iconCircle {
   position: absolute;
   top: 24px;
   right: 24px;
-  width: 83px;
-  height: 83px;
-  border-radius: 50%;
-  background: linear-gradient(219deg, #f2f1e4, #cdcaa5);
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 83px;
+  height: 83px;
+  border-radius: 50%;
+  color: #737300;
+  background: linear-gradient(219deg, #f2f1e4, #cdcaa5);
 }
-.icon { width: 40px; height: 40px; }
-/* Every card reserves 2 lines for the title and 2 for the description so all four line up */
+
+.icon {
+  width: 40px;
+  height: 40px;
+}
+
 .cardTitle {
-  color: #797a2e;
-  font-size: 22px;
+  font-size: 26px;
   font-weight: 700;
-  margin: auto 0 10px;
-  line-height: 1.25;
-  min-height: 2.5em;
-  display: flex;
-  align-items: flex-start;
+  line-height: 1.2;
+  color: #737300;
+  text-wrap: balance;
 }
+
+/* Always two lines tall, so titles and descriptions line up across the cards */
 .cardDesc {
-  color: #444;
+  min-height: 2.8em;
+  margin-top: 10px;
   font-size: 13px;
   line-height: 1.4;
-  margin: 0;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-  min-height: 2.8em;
+  color: #4b5563;
 }
 
 @media (max-width: 1440px) {
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .container {
+    padding: 0 30px;
+  }
 }
-@media (min-width: 641px) and (max-width: 1440px) {
-  .sectionCon { width: 100%; max-width: none; padding: 0 30px; }
-  .grid { display: flex; flex-wrap: nowrap; gap: 24px; overflow-x: auto; }
-  .card { flex: 0 0 293px; min-height: 240px; }
-}
-@media (max-width: 768px) {
-  .grid { gap: 16px; }
-  .card { min-height: 240px; padding: 24px 20px 20px; }
-  .card h3 { font-size: 20px; }
-  .section h2 { font-size: 28px; }
-}
-@media (max-width: 640px) {
-  .section { padding: 12px 0 12px; }
-  .sectionCon { width: 100%; padding: 0 0 0 0.75rem; }
-  .sectionHeader { margin-bottom: 0.85rem; gap: 0.5rem; padding-right: 0.75rem; }
-  .title, .section h2 { font-size: 1.25rem; }
-  .viewAll { font-size: 0.8rem; white-space: nowrap; }
-  .grid {
+
+/* 641–1279px: swipe rail of fixed-width cards */
+@media (max-width: 1279px) {
+  .list {
     display: flex;
-    grid-template-columns: none;
-    gap: 10px;
-    align-items: stretch;
     overflow-x: auto;
+    /* Room for the shadow and hover lift, which the scroll box would clip */
+    margin: -8px 0 -32px;
+    padding: 8px 0 32px;
+    scrollbar-width: thin;
+  }
+
+  .list li {
+    flex: 0 0 293px;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    min-height: 240px;
+    padding: 24px 20px 20px;
+  }
+
+  .cardTitle {
+    font-size: 20px;
+  }
+}
+
+/* Phones (<=640px): small tiles, the rail runs to the right screen edge */
+@media (max-width: 640px) {
+  .section {
+    padding: 12px 0 4px;
+  }
+
+  .container {
+    padding: 0 0 0 12px;
+  }
+
+  .header {
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 14px;
+    padding-right: 12px;
+  }
+
+  .heading {
+    font-size: 1.25rem;
+  }
+
+  .viewAll {
+    font-size: 0.8rem;
+  }
+
+  .list {
+    gap: 10px;
+    margin: 0;
+    padding: 2px 12px 8px 0;
     scroll-snap-type: x mandatory;
-    padding: 2px 0.75rem 8px 0;
     scrollbar-width: none;
   }
-  .grid::-webkit-scrollbar { display: none; }
-  .card {
-    flex: 0 0 110px;
-    min-width: 0;
-    min-height: 0;
-    padding: 18px 6px 14px;
-    background: #f4f5f2;
-    box-shadow: none;
-    border-radius: 15px;
-    align-items: center;
-    justify-content: flex-start;
-    text-align: center;
+
+  .list li {
+    /* The 4th card always peeks in, to show that the rail scrolls */
+    flex-basis: min(110px, 27.5vw);
     scroll-snap-align: start;
   }
-  .card:hover { transform: none; box-shadow: none; }
-  .iconCircle { position: static; width: 56px; height: 56px; margin: 0 auto 10px; }
-  .card .cardTitle { width: 100%; font-size: 13px; margin: 0; line-height: 1.3; min-height: 2.6em; display: block; }
-  .card { height: auto; }
-  .cardDesc { display: none; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .card { transition: none; }
-  .card:hover { transform: none; }
-}
 
-/* Page line, wide screens (>=1441px): full width up to 1920px, 80px inset — matches the Tailwind sections and the navbar */
-@media (min-width: 1441px) {
-  .sectionCon { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
-}
-
-/* Phones (<=640px): all four cards fit the screen in one row — no swipe rail */
-@media (max-width: 640px) {
-  .sectionCon { padding: 0 12px; }
-  .sectionHeader { padding-right: 0; }
-  .grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 8px;
-    overflow: visible;
-    scroll-snap-type: none;
-    padding: 2px 0 4px;
+  .card {
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 0;
+    padding: 18px 6px 14px;
+    border-radius: 15px;
+    background: #f4f5f2;
+    box-shadow: none;
+    text-align: center;
   }
-  .card { padding: 12px 4px 10px; border-radius: 14px; }
-  .iconCircle { width: 44px; height: 44px; margin-bottom: 8px; }
-  .icon { width: 22px; height: 22px; }
-  .card .cardTitle { font-size: 11.5px; line-height: 1.3; min-height: 3.9em; overflow-wrap: anywhere; }
+
+  .card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+
+  .iconCircle {
+    position: static;
+    width: 56px;
+    height: 56px;
+    margin-bottom: 10px;
+  }
+
+  .icon {
+    width: 28px;
+    height: 28px;
+  }
+
+  .cardTitle {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .cardDesc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+
+  .card:hover {
+    transform: none;
+  }
 }

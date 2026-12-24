@@ -22,6 +22,7 @@ export function OfficeMeetingsSection() {
               <div className={styles.dateBox}>
                 <span className={styles.dateDay}>{m.day}</span>
                 <span className={styles.dateMonth}>{m.month}</span>
+                <span className={styles.dateMonth}>{m.year}</span>
               </div>
               <div className={styles.meetingContent}>
                 <h3 className={styles.meetingTitle}>

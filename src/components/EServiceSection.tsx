@@ -1,8 +1,9 @@
-import { ClipboardCheck, FilePlus2, MessageSquareWarning, RefreshCw } from "lucide-react";
+import Link from "next/link";
+import { ArrowRight, ClipboardCheck, FilePlus2, MessageSquareWarning, RefreshCw } from "lucide-react";
 import { CONTACT_INFO } from "@/data/mockData";
 import styles from "./EServiceSection.module.css";
 
-// Layout ported 1:1 from https://pharmacy-web-olive.vercel.app/home (E-Service).
+// Layout follows the E-Service section of https://web.pharmacycouncil.org/.
 // Services of the Office of Pharmacy Accreditation (mockup — links go to the real systems).
 const E_SERVICES = [
   {
@@ -34,30 +35,31 @@ const E_SERVICES = [
 export function EServiceSection() {
   return (
     <section className={styles.section} aria-labelledby="eservice-heading">
-      <div className={styles.sectionCon}>
-        <div className={styles.sectionHeader}>
-          <h2 id="eservice-heading" className={styles.title}>
+      <div className={styles.container}>
+        <div className={styles.header}>
+          <h2 id="eservice-heading" className={styles.heading}>
             E-Service
           </h2>
+          <Link href="/services" className={styles.viewAll}>
+            ดูทั้งหมด
+            <span className="sr-only"> E-Service</span>
+            <ArrowRight size={18} aria-hidden="true" />
+          </Link>
         </div>
-        <div className={styles.grid}>
+        <ul className={styles.list}>
           {E_SERVICES.map((s) => (
-            <a
-              key={s.title}
-              href={s.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.card}
-            >
-              <div className={styles.iconCircle}>
-                <s.Icon className={styles.icon} strokeWidth={1.8} color="#737300" aria-hidden="true" />
-              </div>
-              <h3 className={styles.cardTitle}>{s.title}</h3>
-              <p className={styles.cardDesc}>{s.desc}</p>
-              <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-            </a>
+            <li key={s.title}>
+              <a href={s.href} target="_blank" rel="noopener noreferrer" className={styles.card}>
+                <span className={styles.iconCircle}>
+                  <s.Icon className={styles.icon} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+                <h3 className={styles.cardTitle}>{s.title}</h3>
+                <p className={styles.cardDesc}>{s.desc}</p>
+                <span className="sr-only"> (เปิดในแท็บใหม่)</span>
+              </a>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
