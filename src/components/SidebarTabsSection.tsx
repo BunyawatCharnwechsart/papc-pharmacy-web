@@ -154,6 +154,17 @@ function VisionMissionPanel() {
 export function SidebarTabsSection() {
   const [activeTab, setActiveTab] = useState<TabId>("history");
   const tabRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const contentRef = useRef<HTMLDivElement>(null);
+
+  const selectTab = (id: TabId) => {
+    // Deep in a long tab, a shorter one would end above the screen: go back to the start of the content first
+    const content = contentRef.current;
+    const headerHeight = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    if (content && content.getBoundingClientRect().top < headerHeight) {
+      content.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+    setActiveTab(id);
+  };
 
   const handleKeyDown = (e: React.KeyboardEvent<HTMLButtonElement>, index: number) => {
     let nextIndex: number | null = null;
@@ -170,7 +181,7 @@ export function SidebarTabsSection() {
     if (nextIndex !== null) {
       e.preventDefault();
       const nextItem = MENU_ITEMS[nextIndex];
-      setActiveTab(nextItem.id);
+      selectTab(nextItem.id);
       tabRefs.current[nextIndex]?.focus();
     }
   };
@@ -206,7 +217,7 @@ export function SidebarTabsSection() {
                 aria-selected={isActive}
                 aria-controls={`sidebar-panel-${item.id}`}
                 tabIndex={isActive ? 0 : -1}
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => selectTab(item.id)}
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 className={`${styles.menuItem} ${isActive ? styles.active : ""}`}
               >
@@ -217,7 +228,7 @@ export function SidebarTabsSection() {
         </div>
       </div>
 
-      <div className={styles.historyContent}>
+      <div ref={contentRef} className={styles.historyContent}>
         {MENU_ITEMS.map((item) => {
           const isActive = activeTab === item.id;
           return (

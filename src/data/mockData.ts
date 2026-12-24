@@ -118,6 +118,8 @@ export const CONTACT_INFO = {
   privacyUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2759&catid=80`,
   cookiesUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2772&catid=80`,
   dataSubjectRequestUrl: `${PAPC_BASE}/index.php?subpage=content_detail&view=detail&itemid=2771&catid=80`,
+  // Same place as the office's own map link in officeChannels
+  mapEmbedUrl: "https://www.google.com/maps?q=13.8473162,100.5302018&z=17&hl=th&output=embed",
   hours: "วันจันทร์ – วันศุกร์ เวลา 08.30 – 16.30 น. (เว้นวันหยุดราชการ)",
   copyrightText: "© 2012-2026 สำนักงานรับรองคุณภาพร้านยา สภาเภสัชกรรม",
   // Office's own contact channels (from papc.pharmacycouncil.org contact page / footer)

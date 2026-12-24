@@ -136,7 +136,7 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full shadow-[0_8px_22px_#73730014]">
       {/* Sizes match web.pharmacycouncil.org; keep --header-height in globals.css in step. Olive band: 72px on phones, 67px from 641px, 96px from 1025px */}
       <div ref={topBandRef} className="w-full bg-[#737300] text-white">
-        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 min-[641px]:gap-4 min-[641px]:px-[30px] min-[641px]:py-[9.6px] min-[1025px]:py-3 min-[1441px]:px-20">
+        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 min-[641px]:gap-4 min-[641px]:px-[30px] min-[641px]:py-[0.6rem] min-[1025px]:py-3 min-[1441px]:px-20">
           <Link
             href="/"
             className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[412px]:gap-3"
@@ -147,15 +147,15 @@ export function Navbar() {
               alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
               width={640}
               height={486}
-              className="h-12 w-auto shrink-0 min-[1025px]:h-[72px]"
+              className="h-12 w-auto shrink-0 min-[1025px]:h-[4.5rem]"
               priority
             />
             {/* The reference's 18px name starts at 412px; ours is longer, so narrower phones step down */}
             <div className="min-w-0">
-              <div className="text-[14px] leading-[1.25] font-semibold text-white min-[375px]:text-[16px] min-[412px]:text-[18px] min-[412px]:leading-[1.5556] min-[641px]:text-[18.4px] min-[1025px]:text-[24px] min-[1025px]:leading-[32px]">
+              <div className="text-[0.875rem] leading-[1.25] font-semibold text-white min-[375px]:text-[1rem] min-[412px]:text-[1.125rem] min-[412px]:leading-[1.5556] min-[641px]:text-[1.15rem] min-[1025px]:text-[1.5rem] min-[1025px]:leading-[2rem]">
                 {CONTACT_INFO.officeNameShort}
               </div>
-              <div className="truncate text-[10px] leading-[1.3333] text-white/90 min-[412px]:text-[12px] min-[641px]:text-[11.52px] min-[1025px]:text-[14px] min-[1025px]:leading-[20px]">
+              <div className="truncate text-[0.625rem] leading-[1.3333] text-white/90 min-[412px]:text-[0.75rem] min-[641px]:text-[0.72rem] min-[1025px]:text-[0.875rem] min-[1025px]:leading-[1.25rem]">
                 {CONTACT_INFO.officeNameEn}
               </div>
             </div>
@@ -166,7 +166,7 @@ export function Navbar() {
             href={LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-3 py-1.5 text-[13.12px] leading-[1.6] font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[641px]:inline-flex min-[1025px]:px-5 min-[1025px]:py-2 min-[1025px]:text-[16px]"
+            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-3 py-1.5 text-[0.82rem] leading-[1.6] font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[641px]:inline-flex min-[1025px]:px-5 min-[1025px]:py-2 min-[1025px]:text-[1rem]"
           >
             {LOGIN_LABEL}
             <span className="sr-only"> (เปิดในแท็บใหม่)</span>
@@ -195,7 +195,7 @@ export function Navbar() {
         <div className="flex w-full items-center justify-between min-[1025px]:justify-start min-[1025px]:gap-2">
           {NAV_LINKS.map((item) => {
             const active = isActiveRoute(item);
-            const itemClass = `relative inline-flex items-center gap-1 whitespace-nowrap px-[3.2px] py-[11.2px] text-[14px] leading-[20px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] min-[1025px]:px-3 min-[1025px]:py-4 ${
+            const itemClass = `relative inline-flex items-center gap-1 whitespace-nowrap px-[0.2rem] py-[0.7rem] text-[0.875rem] leading-[1.25rem] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] min-[1025px]:px-3 min-[1025px]:py-4 ${
               active
                 ? "text-[#737300]"
                 : "text-[#4b5563] hover:text-[#737300]"
@@ -277,7 +277,7 @@ export function Navbar() {
           <nav aria-label="เมนูมือถือ" className="mt-3 flex flex-col">
             {NAV_LINKS.map((item) => {
               const active = isActiveRoute(item);
-              const linkClass = `flex items-center justify-between border-b border-white/45 py-[15.2px] text-[1.2rem] text-white transition hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
+              const linkClass = `flex items-center justify-between border-b border-white/45 py-[0.95rem] text-[1.2rem] text-white transition hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white ${
                 active ? "font-semibold" : "font-medium"
               }`;
 

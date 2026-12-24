@@ -20,20 +20,21 @@
   --color-olive-950: #2e3a1f;
 }
 
-/* Height of the sticky header (Navbar): olive band + menu bar */
+/* Height of the sticky header (Navbar): olive band + menu bar + 1px border.
+   In rem, like the header itself, so both follow the browser's font size setting. */
 :root {
-  --header-height: 72px;
+  --header-height: 4.5rem;
 }
 
 @media (min-width: 641px) {
   :root {
-    --header-height: 111px;
+    --header-height: calc(6.85rem + 1px);
   }
 }
 
 @media (min-width: 1025px) {
   :root {
-    --header-height: 149px;
+    --header-height: calc(9.25rem + 1px);
   }
 }
 

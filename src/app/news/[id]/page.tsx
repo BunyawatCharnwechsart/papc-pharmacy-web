@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowUpRight } from "lucide-react";
-import { NewsHero } from "@/components/NewsHero";
+import { PageHero } from "@/components/PageHero";
 import { NEWS_ITEMS } from "@/data/mockData";
 
 export function generateStaticParams() {
@@ -22,7 +22,7 @@ export default async function NewsDetailPage({ params }: { params: Promise<{ id:
 
   return (
     <article>
-      <NewsHero title={news.title} subtitle={`${news.category} · ${news.date}`} />
+      <PageHero title={news.title} subtitle={`${news.category} · ${news.date}`} />
       <div className="bg-[#f7f7f0]">
         <div className="mx-auto w-full px-3 py-10 sm:px-[30px] sm:py-14 min-[1441px]:max-w-[1920px] min-[1441px]:px-20!">
           <Link

@@ -70,6 +70,7 @@
 }
 
 .historyContent {
+  scroll-margin-top: 20px; /* lines up with the sticky menu */
   flex: 1;
   min-width: 0;
 }
@@ -431,10 +432,10 @@
   .historySection { padding-left: 30px !important; padding-right: 30px !important; }
 }
 @media (max-width: 640px) {
-  .historySection { padding-left: 12px !important; padding-right: 12px !important; }
+  .historySection { padding-left: 0.75rem !important; padding-right: 0.75rem !important; }
 }
 
 /* Page line, wide screens (>=1441px): full width up to 1920px, 80px inset — matches the Tailwind sections and the navbar */
 @media (min-width: 1441px) {
-  .historySection { width: 100%; max-width: 1920px; padding-left: 80px; padding-right: 80px; }
+  .historySection { width: 100%; max-width: 1920px; padding-left: 5rem; padding-right: 5rem; }
 }

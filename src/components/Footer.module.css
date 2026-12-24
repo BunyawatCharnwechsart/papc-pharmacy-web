@@ -4,22 +4,22 @@
 .footer {
   color: #4b5563;
   background: #f9f9f9;
-  font-size: 15px;
+  font-size: 0.9375rem;
   line-height: 1.6;
 }
 
 .container {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr);
-  gap: 64px;
+  gap: 4rem;
   width: 100%;
   max-width: 1920px;
   margin: 0 auto;
-  padding: 48px 80px;
+  padding: 3rem 5rem;
 }
 
 .heading {
-  font-size: 32px;
+  font-size: 2rem;
   font-weight: 600;
   line-height: 1.35;
   color: #1f2937;
@@ -27,12 +27,12 @@
 }
 
 .nameEn {
-  margin-top: 2px;
-  font-size: 14px;
+  margin-top: 0.125rem;
+  font-size: 0.875rem;
 }
 
 .subheading {
-  font-size: 18px;
+  font-size: 1.125rem;
   font-weight: 600;
   line-height: 1.55;
   color: #1f2937;
@@ -41,8 +41,8 @@
 /* Contact block */
 .details {
   display: grid;
-  gap: 12px;
-  margin-top: 20px;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
 }
 
 .phrase {
@@ -64,14 +64,14 @@
 }
 
 .channels {
-  margin-top: 32px;
+  margin-top: 2rem;
 }
 
 .icons {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 16px;
+  gap: 0.75rem;
+  margin-top: 1rem;
 }
 
 .iconLink {
@@ -103,9 +103,9 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-  margin-bottom: 24px;
-  padding-top: 8px;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-top: 0.5rem;
 }
 
 .toggle {
@@ -114,11 +114,11 @@
 
 .serviceList {
   columns: 2;
-  column-gap: 40px;
+  column-gap: 2.5rem;
 }
 
 .serviceList li {
-  padding: 6px 0;
+  padding: 0.375rem 0;
   break-inside: avoid;
 }
 
@@ -127,11 +127,11 @@
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
-  padding: 16px;
+  gap: 0.25rem;
+  padding: 1rem;
   color: #fff;
   background: #737300;
-  font-size: 14px;
+  font-size: 0.875rem;
   text-align: center;
 }
 
@@ -139,7 +139,7 @@
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 4px 0;
+  gap: 0.25rem 0;
 }
 
 .policies li {
@@ -150,8 +150,8 @@
 .policies li + li::before {
   content: "";
   width: 1px;
-  height: 14px;
-  margin: 0 12px;
+  height: 0.875rem;
+  margin: 0 0.75rem;
   background: rgb(255 255 255 / 60%);
 }
 
@@ -179,7 +179,7 @@
 @media (max-width: 1023px) {
   .container {
     grid-template-columns: minmax(0, 1fr);
-    gap: 32px;
+    gap: 2rem;
   }
 }
 
@@ -187,14 +187,14 @@
 @media (max-width: 640px) {
   .footer {
     background: #f4f5f2;
-    font-size: 14px;
+    font-size: 0.875rem;
   }
 
   .container {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding: 22px 12px;
+    gap: 0.875rem;
+    padding: 1.375rem 0.75rem;
   }
 
   .contact {
@@ -207,23 +207,23 @@
 
   .channels {
     order: 2;
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 
   .heading {
-    font-size: 17.6px;
+    font-size: 1.1rem;
   }
 
   .nameEn {
-    font-size: 12.5px;
+    font-size: 0.78125rem;
   }
 
   .details {
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .address {
-    font-size: 13.6px;
+    font-size: 0.85rem;
     line-height: 1.55;
   }
 
@@ -246,21 +246,21 @@
   }
 
   .subheading {
-    font-size: 15px;
+    font-size: 0.9375rem;
   }
 
   .icons {
-    margin-top: 14px;
+    margin-top: 0.875rem;
   }
 
   .iconLink {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
   }
 
   .servicesHead {
     margin-bottom: 0;
-    padding: 0 0 7px;
+    padding: 0 0 0.4375rem;
     border-bottom: 1px solid rgb(115 115 0 / 24%);
   }
 
@@ -268,9 +268,9 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    width: 32px;
-    height: 32px;
-    font-size: 25px;
+    width: 2rem;
+    height: 2rem;
+    font-size: 1.5625rem;
     line-height: 1;
     color: #1f2937;
     cursor: pointer;
@@ -285,7 +285,7 @@
 
   .serviceList {
     columns: 1;
-    margin-top: 12px;
+    margin-top: 0.75rem;
   }
 
   .serviceList[data-open="false"] {
@@ -293,8 +293,8 @@
   }
 
   .bottom {
-    padding: 14px 12px;
-    font-size: 13.6px;
+    padding: 0.875rem 0.75rem;
+    font-size: 0.85rem;
   }
 }
 

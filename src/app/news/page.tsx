@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { NewsHero } from "@/components/NewsHero";
+import { PageHero } from "@/components/PageHero";
 import { NewsList } from "@/components/NewsList";
 
 export const metadata: Metadata = {
@@ -9,7 +9,7 @@ export const metadata: Metadata = {
 export default function NewsPage() {
   return (
     <>
-      <NewsHero title="ข่าวสาร" subtitle="ข่าวประชาสัมพันธ์และองค์ความรู้จากสำนักงานรับรองคุณภาพร้านยา" />
+      <PageHero title="ข่าวสาร" subtitle="ข่าวประชาสัมพันธ์และองค์ความรู้จากสำนักงานรับรองคุณภาพร้านยา" />
       <NewsList />
     </>
   );
