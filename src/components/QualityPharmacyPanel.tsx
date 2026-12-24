@@ -2,16 +2,10 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, Search } from "lucide-react";
+import { PharmacyDialog, pharmacyMapUrl, type Pharmacy } from "./PharmacyDialog";
 import styles from "./SidebarTabsSection.module.css";
 
 // Snapshot of the public list at https://www.acc-pharm.com/Pharmacy (mockup data, loaded on demand)
-interface Pharmacy {
-  name: string;
-  address: string;
-  province: string;
-  lat?: number;
-  lng?: number;
-}
 interface PharmacyData {
   source: string;
   retrieved: string;
@@ -32,6 +26,7 @@ export function QualityPharmacyPanel() {
   const [draft, setDraft] = useState("");
   const [keyword, setKeyword] = useState("");
   const [page, setPage] = useState(1);
+  const [selected, setSelected] = useState<Pharmacy | null>(null);
 
   useEffect(() => {
     let alive = true;
@@ -156,28 +151,35 @@ export function QualityPharmacyPanel() {
               {pageItems.map((p, i) => (
                 <li
                   key={`${p.name}-${(page - 1) * PAGE_SIZE + i}`}
-                  className="flex items-start justify-between gap-4 px-4 py-3"
+                  className="relative flex items-start justify-between gap-4 px-4 py-3 transition first:rounded-t-2xl last:rounded-b-2xl hover:bg-[#fbfbf3]"
                 >
                   <div className="min-w-0">
-                    <p className="font-semibold text-[#1f2937]">{p.name}</p>
+                    {/* after:inset-0 makes the whole row open the dialog; the map link sits above it */}
+                    <button
+                      type="button"
+                      aria-haspopup="dialog"
+                      onClick={() => setSelected(p)}
+                      className="cursor-pointer text-left font-semibold text-[#1f2937] outline-none after:absolute after:inset-0 after:rounded-2xl focus-visible:after:outline-2 focus-visible:after:-outline-offset-2 focus-visible:after:outline-[#737300]"
+                    >
+                      {p.name}
+                    </button>
                     <p className="mt-0.5 text-sm leading-relaxed text-[#6b7280]">{p.address}</p>
                   </div>
                   <div className="flex shrink-0 items-center gap-3">
                     <span className="hidden rounded-full bg-[#f5f5e8] px-3 py-1 text-xs font-medium text-[#737300] sm:inline">
                       {p.province}
                     </span>
-                    {p.lat !== undefined && p.lng !== undefined && (
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`แผนที่ร้าน ${p.name} (เปิดในแท็บใหม่)`}
-                        title="แผนที่ตั้ง"
-                        className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#737300] transition hover:bg-[#f5f5e8] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
-                      >
-                        <MapPin className="h-5 w-5" aria-hidden="true" />
-                      </a>
-                    )}
+                    <a
+                      href={pharmacyMapUrl(p)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`แผนที่ร้าน ${p.name} (เปิดในแท็บใหม่)`}
+                      title="แผนที่ตั้ง"
+                      className="relative z-10 inline-flex h-9 w-9 items-center justify-center rounded-full text-[#737300] transition hover:bg-[#ecedd6] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#737300]"
+                    >
+                      <MapPin className="h-5 w-5" aria-hidden="true" />
+                    </a>
+                    <ChevronRight className="h-5 w-5 self-center text-[#9ca3af]" aria-hidden="true" />
                   </div>
                 </li>
               ))}
@@ -221,7 +223,17 @@ export function QualityPharmacyPanel() {
               ระบบ Acc-Pharm
             </a>{" "}
             ณ วันที่ 6 ธันวาคม 2569 (ข้อมูลตัวอย่างสำหรับ Mockup)
+            <br />
+            เบอร์โทรรวบรวมจากทะเบียนใบอนุญาตของ อย., ข้อมูลเปิดของหน่วยงานรัฐ, เว็บไซต์เครือร้านยา, OpenStreetMap และเว็บไซต์สาธารณะอื่น ณ วันที่ 24 ธันวาคม 2569
           </p>
+
+          {selected && (
+            <PharmacyDialog
+              pharmacy={selected}
+              region={data.provinceRegion[selected.province]}
+              onClose={() => setSelected(null)}
+            />
+          )}
         </>
       )}
     </>
