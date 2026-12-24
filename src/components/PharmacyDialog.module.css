@@ -1,0 +1,21 @@
+/* Same shell as the committee dialog in CommitteePanel.module.css */
+.dialog {
+  width: min(640px, calc(100% - 32px));
+  max-height: 85dvh;
+  margin: auto;
+  padding: 0;
+  overflow-y: auto;
+  border: 0;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(17, 24, 39, 0.3);
+}
+
+.dialog::backdrop {
+  background: rgba(17, 24, 39, 0.35);
+  backdrop-filter: blur(6px);
+}
+
+:global(html):has(.dialog[open]) {
+  overflow: hidden;
+}

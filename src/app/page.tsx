@@ -15,7 +15,7 @@ export default function HomePage() {
       <HighlightSection />
       <DocumentLibrarySection />
       <OfficeMeetingsSection />
-      <NewsSection />
+      <NewsSection showViewAll />
     </>
   );
 }
