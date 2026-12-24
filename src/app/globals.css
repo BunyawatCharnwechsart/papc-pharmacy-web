@@ -20,6 +20,28 @@
   --color-olive-950: #2e3a1f;
 }
 
+/* Height of the sticky header (Navbar): olive band + menu bar */
+:root {
+  --header-height: 72px;
+}
+
+@media (min-width: 641px) {
+  :root {
+    --header-height: 111px;
+  }
+}
+
+@media (min-width: 1025px) {
+  :root {
+    --header-height: 149px;
+  }
+}
+
+/* Anchors and scrollIntoView stop below the sticky header */
+html {
+  scroll-padding-top: var(--header-height);
+}
+
 body {
   font-family: var(--font-kanit), var(--font-geist-sans), sans-serif;
 }

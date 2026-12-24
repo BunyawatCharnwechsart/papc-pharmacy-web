@@ -133,40 +133,40 @@ export function Navbar() {
   };
 
   return (
-    <header className="sticky top-0 z-50 w-full sm:contents">
-      {/* Top solid olive band (unchanged structure) */}
+    <header className="sticky top-0 z-50 w-full shadow-[0_8px_22px_#73730014]">
+      {/* Sizes match web.pharmacycouncil.org; keep --header-height in globals.css in step. Olive band: 72px on phones, 67px from 641px, 96px from 1025px */}
       <div ref={topBandRef} className="w-full bg-[#737300] text-white">
-        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 sm:gap-4 sm:px-[30px] sm:py-3.5 min-[1441px]:px-20!">
+        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 min-[641px]:gap-4 min-[641px]:px-[30px] min-[641px]:py-[9.6px] min-[1025px]:py-3 min-[1441px]:px-20">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:gap-4"
+            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[412px]:gap-3"
           >
-            {/* Transparent logo with a white outline on the lettering, so it reads on the olive band.
-                Negative margins let it grow into the band padding without making the band taller. */}
+            {/* Transparent logo with a white outline on the lettering, so it reads on the olive band */}
             <Image
               src="/images/logo/quality-pharmacy-logo-outlined.png"
               alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
               width={640}
               height={486}
-              className="h-10 w-auto shrink-0 min-[375px]:-my-[5px] min-[375px]:h-[50px] sm:my-0! sm:h-[55px]! md:-my-2! md:h-[71px]!"
+              className="h-12 w-auto shrink-0 min-[1025px]:h-[72px]"
               priority
             />
-            <div className="min-w-0 leading-snug">
-              <div className="text-[16px] font-semibold tracking-wide text-white sm:text-[18.4px] min-[1441px]:text-2xl!">
+            {/* The reference's 18px name starts at 412px; ours is longer, so narrower phones step down */}
+            <div className="min-w-0">
+              <div className="text-[14px] leading-[1.25] font-semibold text-white min-[375px]:text-[16px] min-[412px]:text-[18px] min-[412px]:leading-[1.5556] min-[641px]:text-[18.4px] min-[1025px]:text-[24px] min-[1025px]:leading-[32px]">
                 {CONTACT_INFO.officeNameShort}
               </div>
-              <div className="text-[10.9px] leading-tight text-white/90 sm:text-[11.5px] min-[1441px]:text-sm!">
+              <div className="truncate text-[10px] leading-[1.3333] text-white/90 min-[412px]:text-[12px] min-[641px]:text-[11.52px] min-[1025px]:text-[14px] min-[1025px]:leading-[20px]">
                 {CONTACT_INFO.officeNameEn}
               </div>
             </div>
           </Link>
 
-          {/* Login button — size per pharmacy-web-olive reference (44px tall, 2px white border, radius 12px) */}
+          {/* Login button: 37px tall from 641px, 45.6px from 1025px */}
           <a
             href={LOGIN_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-5 py-2 text-base font-medium text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-3 py-1.5 text-[13.12px] leading-[1.6] font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[641px]:inline-flex min-[1025px]:px-5 min-[1025px]:py-2 min-[1025px]:text-[16px]"
           >
             {LOGIN_LABEL}
             <span className="sr-only"> (เปิดในแท็บใหม่)</span>
@@ -176,27 +176,26 @@ export function Navbar() {
             ref={toggleBtnRef}
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-white/40 text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:hidden"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[641px]:hidden"
             aria-label={open ? "ปิดเมนู" : "เปิดเมนู"}
             aria-expanded={open}
             aria-controls="mobile-nav-menu"
           >
-            {open ? <X className="h-6 w-6" aria-hidden="true" /> : <Menu className="h-6 w-6" aria-hidden="true" />}
+            {open ? <X className="h-7 w-7" aria-hidden="true" /> : <Menu className="h-7 w-7" aria-hidden="true" />}
           </button>
         </div>
       </div>
 
-      {/* Desktop/Tablet white menu bar matching reference CSS rules per breakpoint:
-          641–1440px: px-[30px], justify-between gap-0, item padding 11.2px 3.2px (bar 60.4px)
-          >=1441px:   px-16 (64px), justify-start gap-2 (8px), item padding 12px (bar 62px) */}
+      {/* White menu bar, including its 1px border: 43.4px tall from 641px (items spread out),
+          53px from 1025px (items packed left, 8px apart) */}
       <nav
         aria-label="เมนูหลัก"
-        className="sticky top-0 z-50 hidden w-full border-b border-[#f3f4f6] bg-white px-[30px] sm:block min-[1441px]:px-20!"
+        className="hidden w-full border-b border-[#f3f4f6] bg-white px-[30px] min-[641px]:block min-[1441px]:px-20"
       >
-        <div className="flex w-full items-center justify-between gap-0 py-2 min-[1441px]:justify-start min-[1441px]:gap-2">
+        <div className="flex w-full items-center justify-between min-[1025px]:justify-start min-[1025px]:gap-2">
           {NAV_LINKS.map((item) => {
             const active = isActiveRoute(item);
-            const itemClass = `relative inline-flex items-center gap-1 whitespace-nowrap px-[3.2px] py-[11.2px] text-[14px] leading-[1.5] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] min-[1441px]:p-3 ${
+            const itemClass = `relative inline-flex items-center gap-1 whitespace-nowrap px-[3.2px] py-[11.2px] text-[14px] leading-[20px] font-medium transition-colors duration-150 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[#737300] min-[1025px]:px-3 min-[1025px]:py-4 ${
               active
                 ? "text-[#737300]"
                 : "text-[#4b5563] hover:text-[#737300]"
@@ -245,7 +244,7 @@ export function Navbar() {
           role="dialog"
           aria-modal="true"
           aria-label="เมนูนำทางมือถือ"
-          className="fixed inset-0 z-[1300] flex flex-col overflow-y-auto bg-[#737300] px-5 pt-3 pb-6 text-white sm:hidden"
+          className="fixed inset-0 z-[1300] flex flex-col overflow-y-auto bg-[#737300] px-4 pt-3 pb-6 text-white min-[641px]:hidden"
         >
           <div className="flex items-center justify-between gap-3">
             <Link
@@ -258,7 +257,7 @@ export function Navbar() {
                 alt="ตราร้านยาคุณภาพ สภาเภสัชกรรม"
                 width={640}
                 height={486}
-                className="h-10 w-auto shrink-0"
+                className="h-12 w-auto shrink-0"
               />
               <span className="truncate text-base font-semibold text-white">
                 {CONTACT_INFO.officeNameShort}
@@ -269,9 +268,9 @@ export function Navbar() {
               type="button"
               onClick={closeMenuAndRestoreFocus}
               aria-label="ปิดเมนู"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg text-white transition hover:bg-white/15 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
-              <X className="h-6 w-6" aria-hidden="true" />
+              <X className="h-7 w-7" aria-hidden="true" />
             </button>
           </div>
 
