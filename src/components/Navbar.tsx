@@ -2,15 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { LogIn, Menu, X } from "lucide-react";
+import { LogIn, LogOut, Menu, UserRound, X } from "lucide-react";
+import { DEMO_USER, signOutDemo, useDemoUser } from "@/data/demoSession";
 import { CONTACT_INFO } from "@/data/mockData";
 
 interface NavItem {
   label: string;
   href: string;
-  external?: boolean;
 }
 
 const NAV_LINKS: NavItem[] = [
@@ -20,19 +20,37 @@ const NAV_LINKS: NavItem[] = [
   { label: "ฝึกอบรม", href: "/training" },
   { label: "ดาวน์โหลด", href: "/announcements" },
   { label: "ติดต่อ", href: "/contact" },
-  { label: "สมัครร้านยาคุณภาพ", href: "https://www.acc-pharm.com/", external: true },
+  { label: "สมัครร้านยาคุณภาพ", href: "/register" },
 ];
 
-/** ปุ่มเข้าสู่ระบบ (Mockup: ลิงก์ไประบบ acc-pharm ของจริง ไม่มี Backend ในเว็บนี้) */
-const LOGIN_URL = "https://www.acc-pharm.com/";
+/** ปุ่มเข้าสู่ระบบ (Mockup: ไปหน้าตัวอย่าง ไม่มี Backend ในเว็บนี้) */
+const LOGIN_URL = "/login";
 const LOGIN_LABEL = "เข้าสู่ระบบร้านยาคุณภาพ";
 
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+/** คำทักทายหลังเข้าสู่ระบบ (จำลอง) */
+function UserBadge({ user }: { user: typeof DEMO_USER }) {
+  return (
+    <div className="flex min-w-0 items-center gap-3 rounded-full bg-white/20 py-1 pr-1 pl-5 sm:max-md:px-3 md:max-lg:pl-4">
+      <div className="min-w-0 flex-1 text-right leading-tight text-white">
+        <div className="truncate text-base font-medium">สวัสดี {user.name}</div>
+        <div className="truncate text-[13px]">ขย.5 {user.licenseNo}
+          <span className="sm:max-md:hidden"> (จำลอง)</span></div>
+      </div>
+      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full sm:max-md:hidden border-2 border-white bg-[#f0f4e0] text-[#737300]">
+        <UserRound className="h-6 w-6" aria-hidden="true" />
+      </span>
+    </div>
+  );
+}
+
 export function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
+  const user = useDemoUser();
   const topBandRef = useRef<HTMLDivElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const toggleBtnRef = useRef<HTMLButtonElement>(null);
@@ -40,7 +58,6 @@ export function Navbar() {
   const restoreFocusRef = useRef(false);
 
   const isActiveRoute = (item: NavItem) => {
-    if (item.external) return false;
     return item.href === "/"
       ? pathname === "/"
       : pathname === item.href || pathname.startsWith(`${item.href}/`);
@@ -132,6 +149,12 @@ export function Navbar() {
     setOpen(false);
   };
 
+  const signOut = () => {
+    setOpen(false);
+    signOutDemo();
+    router.push("/login");
+  };
+
   return (
     <header className="sticky top-0 z-50 w-full sm:contents">
       {/* Top solid olive band (unchanged structure) */}
@@ -162,15 +185,26 @@ export function Navbar() {
           </Link>
 
           {/* Login button — size per pharmacy-web-olive reference (44px tall, 2px white border, radius 12px) */}
-          <a
-            href={LOGIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-5 py-2 text-base font-medium text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
-          >
-            {LOGIN_LABEL}
-            <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-          </a>
+          {user ? (
+            <div className="hidden min-w-0 items-center gap-2 sm:flex lg:gap-4">
+              <UserBadge user={user} />
+              <button
+                type="button"
+                onClick={signOut}
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full py-2 lg:px-5 border border-white/60 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <LogOut className="h-4 w-4" aria-hidden="true" />
+                <span className="sr-only lg:not-sr-only">ออกจากระบบ</span>
+              </button>
+            </div>
+          ) : (
+            <Link
+              href={LOGIN_URL}
+              className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-5 py-2 text-base font-medium text-white shadow-[0_4px_6px_-1px_rgba(0,0,0,0.1)] transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:inline-flex"
+            >
+              {LOGIN_LABEL}
+            </Link>
+          )}
 
           <button
             ref={toggleBtnRef}
@@ -201,21 +235,6 @@ export function Navbar() {
                 ? "text-[#737300]"
                 : "text-[#4b5563] hover:text-[#737300]"
             }`;
-
-            if (item.external) {
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={itemClass}
-                >
-                  <span>{item.label}</span>
-                  <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-                </a>
-              );
-            }
 
             return (
               <Link
@@ -282,22 +301,6 @@ export function Navbar() {
                 active ? "font-semibold" : "font-medium"
               }`;
 
-              if (item.external) {
-                return (
-                  <a
-                    key={item.href}
-                    href={item.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={() => setOpen(false)}
-                    className={linkClass}
-                  >
-                    <span>{item.label}</span>
-                    <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-                  </a>
-                );
-              }
-
               return (
                 <Link
                   key={item.href}
@@ -312,17 +315,28 @@ export function Navbar() {
             })}
           </nav>
 
-          <a
-            href={LOGIN_URL}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => setOpen(false)}
-            className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-5 py-2.5 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <LogIn className="h-5 w-5" aria-hidden="true" />
-            {LOGIN_LABEL}
-            <span className="sr-only"> (เปิดในแท็บใหม่)</span>
-          </a>
+          {user ? (
+            <div className="mt-6 flex flex-col gap-4">
+              <UserBadge user={user} />
+              <button
+                type="button"
+                onClick={signOut}
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2.5 border border-white/60 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <LogOut className="h-5 w-5" aria-hidden="true" />
+                ออกจากระบบ
+              </button>
+            </div>
+          ) : (
+            <Link
+              href={LOGIN_URL}
+              onClick={() => setOpen(false)}
+              className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-5 py-2.5 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <LogIn className="h-5 w-5" aria-hidden="true" />
+              {LOGIN_LABEL}
+            </Link>
+          )}
         </div>
       )}
     </header>
