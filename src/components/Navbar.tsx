@@ -26,6 +26,10 @@ const NAV_LINKS: NavItem[] = [
 
 const LOGIN_LABEL = "เข้าสู่ระบบร้านยาคุณภาพ";
 
+/** ชื่อสำนักงานอยู่บรรทัดเดียวเสมอ: ปกติ 18px และย่อตามที่ว่างของแถว (@container) เมื่อจอแคบหรือผู้ใช้ตั้งตัวอักษรใหญ่
+    8.1rem = โลโก้ + ช่องว่าง + ปุ่มเมนู, 12.9 = ความกว้างของชื่อต่อขนาดตัวอักษร (ถ้าเปลี่ยนชื่อหรือฟอนต์ต้องวัดใหม่) */
+const PHONE_NAME_SIZE = "whitespace-nowrap text-[min(1.125rem,calc((100cqw-8.1rem)/12.9))]";
+
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -160,10 +164,10 @@ export function Navbar() {
     <header className="sticky top-0 z-50 w-full shadow-[0_8px_22px_#73730014]">
       {/* Sizes match web.pharmacycouncil.org; keep --header-height in globals.css in step. Olive band: 72px on phones, 67px from 641px, 96px from 1025px */}
       <div ref={topBandRef} className="w-full bg-[#737300] text-white">
-        <div className="flex w-full items-center justify-between gap-2.5 px-4 py-3 min-[641px]:gap-4 min-[641px]:px-[30px] min-[641px]:py-[0.6rem] min-[1025px]:py-3 min-[1441px]:px-20">
+        <div className="@container flex w-full items-center justify-between gap-2.5 px-4 py-3 min-[641px]:gap-4 min-[641px]:px-[30px] min-[641px]:py-[0.6rem] min-[1025px]:py-3 min-[1441px]:px-20">
           <Link
             href="/"
-            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[412px]:gap-3"
+            className="flex min-w-0 items-center gap-2.5 rounded-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[412px]:gap-3 min-[641px]:shrink-0"
           >
             {/* Transparent logo with a white outline on the lettering, so it reads on the olive band */}
             <Image
@@ -174,12 +178,13 @@ export function Navbar() {
               className="h-12 w-auto shrink-0 min-[1025px]:h-[4.5rem]"
               priority
             />
-            {/* The reference's 18px name starts at 412px; ours is longer, so narrower phones step down */}
             <div className="min-w-0">
-              <div className="text-[0.875rem] leading-[1.25] font-semibold text-white min-[375px]:text-[1rem] min-[412px]:text-[1.125rem] min-[412px]:leading-[1.5556] min-[641px]:text-[1.15rem] min-[1025px]:text-[1.5rem] min-[1025px]:leading-[2rem]">
+              <div
+                className={`${PHONE_NAME_SIZE} leading-[1.5556] font-semibold text-white min-[641px]:text-[min(1.15rem,calc((100cqw-15.8rem)/12.9))] min-[1025px]:text-[1.5rem] min-[1025px]:leading-[2rem]`}
+              >
                 {CONTACT_INFO.officeNameShort}
               </div>
-              <div className="truncate text-[0.625rem] leading-[1.3333] text-white/90 min-[412px]:text-[0.75rem] min-[641px]:text-[0.72rem] min-[1025px]:text-[0.875rem] min-[1025px]:leading-[1.25rem]">
+              <div className="truncate text-[clamp(10px,calc((100cqw-8.1rem)/19.5),0.75rem)] leading-[1.3333] text-white/90 min-[641px]:text-[0.72rem] min-[1025px]:text-[0.875rem] min-[1025px]:leading-[1.25rem]">
                 {CONTACT_INFO.officeNameEn}
               </div>
             </div>
@@ -266,7 +271,7 @@ export function Navbar() {
           aria-label="เมนูนำทางมือถือ"
           className="fixed inset-0 z-[1300] flex flex-col overflow-y-auto bg-[#737300] px-4 pt-3 pb-6 text-white min-[641px]:hidden"
         >
-          <div className="flex items-center justify-between gap-3">
+          <div className="@container flex items-center justify-between gap-3">
             <Link
               href="/"
               onClick={() => setOpen(false)}
@@ -279,7 +284,7 @@ export function Navbar() {
                 height={486}
                 className="h-12 w-auto shrink-0"
               />
-              <span className="truncate text-base font-semibold text-white">
+              <span className={`${PHONE_NAME_SIZE} font-semibold text-white`}>
                 {CONTACT_INFO.officeNameShort}
               </span>
             </Link>
