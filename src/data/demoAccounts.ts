@@ -1,7 +1,7 @@
 /** Mock ของการเข้าสู่ระบบ ใช้สาธิตเท่านั้น ลบทั้งไฟล์เมื่อมีระบบจริง (การตรวจรหัสผ่านต้องทำฝั่งเซิร์ฟเวอร์) */
 import { normalizeLicenseNo } from "@/data/licenses";
 
-/** ต้นแบบระบบประเมิน (คนละเว็บ ไม่ได้ใช้ session ร่วมกัน) ผู้ใช้ไปที่นี่หลังเข้าสู่ระบบสำเร็จ */
+/** ต้นแบบระบบประเมิน (คนละเว็บ ไม่ได้ใช้ session ร่วมกัน) ปุ่มเข้าสู่ระบบบน header และการเข้าสู่ระบบสำเร็จที่ /login ไปที่นี่ */
 export const ASSESSMENT_SYSTEM_URL = "https://acc-pharm-redesign.vercel.app/login";
 
 export type LoginResult = "success" | "pending" | "suspended" | "invalid";
