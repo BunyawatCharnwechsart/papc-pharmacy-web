@@ -5,6 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { LogIn, LogOut, Menu, UserRound, X } from "lucide-react";
+import { ASSESSMENT_SYSTEM_URL } from "@/data/demoAccounts";
 import { DEMO_USER, signOutDemo, useDemoUser } from "@/data/demoSession";
 import { CONTACT_INFO } from "@/data/mockData";
 
@@ -23,8 +24,6 @@ const NAV_LINKS: NavItem[] = [
   { label: "สมัครร้านยาคุณภาพ", href: "/register" },
 ];
 
-/** ปุ่มเข้าสู่ระบบ (Mockup: ไปหน้าตัวอย่าง ไม่มี Backend ในเว็บนี้) */
-const LOGIN_URL = "/login";
 const LOGIN_LABEL = "เข้าสู่ระบบร้านยาคุณภาพ";
 
 const FOCUSABLE_SELECTOR =
@@ -200,12 +199,12 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <Link
-              href={LOGIN_URL}
+            <a
+              href={ASSESSMENT_SYSTEM_URL}
               className="hidden shrink-0 items-center whitespace-nowrap rounded-xl border-2 border-white px-3 py-1.5 text-[0.82rem] leading-[1.6] font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white min-[641px]:inline-flex min-[1025px]:px-5 min-[1025px]:py-2 min-[1025px]:text-[1rem]"
             >
               {LOGIN_LABEL}
-            </Link>
+            </a>
           )}
 
           <button
@@ -329,14 +328,14 @@ export function Navbar() {
               </button>
             </div>
           ) : (
-            <Link
-              href={LOGIN_URL}
+            <a
+              href={ASSESSMENT_SYSTEM_URL}
               onClick={() => setOpen(false)}
               className="mt-6 inline-flex items-center justify-center gap-2 rounded-xl border-2 border-white px-5 py-2.5 text-base font-medium text-white transition hover:bg-white hover:text-[#737300] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
             >
               <LogIn className="h-5 w-5" aria-hidden="true" />
               {LOGIN_LABEL}
-            </Link>
+            </a>
           )}
         </div>
       )}
